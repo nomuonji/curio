@@ -6,4 +6,9 @@ const name = art === 'book' ? 'reading' : art;
 const raster = existsSync(join(process.cwd(), 'public/art', name+'.webp'));
 const src = '/art/'+name+(raster?'.webp':'.svg');
 ---
-<img class:list={['art',className]} src={src} alt="" decoding="async" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} />
+<img class:list={['art','art--'+name,raster&&'art-raster',className]} src={src} alt="" decoding="async" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} />
+<style>
+.art-raster.art--laugh{clip-path:polygon(0 0,100% 0,100% 100%,23% 100%,23% 48%,0 48%)}
+.art-raster.art--misc{clip-path:polygon(0 0,100% 0,100% 100%,16% 100%,16% 39%,0 39%)}
+.art-raster.art--curtain{clip-path:polygon(0 0,100% 0,100% 100%,10% 100%,10% 37%,0 37%)}
+</style>
