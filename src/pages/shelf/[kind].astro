@@ -1,14 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EntryCard from '../../components/EntryCard.astro';
-import { getEntries } from '../../lib/entries';
+import { getEntries, shelfUrl } from '../../lib/entries';
 export async function getStaticPaths() {
  const entries=await getEntries();
- return [...new Set(entries.map(e=>e.data.kind))].map(kind=>({params:{kind},props:{kind,entries:entries.filter(e=>e.data.kind===kind)}}));
+ return [...new Set(entries.map(e=>e.data.kind))].map(kind=>({params:{kind},props:{kind,kinds:[...new Set(entries.map(e=>e.data.kind))],entries:entries.filter(e=>e.data.kind===kind)}}));
 }
-const {kind,entries}=Astro.props;
+const {kind,kinds,entries}=Astro.props;
 ---
 <Base title={kind+' | curio'} noindex={entries.every(e=>e.data.draft)}>
- <a class="back" href="/#shelves">← いろいろな棚</a><section class="shelf-title"><p>ここは、</p><h1 class="notepaper">{kind}</h1><p>の棚です。{entries.length}件置いてある。</p></section>
+ <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/browse/">記事一覧</a></nav><section class="shelf-title"><h1 class="notepaper">{kind}</h1><p>{entries.length}件の記事</p><div class="chips shelf-switch"><a href="/browse/">すべて</a>{kinds.map(k=><a href={shelfUrl(k)} aria-current={k===kind?'page':undefined}>{k}</a>)}</div></section>
  <div class="tile-grid related-grid">{entries.map(e=><EntryCard entry={e}/>)}</div>
 </Base>

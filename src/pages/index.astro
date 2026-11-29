@@ -14,14 +14,15 @@ const draftOnly = entries.length>0 && entries.every(e=>e.data.draft);
    <p class="eyebrow"><span aria-hidden="true">✦</span> インターネットの寄り道</p>
    <h1><span>なんか気になる。</span></h1>
    <p class="hero-deck">面白いもの、変なもの、ちょっと使えるもの。<br />分けるのはあとでいい。</p>
-   <div class="hero-bottom">{entries.length>0 && <a class="random" id="random" href={entryUrl(entries[0].id)}>なんか読む <span>↗</span></a>}<Art art="cat" class="hero-cat"/></div>
+   <div class="hero-bottom">{entries.length>0 && <a class="random" id="random" href={entryUrl(entries[0].id)}>なんか読む <span>↗</span></a>}<a class="browse-link" href="/browse/">記事一覧へ ↗</a><Art art="cat" class="hero-cat"/></div>
   </div>
   <div class="hero-scene"><span class="sticker">とくに<br/>用はない</span><Art art="cabinet" eager={true}/></div>
  </section>
  <section id="new" class="issue">
-  <div class="section-head"><h2 class="notepaper">今日の拾いもの。</h2>{draftOnly && <span class="edition">試作号 · 準備中</span>}</div>
+  <div class="section-head"><h2 class="notepaper">今日の拾いもの。</h2><div class="section-tools">{draftOnly && <span class="edition">試作号</span>}<a href="/browse/" class="text-link">すべて見る ↗</a></div></div>
   {lead ? <a href={entryUrl(lead.id)} class:list={['lead',tone(lead.data.art,lead.data.color)]}><div class="lead-copy"><span class="pill">{lead.data.kind}</span><h2>{lead.data.title}</h2><p>{lead.data.description}</p></div><Art art={lead.data.art} eager={true}/><span class="lead-arrow" aria-hidden="true">↗</span></a> : <p class="empty">まだ拾いものがありません。次の寄り道をお楽しみに。</p>}
-  <div class="tile-grid home-grid" aria-label="読みもの">{rest.map((entry,i)=><EntryCard entry={entry} class={i<3?'wide':'small'}/>)}</div>
+  <div class="tile-grid home-grid" aria-label="読みもの">{rest.slice(0,11).map((entry,i)=><EntryCard entry={entry} class={i<3?'wide':'small'}/>)}</div>
+  <a class="all-entries" href="/browse/">記事をもっと見る <span>↗</span></a>
  </section>
  <section id="shelves" class="shelves"><h2><span>いろいろ置いてある。</span></h2><p>気分で選んでいい。</p><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>
 </Base>

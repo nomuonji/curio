@@ -17,8 +17,8 @@ const { title = 'curio ✳ なんか気になる。', description = 'インタ�
   <body>
     <a class="skip" href="#content">本文へ</a>
     <header class="mast"><a class="logo" href="/" aria-label="curio ホーム"><span class="logo-rays" aria-hidden="true"></span>curio<span class="asterisk">✱</span></a>
-    <nav aria-label="メイン"><a href="/#new">新着</a><a href="/#shelves">いろいろ</a><a href="/about/">ここは何？</a></nav><span class="mast-dots" aria-hidden="true">● ● ●</span></header>
+    <nav aria-label="メイン"><a href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>ホーム</a><a href="/browse/" aria-current={Astro.url.pathname.startsWith('/browse')||Astro.url.pathname.startsWith('/shelf')?'page':undefined}>記事一覧</a><a class="nav-search" href="/browse/#search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>検索</a></nav></header>
     <main id="content"><slot /></main>
-    <footer><a class="logo mini" href="/">curio<span class="asterisk">✱</span></a><span>よそ見して帰ろう。</span><a href="/about/">about</a><Art art="cat" class="footer-cat"/></footer>
+    <footer><a class="logo mini" href="/">curio<span class="asterisk">✱</span></a><span>よそ見して帰ろう。</span><a href="/about/">ここは何？</a><Art art="cat" class="footer-cat"/></footer>
   </body>
 </html>
