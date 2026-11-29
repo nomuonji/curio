@@ -4,3 +4,6 @@
 取得したデータは非公開のみ。ローカルでの入力形式は {dataset:"saved",items:[{postId,sources:{likes:true,bookmarks:false},text,truncated,context,...}],nextCursor:null}。複数ページは重複を除き、全件取得済みかどうかを記録。取得済みの範囲を全件と見なさない。
 注釈は原文と分離し、postId, version, annotatedAt, domains[], topics[], entities[], format, interestHypotheses[{reason,evidence,confidence}], missingFields[], sourceKind を持つ。主題と表現、用途、感覚的な魅力を区別。原文欠損・画像未見を明示。20〜50件を見てから同義語辞書を作り、再分類の不一致を記録。既存の同じ主題へのいいねを反復として見るが賛同とはしない。本人評価は別の証拠。
 公開リポジトリには関心信号の個人ID・原文・評価ファイル・秘密情報を置かない。データ取得・実分類・本人評価による検証は未実施。
+
+## 実行コマンド
+`npm run editorial -- intake <page1.json> [page2.json...]` は正規savedエクスポートを非公開で正規化・重複排除。`npm run editorial -- annotate <reviewed-annotations.json>` は人間またはエージェントが実データを読んで作成した多軸注釈を追加（版の上書き不可）。`npm run editorial -- interests` は実注釈を集計して `.private/curio/interest-summary.json` に保存。実データがない状態では自動的な関心分類を装わない。取得範囲は入力ページのみ。My Portal PR #238はテスト合格・mainマージ済み。本番の公開済みデプロイは旧コミット 01d0a3e、明示有効化・所有者設定・実読取は未確認。

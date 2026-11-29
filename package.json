@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "editorial": "node scripts/editorial.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

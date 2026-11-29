@@ -1,0 +1,40 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+const dir=resolve('.private/curio');
+const key=(raw)=>{const u=new URL(raw);assert.equal(u.protocol,'https:','HTTPS required');assert.ok(!u.username&&!u.password,'Credentials forbidden');u.hash='';for(const k of [...u.searchParams.keys()])if(k.startsWith('utm_')||['fbclid','gclid'].includes(k))u.searchParams.delete(k);u.searchParams.sort();return u.href.replace(/\/$/,'');};
+const write=async(name,value)=>{await mkdir(dir,{recursive:true});await writeFile(resolve(dir,name),JSON.stringify(value,null,2)+'\n',{mode:0o600});};
+const read=async(path)=>JSON.parse(await readFile(path,'utf8'));
+const loadPrivate=async(name,fallback)=>{try{return await read(resolve(dir,name))}catch(e){if(e.code==='ENOENT')return fallback;throw e}};
+const [cmd,...args]=process.argv.slice(2);
+if(cmd==='inventory'){
+ const catalog=await read(args[0]||'dist/catalog.json');
+ const rows=catalog.items;const counts={};const hosts={};let missingVerification=0,media=0;
+ for(const row of rows){counts[row.kind]=(counts[row.kind]||0)+1;const h=new URL(row.sources[0].url).hostname;hosts[h]=(hosts[h]||0)+1;if(!row.verification)missingVerification++;if(row.media)media++}
+ const min=Number(args[1]||30);assert.ok(Number.isInteger(min)&&min>0);console.log(JSON.stringify({published:rows.length,target:min,shortfall:Math.max(0,min-rows.length),byKind:counts,byHost:hosts,withMedia:media,missingVerification},null,2));
+}else if(cmd==='intake'){
+ if(!args.length)throw Error('Provide explicit owner-authorized saved export page(s)');
+ const merged=new Map();let rejected=0;const pages=[];
+ for(const file of args){const data=await read(file);assert.equal(data.dataset,'saved','Only owner-selected saved corpus');assert.ok(Array.isArray(data.items));pages.push({returned:data.items.length,nextCursor:data.nextCursor??null,exhausted:data.exhausted===true});
+  for(const row of data.items){const sources=row.sources??{};if(!/^\d{1,24}$/.test(String(row.postId))||sources.timeline||!(sources.likes===true||sources.bookmarks===true)){rejected++;continue;}
+   const id=String(row.postId),old=merged.get(id),text=typeof row.text==='string'?row.text:'',truncated=row.truncated===true;
+   const next={postId:id,url:row.url??null,handle:row.handle??null,text,truncated,textStatus:row.textStatus??null,postedAt:row.postedAt??null,savedAt:row.savedAt??null,sources:{likes:!!(sources.likes||old?.sources.likes),bookmarks:!!(sources.bookmarks||old?.sources.bookmarks)},context:row.context??{},media:row.media??[],provenance:row.provenance??null};
+   if(old&&((!old.truncated&&next.truncated)||(old.truncated===next.truncated&&old.text.length>next.text.length)))merged.set(id,{...old,sources:next.sources});else merged.set(id,next);
+  }
+ }
+ await write('saved.json',{schemaVersion:1,dataset:'saved',importedAt:new Date().toISOString(),pages,coverage:'supplied pages only; complete range not inferred',items:[...merged.values()],rejected});console.log(JSON.stringify({accepted:merged.size,rejected,coverage:'supplied pages only',output:'.private/curio/saved.json'}));
+}else if(cmd==='annotate'){
+ const saved=await loadPrivate('saved.json',null);assert.ok(saved,'Run intake first');assert.ok(args[0],'Provide reviewed annotation JSON');
+ const incoming=await read(args[0]);assert.ok(Array.isArray(incoming));const ids=new Set(saved.items.map(x=>x.postId));const old=await loadPrivate('annotations.json',[]);const map=new Map(old.map(x=>[x.postId+':'+x.version,x]));const unique=new Set();
+ for(const a of incoming){assert.ok(ids.has(a.postId),'Unknown post');assert.ok(typeof a.version==='string'&&a.version.length>0);assert.ok(Number.isFinite(Date.parse(a.annotatedAt)));for(const k of ['domains','topics','entities','missingFields'])assert.ok(Array.isArray(a[k])&&a[k].every(s=>typeof s==='string'),k);assert.ok(typeof a.format==='string');assert.ok(Array.isArray(a.interestHypotheses));for(const h of a.interestHypotheses){assert.ok(typeof h.reason==='string'&&typeof h.evidence==='string');assert.ok(typeof h.confidence==='number'&&h.confidence>=0&&h.confidence<=1);}const k=a.postId+':'+a.version;assert.ok(!unique.has(k),'Duplicate annotation in input');unique.add(k);assert.ok(!map.has(k),'Version already exists; use new version to correct');map.set(k,a);}
+ await write('annotations.json',[...map.values()]);console.log(JSON.stringify({newAnnotations:incoming.length,totalVersions:map.size,distinctPosts:new Set([...map.values()].map(x=>x.postId)).size,sourcePosts:ids.size}));
+}else if(cmd==='interests'){
+ const saved=await loadPrivate('saved.json',null);assert.ok(saved,'Run intake first');const data=await loadPrivate('annotations.json',[]);const latest=new Map();for(const a of data){const old=latest.get(a.postId);if(!old||a.annotatedAt>old.annotatedAt)latest.set(a.postId,a);}
+ const count=(field)=>{const m={};for(const a of latest.values())for(const v of new Set(a[field]||[]))m[v]=(m[v]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1]);};const out={note:'Annotation counts are hypotheses, not direct preference strength; coverage only supplied pages.',sourcePosts:saved.items.length,annotated:latest.size,domains:count('domains'),topics:count('topics'),entities:count('entities')};await write('interest-summary.json',out);console.log(JSON.stringify({sourcePosts:out.sourcePosts,annotated:out.annotated,output:'.private/curio/interest-summary.json'}));
+}else if(cmd==='candidate'){
+ const [url,status,reason,route='manual']=args;assert.ok(url&&reason,'Usage: candidate URL status reason [route]');assert.ok(['candidate','verified','selected','rejected','hold'].includes(status));const id=key(url);const history=await loadPrivate('candidates.json',{});const previous=history[id]||{url:id,history:[]};previous.history.push({status,reason,route,at:new Date().toISOString()});history[id]=previous;await write('candidates.json',history);console.log(JSON.stringify({count:Object.keys(history).length,status}));
+}else if(cmd==='feedback'){
+ assert.ok(args[0],'Provide explicitly exported feedback JSON');const d=await read(args[0]);assert.equal(d.schemaVersion,1);assert.ok(Array.isArray(d.saved)&&d.feedback&&typeof d.feedback==='object');const catalog=await read(args[1]||'dist/catalog.json');const rows=new Map(catalog.items.map(x=>[x.id,x]));const out={};
+ for(const [id,values] of Object.entries(d.feedback)){const row=rows.get(id);if(!row||!Array.isArray(values))continue;const host=new URL(row.sources[0].url).hostname;const bucket=out[host]??={like:0,more:0,known:0,quality:0,topic:0};for(const v of new Set(values))if(Object.hasOwn(bucket,v))bucket[v]++;}
+ await write('feedback-import.json',{...d,importedAt:new Date().toISOString(),byHost:out});console.log(JSON.stringify({rated:Object.keys(d.feedback).length,matched:Object.keys(d.feedback).filter(id=>rows.has(id)).length,output:'.private/curio/feedback-import.json'}));
+}else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback');

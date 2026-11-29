@@ -5,3 +5,5 @@
 改善作業時は docs/IMPROVEMENT_TRACKER.md を読み、開始前に対象ID、実施後に成果・検証・残件を更新する。媒体の原典・権利・本人評価・動作検証は別々の証拠として扱う。保存した評価JSONは本人が提供した場合にのみ取り込む。
 
 編集の実作業は docs/editorial/OPERATIONS.md と INTAKE.md を参照。元データ未取得のときはその旨を明示し、利用できる公開資料から独立して仕入れを進める。新しいアクセス権限を勝手に有効化しない。
+
+公開用ビルド後は npm run verify:catalog と npm run editorial -- inventory を実行する。私的な分類結果や評価は .private/curio/ に置き、公開カタログに混ぜない。
