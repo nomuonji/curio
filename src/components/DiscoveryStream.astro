@@ -1,0 +1,69 @@
+---
+import Art from './Art.astro';
+import { entryUrl, tone } from '../lib/entries';
+const { entries } = Astro.props;
+const cards = entries.slice(0,24);
+const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith('#')&&!s.startsWith('!['))?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]/g,'').slice(0,180) || entry.data.description;
+---
+{cards.length>0 && <section class="discovery" aria-labelledby="discovery-heading" data-discovery>
+ <div class="discovery-top">
+  <div><span class="station"><span class="station-dot" aria-hidden="true"></span> curio の寄り道便</span><h2 id="discovery-heading">なんか流れてくる。</h2></div>
+  <div class="station-controls" hidden data-controls><span data-position class="station-position">1 / {cards.length}</span><button type="button" data-pause aria-pressed="false">一時停止</button><button type="button" data-prev aria-label="前の話題">←</button><button type="button" data-next aria-label="次の話題">→</button></div>
+ </div>
+ <div class="station-stage">
+ {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} data-slide data-entry={entry.id}>
+  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><a class="station-read" href={entryUrl(entry.id)}>続きを読む ↗</a></div>
+  <Art art={entry.data.art} eager={i===0}/>
+ </article>)}
+ </div>
+ <div class="station-bottom" hidden data-controls><div class="station-track" aria-hidden="true"><span data-progress></span></div><p data-status>自動で次の話題が届きます</p></div>
+ <noscript><p>次の話題は下の読みもの一覧から読めます。</p></noscript>
+</section>}
+<script>
+ const root=document.querySelector<HTMLElement>('[data-discovery]');
+ if(root){
+  const slides=[...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  const pause=root.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const prev=root.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const next=root.querySelector<HTMLButtonElement>('[data-next]')!;
+  const position=root.querySelector<HTMLElement>('[data-position]')!;
+  const progress=root.querySelector<HTMLElement>('[data-progress]')!;
+  const status=root.querySelector<HTMLElement>('[data-status]')!;
+  const stage=root.querySelector<HTMLElement>('.station-stage')!;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
+  const duration=22000;
+  let paused=motion.matches;
+  try{const saved=localStorage.getItem('curio.station.paused');if(saved==='1')paused=true;else if(saved==='0'&&!motion.matches)paused=false;}catch{}
+  const show=(n:number)=>{
+   index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
+   slides.forEach((s,i)=>s.hidden=i!==index);
+   position.textContent=(index+1)+' / '+slides.length;
+   progress.style.width='0%';
+  };
+  const renderControls=()=>{
+   pause.textContent=paused?'自動再生':'一時停止';pause.setAttribute('aria-pressed',String(paused));
+   status.textContent=paused?'停止中 · 自分のペースでどうぞ':inside||focused?'読んでいる間は待ちます':'自動で次の話題が届きます';
+  };
+  if(slides.length>1){
+   root.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>el.hidden=false);
+   renderControls();
+   const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();},{threshold:[0,.3]});
+   observer.observe(stage);
+   const loop=(now:number)=>{
+    if(!paused&&onScreen&&!document.hidden&&!inside&&!focused){elapsed+=Math.min(now-last,250);if(elapsed>=duration)show(index+1);progress.style.width=Math.min(100,elapsed/duration*100)+'%';}
+    last=now;requestAnimationFrame(loop);
+   };
+   requestAnimationFrame(loop);
+   const setPaused=(v:boolean)=>{paused=v;last=performance.now();try{localStorage.setItem('curio.station.paused',v?'1':'0');}catch{}renderControls();};
+   pause.addEventListener('click',()=>setPaused(!paused));
+   prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
+   stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){inside=true;renderControls();}});
+   stage.addEventListener('pointerleave',()=>{inside=false;last=performance.now();renderControls();});
+   stage.addEventListener('focusin',()=>{focused=true;renderControls();});
+   stage.addEventListener('focusout',e=>{if(!(e.relatedTarget instanceof Node)||!stage.contains(e.relatedTarget)){focused=false;last=performance.now();renderControls();}});
+   document.addEventListener('visibilitychange',()=>{last=performance.now();});
+   motion.addEventListener('change',()=>{if(motion.matches){paused=true;renderControls();}});
+  }
+ }
+</script>

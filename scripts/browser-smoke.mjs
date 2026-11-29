@@ -12,15 +12,29 @@ try{
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
    const page=await browser.newPage({viewport:{width,height}});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'なんか気になる。');
    assert.equal(await page.locator('.home-grid .tile').count(),7);
    const urls=await page.locator('.lead,.home-grid .tile').evaluateAll(els=>els.map(e=>e.href));
    const shelves=await page.locator('.chips a').evaluateAll(els=>els.map(e=>e.href));
-   await page.locator('footer').scrollIntoViewIfNeeded();await page.waitForTimeout(200);await page.evaluate(()=>scrollTo(0,0));
+   await page.evaluate(async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
    assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
    await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   // Fake only the clock, not the discovery state: verify timed advancement and pause.
+   await page.locator('.station-stage').scrollIntoViewIfNeeded();
+   await page.mouse.move(1,1);
+   await page.waitForTimeout(150);
+   await page.clock.runFor(23000);
+   assert.equal(await page.locator('[data-position]').innerText(),'2 / 8');
+   await page.locator('[data-pause]').click();await page.clock.runFor(23000);
+   assert.equal(await page.locator('[data-position]').innerText(),'2 / 8');
+   await page.locator('[data-next]').click();assert.equal(await page.locator('[data-position]').innerText(),'3 / 8');
+   await page.locator('[data-prev]').click();assert.equal(await page.locator('[data-position]').innerText(),'2 / 8');
+   await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');
+   await page.evaluate(()=>localStorage.removeItem('curio.station.paused'));
+   await page.clock.resume();
    const article=await page.goto(urls[0]);assert.equal(article.status(),200);
    assert.ok(await page.locator('.article h1').isVisible());
    assert.ok(await page.locator('.draft-note').isVisible());

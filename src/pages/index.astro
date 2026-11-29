@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
 import EntryCard from '../components/EntryCard.astro';
+import DiscoveryStream from '../components/DiscoveryStream.astro';
 import { getEntries, entryUrl, shelfUrl, tone } from '../lib/entries';
 const entries = await getEntries();
 const [lead,...rest] = entries;
@@ -18,8 +19,9 @@ const draftOnly = entries.length>0 && entries.every(e=>e.data.draft);
   </div>
   <div class="hero-scene"><span class="sticker">とくに<br/>用はない</span><Art art="cabinet" eager={true}/></div>
  </section>
+ <DiscoveryStream entries={entries}/>
  <section id="new" class="issue">
-  <div class="section-head"><h2 class="notepaper">今日の拾いもの。</h2><div class="section-tools">{draftOnly && <span class="edition">試作号</span>}<a href="/browse/" class="text-link">すべて見る ↗</a></div></div>
+  <div class="section-head"><h2 class="notepaper">ほかにも、いろいろ。</h2><div class="section-tools">{draftOnly && <span class="edition">試作号</span>}<a href="/browse/" class="text-link">すべて見る ↗</a></div></div>
   {lead ? <a href={entryUrl(lead.id)} class:list={['lead',tone(lead.data.art,lead.data.color)]}><div class="lead-copy"><span class="pill">{lead.data.kind}</span><h2>{lead.data.title}</h2><p>{lead.data.description}</p></div><Art art={lead.data.art} eager={true}/><span class="lead-arrow" aria-hidden="true">↗</span></a> : <p class="empty">まだ拾いものがありません。次の寄り道をお楽しみに。</p>}
   <div class="tile-grid home-grid" aria-label="読みもの">{rest.slice(0,11).map((entry,i)=><EntryCard entry={entry} class={i<3?'wide':'small'}/>)}</div>
   <a class="all-entries" href="/browse/">記事をもっと見る <span>↗</span></a>

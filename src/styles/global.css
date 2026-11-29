@@ -95,3 +95,26 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
  .article-navigation{gap:8px}.article-step{padding:10px}.article-step strong{font-size:14px}.article-actions .all-entries{width:auto}.prose{font-size:16px;padding-inline:0}.breadcrumb{margin:8px 0 13px}
 }
 @media(max-width:345px){.mast nav{font-size:12px;gap:7px}.mast nav .nav-search{padding:6px}.logo{font-size:29px}.hero{grid-template-columns:minmax(0,1fr) 79px}.hero h1{font-size:29px}.article-head{grid-template-columns:1fr 70px}.article-head h1{font-size:22px}}
+
+/* Curio's quiet, self-playing discovery channel */
+.discovery{margin:4px 0 34px;border:1.5px solid var(--ink);border-radius:16px 10px 14px 11px;padding:15px;background:#fffdf6;box-shadow:3px 3px 0 #201d1915}
+.discovery-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.station{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:900;color:#5c5549}
+.station-dot{width:9px;height:9px;border-radius:50%;background:#e67451;border:1px solid #201d19}
+.discovery h2{font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:4px 0 0;font-weight:900}
+.station-controls{display:flex;gap:6px;align-items:center;flex-shrink:0}.station-position{font-size:12px;font-variant-numeric:tabular-nums;color:#625a4e;padding-right:4px}
+.station-controls button{min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:#fffaf0;border-radius:24px;font-weight:900;font-size:13px;padding:5px 12px}.station-controls button:hover{background:var(--yellow)}.station-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.station-stage{display:grid;grid-template-columns:minmax(0,1fr)}
+.station-card{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:18px;background:var(--card,#f2e8cb) url('/art/grain.svg');border-radius:12px;padding:22px 24px;min-height:288px}
+.station-copy{min-width:0;z-index:1}.station-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.station-draft{font-size:11px;color:#625a4e}
+.station-card h3{font-size:clamp(25px,3.1vw,40px);line-height:1.33;letter-spacing:-.04em;margin:12px 0 10px;font-weight:900;overflow-wrap:anywhere}
+.station-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.station-deck{font-size:clamp(14px,1.6vw,18px);font-weight:700;line-height:1.6;margin:0 0 10px}
+.station-teaser{font-family:system-ui,sans-serif;font-size:15px;line-height:1.8;font-weight:400;margin:0 0 14px;max-width:52em}
+.station-card .art{max-height:245px;width:100%;object-fit:contain}
+.station-read{display:inline-flex;align-items:center;min-height:44px;padding:7px 17px;border:1.5px solid var(--ink);background:var(--paper);border-radius:24px;font-size:14px;font-weight:900}
+.station-read:hover{background:white;text-decoration:underline}
+.station-bottom{display:flex;gap:14px;align-items:center;margin-top:11px}.station-track{flex:1;height:5px;border-radius:4px;background:#e2d8c7;overflow:hidden}.station-track span{display:block;background:#9a6949;height:100%;width:0}.station-bottom p{margin:0;font-size:11px;color:#625a4e;white-space:nowrap}
+@media(max-width:640px){
+ .discovery{margin:3px 0 26px;padding:10px}.discovery-top{flex-wrap:wrap;gap:8px}.discovery h2{font-size:24px}.station-controls{width:100%;justify-content:flex-end}.station-position{margin-right:auto}.station-card{grid-template-columns:minmax(0,1fr) 84px;padding:13px;gap:8px;min-height:290px;align-items:start}.station-card h3{font-size:22px;margin:9px 0}.station-card .art{align-self:center;max-height:140px}.station-deck{font-size:13px}.station-teaser{font-size:13px;line-height:1.7}.station-read{font-size:13px;min-height:44px}.station-bottom{gap:7px}.station-bottom p{font-size:10px}
+}
