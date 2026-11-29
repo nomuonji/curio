@@ -9,3 +9,5 @@
 
 ## 実行コマンド
 `npm run build && npm run verify:catalog`（公開コンテンツの機械検査）、`npm run editorial -- inventory`（現在の件数・不足・ジャンル・情報源・媒体・確認欠損）、`npm run editorial -- candidate <URL> <candidate|verified|selected|rejected|hold> <理由> [探索経路]`（非公開履歴）。`npm run editorial -- feedback <本人提供JSON>`（情報源別明示評価の非公開集計）。正規データを提供されていない場合は実績を捏造しない。
+
+リンク可用性検査は `npm run check:links`。HEAD非対応時のみ範囲付きGET、結果は .private/curio/link-check.json。404/410は消失候補、403やネットワーク制約は手動確認。公開前に対象URLを確認する。自動検査の成功は内容・権利・面白さを保証しない。CIは通常ビルド・カタログ検査を実施、外部ネットワーク依存の検査は手動編集時に実行する。

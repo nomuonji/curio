@@ -7,3 +7,5 @@
 
 ## 実行コマンド
 `npm run editorial -- intake <page1.json> [page2.json...]` は正規savedエクスポートを非公開で正規化・重複排除。`npm run editorial -- annotate <reviewed-annotations.json>` は人間またはエージェントが実データを読んで作成した多軸注釈を追加（版の上書き不可）。`npm run editorial -- interests` は実注釈を集計して `.private/curio/interest-summary.json` に保存。実データがない状態では自動的な関心分類を装わない。取得範囲は入力ページのみ。My Portal PR #238はテスト合格・mainマージ済み。本番の公開済みデプロイは旧コミット 01d0a3e、明示有効化・所有者設定・実読取は未確認。
+
+2026-11-29 23時台: My Portal本番はマージ済み e3fa8c4 を配信中。Netlify環境変数設定の変更は403で拒否。X_SAVED_MCP_ENABLED / X_SAVED_MCP_OWNER_EMAIL は未設定。既存の所有者設定を再利用する想定だが権限を迂回しない。Netlify管理画面で production/functions の変数を設定し、必要な再デプロイ後にMCPを更新し、実読取を確認すること。個人データの読み取りはそれまで未成立。

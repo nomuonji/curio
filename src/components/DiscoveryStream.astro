@@ -3,7 +3,9 @@ import SourceMedia from './SourceMedia.astro';
 import PickActions from './PickActions.astro';
 import { entryUrl, tone } from '../lib/entries';
 const { entries } = Astro.props;
-const cards = entries.slice(0,24); // all current picks; revisit cap when inventory grows
+// The static channel includes both new discoveries and rediscoverable archive entries.
+const cards = entries;
+const moods=['すべて','笑いたい','眺めたい','使ってみたい','本の話'];
 const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith('#')&&!s.startsWith('!['))?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]/g,'').slice(0,180) || entry.data.description;
 ---
 {cards.length>0 && <section class="discovery" aria-labelledby="discovery-heading" data-discovery>
@@ -11,8 +13,9 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   <div><span class="station"><span class="station-dot" aria-hidden="true"></span> curio の寄り道便</span><h2 id="discovery-heading">なんか流れてくる。</h2></div>
   <div class="station-controls" hidden data-controls><span data-position class="station-position">1 / {cards.length}</span><button type="button" data-pause aria-pressed="false">一時停止</button><button type="button" data-prev aria-label="前の話題">←</button><button type="button" data-next aria-label="次の話題">→</button></div>
  </div>
+ <div class="station-moods" hidden data-controls><label for="station-mood">今の気分</label><select id="station-mood">{moods.map(m=><option value={m}>{m}</option>)}</select><a href="/history/">流れたもの ↗</a></div>
  <div class="station-stage">
- {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} data-slide data-entry={entry.id}>
+ {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} data-slide data-entry={entry.id} data-kind={entry.data.kind}>
   <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><div class="station-links">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button></div></div>
   {entry.data.media&&<SourceMedia entry={entry} compact={true}/>}
  </article>)}
@@ -23,7 +26,9 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
 <script>
  const root=document.querySelector<HTMLElement>('[data-discovery]');
  if(root){
-  const slides=[...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  const allSlides=[...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  let slides=allSlides;
+  const mood=root.querySelector<HTMLSelectElement>('#station-mood')!;
   const pause=root.querySelector<HTMLButtonElement>('[data-pause]')!;
   const prev=root.querySelector<HTMLButtonElement>('[data-prev]')!;
   const next=root.querySelector<HTMLButtonElement>('[data-next]')!;
@@ -34,7 +39,9 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
   const readerKey='curio.reader.v1';
-  const shown=()=>{try{return JSON.parse(localStorage.getItem(readerKey)||'{}').shown||{};}catch{return {};}};
+  const readState=()=>{try{return JSON.parse(localStorage.getItem(readerKey)||'{}');}catch{return {};}};
+  const shown=()=>readState().shown||{};
+  const chooseSlides=()=>{const state=readState();const matches=allSlides.filter(s=>mood.value==='すべて'||s.dataset.kind===mood.value);const fresh=matches.filter(s=>!(state.feedback?.[s.dataset.entry||'']||[]).includes('known'));return fresh.length?fresh:matches.length?matches:allSlides;};
   const record=()=>{const id=slides[index]?.dataset.entry;if(onScreen&&!document.hidden&&id)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id}}));};
   const duration=()=>slides[index]?.querySelector('.source-video')?35000:slides[index]?.querySelector('.source-gallery')?28000:Math.max(12000, Math.min(25000, (slides[index]?.querySelector('.station-teaser')?.textContent?.length||0)*120+7000));
   let paused=motion.matches;
@@ -43,7 +50,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    slides[index]?.querySelectorAll('audio').forEach(a=>a.pause());
    const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
-   slides.forEach((s,i)=>s.hidden=i!==index);
+   allSlides.forEach(s=>s.hidden=s!==slides[index]);
    position.textContent=(index+1)+' / '+slides.length;
    progress.style.width='0%';record();
   };
@@ -54,7 +61,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   if(slides.length>1){
    root.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>el.hidden=false);
    renderControls();
-   const prior=shown();const first=slides.findIndex(s=>!prior[s.dataset.entry||'']);if(first>=0)show(first);else if(slides.length>1){const oldest=slides.reduce((best,s,i)=>(prior[s.dataset.entry||'']||'')<(prior[slides[best].dataset.entry||'']||'')?i:best,0);show(oldest);}
+   const prior=shown();slides=chooseSlides();const first=slides.findIndex(s=>!prior[s.dataset.entry||'']);if(first>=0)show(first);else if(slides.length>1){const oldest=slides.reduce((best,s,i)=>(prior[s.dataset.entry||'']||'')<(prior[slides[best].dataset.entry||'']||'')?i:best,0);show(oldest);}else show(0);
+   mood.addEventListener('change',()=>{const old=slides[index];old?.querySelectorAll('audio').forEach(a=>a.pause());const iframe=old?.querySelector('iframe');if(iframe){const wrapper=iframe.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}slides=chooseSlides();const past=shown();const nextIndex=slides.findIndex(s=>!past[s.dataset.entry||'']);show(nextIndex>=0?nextIndex:0);});
    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();record();},{threshold:[0,.3]});
    observer.observe(stage);
    const loop=(now:number)=>{
