@@ -1,14 +1,16 @@
-type State={saved:string[],feedback:Record<string,string[]>,seen:Record<string,string>};
+type State={saved:string[],feedback:Record<string,string[]>,seen:Record<string,string>,shown:Record<string,string>};
 const key='curio.reader.v1';
-const blank=():State=>({saved:[],feedback:{},seen:{}});
+const blank=():State=>({saved:[],feedback:{},seen:{},shown:{}});
 let state:State=blank();
-try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state=raw;}catch{}
+try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state={...blank(),...raw};}catch{}
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true;}catch{return false;}};
 function mark(id:string){state.seen[id]=new Date().toISOString();persist();}
 const update=()=>{
  document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach(b=>{const on=state.saved.includes(b.dataset.save!);b.hidden=false;b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ 保存済み':'☆ 保存';});
  document.querySelectorAll<HTMLElement>('[data-feedback-panel]').forEach(el=>el.hidden=false);
  document.querySelectorAll<HTMLButtonElement>('[data-feedback]').forEach(b=>b.setAttribute('aria-pressed',String((state.feedback[b.dataset.id!]||[]).includes(b.dataset.feedback!))));
+ document.querySelectorAll<HTMLElement>('[data-history-item]').forEach(el=>{const id=el.dataset.historyItem!;const date=state.seen[id]||state.shown[id];el.hidden=!date;const label=el.querySelector<HTMLElement>('[data-history-label]');if(label&&date)label.textContent=(state.seen[id]?'開いた':'寄り道便で表示')+' · '+new Date(date).toLocaleString('ja-JP');});
+ const history=document.querySelector('[data-history-page]');if(history){const grid=history.querySelector('.history-grid');if(grid){[...grid.querySelectorAll<HTMLElement>('[data-history-item]')].sort((a,b)=>{const stamp=(e:HTMLElement)=>[state.seen[e.dataset.historyItem!]||'',state.shown[e.dataset.historyItem!]||''].sort().at(-1)||'';return stamp(b).localeCompare(stamp(a));}).forEach(el=>grid.append(el));}const empty=history.querySelector<HTMLElement>('[data-history-empty]');if(empty)empty.hidden=!!history.querySelector('[data-history-item]:not([hidden])');}
  if(document.querySelector('[data-saved-page]')){let n=0;document.querySelectorAll<HTMLElement>('[data-saved-item]').forEach(el=>{el.hidden=!state.saved.includes(el.dataset.savedItem!);if(!el.hidden)n++;});const empty=document.querySelector<HTMLElement>('[data-saved-empty]');if(empty)empty.hidden=n!==0;const count=document.querySelector<HTMLElement>('[data-saved-count]');if(count)count.textContent=n+'件';}
 };
 document.addEventListener('click',e=>{
@@ -23,5 +25,6 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll<HTMLImageElement>('[data-external-image]').forEach(img=>{const fail=()=>{img.hidden=true;const fallback=img.parentElement?.querySelector<HTMLElement>('.media-fallback');if(fallback)fallback.hidden=false;};img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail();});
 document.querySelector('[data-export]')?.addEventListener('click',()=>{const data=new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download='curio-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-window.addEventListener('pageshow',update);
+document.addEventListener('curio:shown',e=>{const id=(e as CustomEvent).detail?.id;if(typeof id==='string'){state.shown[id]=new Date().toISOString();persist();}});
+window.addEventListener('pageshow',()=>{try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state={...blank(),...raw};}catch{}update();});
 update();

@@ -33,6 +33,9 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   const stage=root.querySelector<HTMLElement>('.station-stage')!;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
+  const readerKey='curio.reader.v1';
+  const shown=()=>{try{return JSON.parse(localStorage.getItem(readerKey)||'{}').shown||{};}catch{return {};}};
+  const record=()=>{const id=slides[index]?.dataset.entry;if(onScreen&&!document.hidden&&id)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id}}));};
   const duration=()=>slides[index]?.querySelector('.source-video')?35000:slides[index]?.querySelector('.source-gallery')?28000:Math.max(12000, Math.min(25000, (slides[index]?.querySelector('.station-teaser')?.textContent?.length||0)*120+7000));
   let paused=motion.matches;
   try{const saved=localStorage.getItem('curio.station.paused');if(saved==='1')paused=true;else if(saved==='0'&&!motion.matches)paused=false;}catch{}
@@ -41,7 +44,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    slides.forEach((s,i)=>s.hidden=i!==index);
    position.textContent=(index+1)+' / '+slides.length;
-   progress.style.width='0%';
+   progress.style.width='0%';record();
   };
   const renderControls=()=>{
    pause.textContent=paused?'自動再生':'一時停止';pause.setAttribute('aria-pressed',String(paused));
@@ -50,7 +53,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   if(slides.length>1){
    root.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>el.hidden=false);
    renderControls();
-   const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();},{threshold:[0,.3]});
+   const prior=shown();const first=slides.findIndex(s=>!prior[s.dataset.entry||'']);if(first>=0)show(first);else if(slides.length>1){const oldest=slides.reduce((best,s,i)=>(prior[s.dataset.entry||'']||'')<(prior[slides[best].dataset.entry||'']||'')?i:best,0);show(oldest);}
+   const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();record();},{threshold:[0,.3]});
    observer.observe(stage);
    const loop=(now:number)=>{
     if(!paused&&onScreen&&!document.hidden&&!inside&&!focused){elapsed+=Math.min(now-last,500);if(elapsed>=duration())show(index+1);progress.style.width=Math.min(100,elapsed/duration()*100)+'%';}
@@ -65,7 +69,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    stage.addEventListener('pointerleave',()=>{inside=false;last=performance.now();renderControls();});
    stage.addEventListener('focusin',()=>{focused=true;renderControls();});
    stage.addEventListener('focusout',e=>{if(!(e.relatedTarget instanceof Node)||!stage.contains(e.relatedTarget)){focused=false;last=performance.now();renderControls();}});
-   document.addEventListener('visibilitychange',()=>{last=performance.now();});
+   document.addEventListener('visibilitychange',()=>{last=performance.now();record();});
    motion.addEventListener('change',()=>{if(motion.matches){paused=true;renderControls();}});
   }
  }

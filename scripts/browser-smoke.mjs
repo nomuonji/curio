@@ -32,7 +32,7 @@ try{
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    await page.locator('[data-next]').click();assert.equal(await page.locator('[data-position]').innerText(),'3 / '+total);
    await page.locator('[data-prev]').click();assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
-   await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');
+   await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');assert.notEqual(await page.locator('[data-position]').innerText(),'1 / '+total);
    const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('summary').click();await saved.locator('[data-feedback=known]').click();assert.equal(await saved.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=known]').getAttribute('aria-pressed'),'true');await page.goto(base);
    await page.evaluate(()=>localStorage.removeItem('curio.station.paused'));
    await page.clock.resume();
@@ -61,7 +61,7 @@ try{
    await page.screenshot({path:'screenshots/'+name+'-browse.png',fullPage:true});
    await page.goto(urls[0]);await page.locator('.article-step').first().click();assert.notEqual(page.url(),urls[0]);const previousUrl=page.url();
    await page.locator('#article-random').click();assert.notEqual(page.url(),previousUrl);
-   await page.goto(base);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
+   await page.goto(base+'/history/');assert.ok(await page.locator('[data-history-item]:visible').count()>=1);await page.goto(base);assert.ok(await page.locator('.collection-card').count()>=2);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
    assert.deepEqual(errors,[]);
    await page.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');

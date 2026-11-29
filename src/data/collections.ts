@@ -1,0 +1,6 @@
+export const collections=[
+ {id:'cat-photography',title:'猫を撮りたい人類。',note:'衣装を着せた1911年の児童書から、写真の資料集へ。',entries:['cats-1911','cats-before-internet']},
+ {id:'ango-two-sides',title:'安吾の真面目な話と、変な話。',note:'同じ作家なのに、読み味がぜんぜん違う。',entries:['ango-daraku','ango-wind']},
+ {id:'making-weird-things',title:'何を作ってもいい機械。',note:'AIで作ったロボットと映像。性能だけではない面白さ。',entries:['hebocon-2026','editing-tool','dualview']},
+ {id:'meiji-design',title:'明治の花火、売り方から見る。',note:'海外の紹介と横浜の原資料を行き来する。',entries:['fireworks-catalogue','yokohama-hirayama']}
+];
