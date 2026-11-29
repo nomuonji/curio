@@ -1,0 +1,38 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const port=4173, base='http://127.0.0.1:'+port;
+const server=spawn('node',['node_modules/astro/astro.js','preview','--host','127.0.0.1','--port',String(port)],{stdio:'inherit'});
+let browser;
+try{
+ for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break}catch{} await new Promise(r=>setTimeout(r,500));if(i===59)throw new Error('preview failed');}
+ browser=await chromium.launch({headless:true});
+ await mkdir('screenshots',{recursive:true});
+ for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
+   const page=await browser.newPage({viewport:{width,height}});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+   assert.equal(await page.locator('h1').innerText(),'なんか気になる。');
+   assert.equal(await page.locator('.home-grid .tile').count(),7);
+   const urls=await page.locator('.lead,.home-grid .tile').evaluateAll(els=>els.map(e=>e.href));
+   const shelves=await page.locator('.chips a').evaluateAll(els=>els.map(e=>e.href));
+   await page.locator('footer').scrollIntoViewIfNeeded();await page.waitForTimeout(200);await page.evaluate(()=>scrollTo(0,0));
+   assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
+   await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   const article=await page.goto(urls[0]);assert.equal(article.status(),200);
+   assert.ok(await page.locator('.article h1').isVisible());
+   assert.ok(await page.locator('.draft-note').isVisible());
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'article overflow '+name);
+   await page.screenshot({path:'screenshots/'+name+'-article.png',fullPage:true});
+   for(const url of [...urls,...shelves,base+'/about/']){const response=await page.request.get(url);assert.equal(response.status(),200,url);}
+   await page.goto(shelves[0]);assert.ok(await page.locator('.shelf-title h1').isVisible());
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'shelf overflow '+name);
+   await page.screenshot({path:'screenshots/'+name+'-shelf.png',fullPage:true});
+   await page.goto(base);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
+   assert.deepEqual(errors,[]);
+   await page.close();
+   console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
+ }
+}finally{await browser?.close();server.kill();}

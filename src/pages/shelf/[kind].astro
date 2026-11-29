@@ -1,11 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Doodle from '../../components/Doodle.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getEntries } from '../../lib/entries';
 export async function getStaticPaths() {
- const entries=await getCollection('entries');
+ const entries=await getEntries();
  return [...new Set(entries.map(e=>e.data.kind))].map(kind=>({params:{kind},props:{kind,entries:entries.filter(e=>e.data.kind===kind)}}));
 }
 const {kind,entries}=Astro.props;
 ---
-<Base title={kind+' | curio'}><a class="back" href="/">← 戻る</a><div class="section-head"><h1>{kind}</h1></div><section class="tile-grid">{entries.map(e=><a class={'tile '+e.data.color} href={'/p/'+e.id+'/'}><Doodle art={e.data.art}/><h3>{e.data.title}</h3><p>{e.data.description}</p><span class="arrow">↗</span></a>)}</section></Base>
+<Base title={kind+' | curio'} noindex={entries.every(e=>e.data.draft)}>
+ <a class="back" href="/#shelves">← いろいろな棚</a><section class="shelf-title"><p>ここは、</p><h1 class="notepaper">{kind}</h1><p>の棚です。{entries.length}件置いてある。</p></section>
+ <div class="tile-grid related-grid">{entries.map(e=><EntryCard entry={e}/>)}</div>
+</Base>

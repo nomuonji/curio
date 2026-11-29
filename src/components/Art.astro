@@ -1,0 +1,9 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+const { art = 'misc', eager = false, class: className = '' } = Astro.props;
+const name = art === 'book' ? 'reading' : art;
+const raster = existsSync(join(process.cwd(), 'public/art', name+'.webp'));
+const src = '/art/'+name+(raster?'.webp':'.svg');
+---
+<img class:list={['art',className]} src={src} alt="" decoding="async" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} />

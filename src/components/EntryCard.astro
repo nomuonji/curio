@@ -1,0 +1,11 @@
+---
+import Art from './Art.astro';
+import { tone, entryUrl } from '../lib/entries';
+const { entry, class: className = '' } = Astro.props;
+const d=entry.data;
+---
+<a class:list={['tile',tone(d.art,d.color),className]} href={entryUrl(entry.id)} data-entry={entry.id}>
+ <div class="tile-copy"><span class="pill">{d.kind}</span><h3>{d.title}</h3></div>
+ <Art art={d.art} />
+ <span class="tile-arrow" aria-hidden="true">↗</span>
+</a>
