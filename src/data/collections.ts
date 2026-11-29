@@ -3,5 +3,7 @@ export const collections=[
  {id:'ango-two-sides',title:'安吾の真面目な話と、変な話。',note:'同じ作家なのに、読み味がぜんぜん違う。',entries:['ango-daraku','ango-wind']},
  {id:'making-weird-things',title:'何を作ってもいい機械。',note:'AIで作ったロボットと映像。性能だけではない面白さ。',entries:['hebocon-2026','stick-guitar','editing-tool','dualview']},
  {id:'meiji-design',title:'明治の花火、売り方から見る。',note:'海外の紹介と横浜の原資料を行き来する。',entries:['fireworks-catalogue','yokohama-hirayama','hirayama-day']},
- {id:'sound-play',title:'画面を鳴らしてみる。',note:'録音を素材にする遊びと、指先で音を作る遊び。',entries:['citizen-dj','patatap']}
+ {id:'sound-play',title:'画面を鳴らしてみる。',note:'録音を素材にする遊びと、指先で音を作る遊び。',entries:['citizen-dj','patatap']},
+ {id:'ordinary-adventures',title:'わざわざ普通のことをする。',note:'網戸交換とビジネスホテル。日常の狭い一点を見に行く。',entries:['amido-timeattack','toyoko-first','himeji-signs']},
+ {id:'voices-and-sounds',title:'音がデータになる。',note:'録音された風景、鼻歌、言葉。それぞれ違う入口。',entries:['kikoeru-map','create-score','nobetsu','citizen-dj']}
 ];

@@ -16,3 +16,7 @@
 - [Citizen DJ](https://citizen-dj.labs.loc.gov/) — 歴史録音から制作への転用。
 - [Wikimedia Commons](https://commons.wikimedia.org/) — ファイル単位で原著・権利を確認し、画像だけでなく音声も探索。
 - [青空文庫・坂口安吾作品一覧](https://www.aozora.gr.jp/index_pages/person1095.html) — 代表作から短編、同時代評へ。
+
+- [DPZ新人賞](https://dailyportalz.jp/kiji/gekkan-shinjinsyo-202611) — 編集者が選んだ個人の原典を辿る。受賞を本人の好みと同一視しない。
+- [きこえる地図](https://map.kikoeru.org/) — 日本の環境音と場所の体験。
+- [The Met / Commons](https://www.metmuseum.org/art/collection/search/65707) — 書誌とファイルの権利だけでなく画像の実内容を検証。
