@@ -1,0 +1,13 @@
+# 情報源台帳（初版）
+出典ページの存在・説明を2026-11-29に検索で確認。実視聴・実使用・入店を意味しない。
+|情報源|得られるもの|次の探索|
+|---|---|---|
+|My Portal X受信箱|本人の関心の種|認証済み読取、全文欠損を区別。今回の題材は以前確認した50件のサンプル由来|
+|[USGS Planetary Names](https://planetarynames.wr.usgs.gov/)|惑星の正式地名|変な固有名詞から地名の由来へ|
+|[フヅクエ](https://fuzkue.com/)|読書に関する店・活動|店主の文章、読書の生活道具へ|
+|[Neal.fun](https://neal.fun/)|遊べるWeb作品|別の独立制作者へ横展開|
+|[The Public Domain Review](https://publicdomainreview.org/)|奇妙な歴史資料・図版|個別の原収蔵機関まで遡る|
+|[青空文庫](https://www.aozora.gr.jp/)|文学原文|一節から著者の他作品へ|
+|[GitHub](https://github.com/)|個人開発・OSS|README・リリース・実用条件を確認|
+|[YouTube](https://www.youtube.com/)|公式動画・作品|公式公開を優先し、視聴未確認を区別|
+|[Radio Garden](https://radio.garden/)、[WindowSwap](https://www.window-swap.com/)|体験型Web|目的なく楽しめる別領域へ|

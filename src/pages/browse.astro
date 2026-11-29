@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import EntryCard from '../components/EntryCard.astro';
+import PickCard from '../components/PickCard.astro';
 import { getEntries, shelfUrl } from '../lib/entries';
 const entries=(await getEntries()).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
 const kinds=[...new Set(entries.map(e=>e.data.kind))];
@@ -14,7 +14,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   <div class="search-category"><label for="category">カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
- <div class="tile-grid related-grid browse-grid" id="browse-results">{entries.map(entry=><div class="browse-item" data-kind={entry.data.kind} data-search={[entry.data.title,entry.data.description,entry.data.kind,entry.body??''].join(' ')}><EntryCard entry={entry}/></div>)}</div>
+ <div class="picks browse-grid" id="browse-results">{entries.map(entry=><div class="browse-item" data-kind={entry.data.kind} data-search={[entry.data.title,entry.data.description,entry.data.kind,...entry.data.tags,entry.data.teaser,entry.body??''].join(' ')}><PickCard entry={entry}/></div>)}</div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
 </Base>
 <script>

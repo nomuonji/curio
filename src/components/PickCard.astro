@@ -1,0 +1,15 @@
+---
+import Art from './Art.astro';
+import {entryUrl,tone} from '../lib/entries';
+const {entry}=Astro.props;
+const d=entry.data;
+const target=d.sources[0];
+const host=target?new URL(target.url).hostname.replace(/^www\./,''):'';
+---
+<article class:list={['pick',tone(d.art,d.color)]} data-pick={entry.id}>
+ <div class="pick-art"><Art art={d.art}/></div>
+ <div class="pick-copy"><div class="pick-meta"><span class="pill">{d.kind}</span><span>{d.format??'メモ'}</span>{host&&<span class="pick-host">{host}</span>}</div>
+ <h3>{d.title}</h3><p>{d.teaser??d.description}</p>
+ <div class="pick-actions">{target&&<a class="pick-open" href={target.url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}<a class="pick-detail" href={entryUrl(entry.id)}>紹介メモ</a></div>
+ </div>
+</article>

@@ -12,7 +12,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
  </div>
  <div class="station-stage">
  {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} data-slide data-entry={entry.id}>
-  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><a class="station-read" href={entryUrl(entry.id)}>続きを読む ↗</a></div>
+  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><div class="pick-actions">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<a class="pick-detail" href={entryUrl(entry.id)}>紹介メモ</a></div></div>
   <Art art={entry.data.art} eager={i===0}/>
  </article>)}
  </div>

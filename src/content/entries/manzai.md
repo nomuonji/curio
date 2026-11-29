@@ -1,15 +1,20 @@
 ---
-title: "漫才を見て、腹が痛くなりたい。"
-description: "笑える作品を探す。それ以上の目的はない。"
+title: "さや香の漫才を一本"
+description: "渋谷よしもと漫才劇場の公式公開ネタ。"
 kind: "笑いたい"
-date: 2026-11-29
-color: pink
-art: laugh
-draft: true
+date: "2026-11-29"
+color: "yellow"
+art: "laugh"
+format: "動画"
+sourceLabel: "YouTubeで漫才を見る"
+tags: ["お笑い","漫才","動画"]
+teaser: "2025年5月9日に劇場公式チャンネルで公開された、オープニングネタフェスティバルのさや香の漫才。"
+draft: false
 featured: false
-sources: []
+checked: "2026-11-29"
+sources: [{"title":"YouTubeで漫才を見る","url":"https://www.youtube.com/watch?v=W7TujuXZw00"}]
 ---
 
-評判の良い漫才を、実際に見られる場所から探す。
+2025年5月9日に劇場公式チャンネルで公開された、オープニングネタフェスティバルのさや香の漫才。
 
-何を面白いと思うかは、ネタごとに違う。考察よりも先に、まず笑える作品を見つけたい。
+動画の内容そのものは今回通しで視聴していない。公式公開作品への案内であり、面白さの実視聴評価ではない。

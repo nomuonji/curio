@@ -1,15 +1,20 @@
 ---
-title: "何に使うんだ、これ。"
-description: "作った人が一番楽しそうな道具を集めたい。"
-kind: "変なもの"
-date: 2026-11-29
-color: green
-art: misc
-draft: true
+title: "昔のインターネットの博物館"
+description: "かつてのWebサイトやネット文化を一つずつ覗ける。"
+kind: "ネットの寄り道"
+date: "2026-11-29"
+color: "purple"
+art: "misc"
+format: "サイト"
+sourceLabel: "Internet Artifactsを開く"
+tags: ["Web","ネット文化","歴史"]
+teaser: "Internet Artifactsには1996年版の映画Space Jamのサイトや、Zombo.comなど、昔のインターネットの断片が並ぶ。展示はリンク先の参考資料まで含めて楽しめる。"
+draft: false
 featured: false
-sources: []
+checked: "2026-11-29"
+sources: [{"title":"Internet Artifactsを開く","url":"https://neal.fun/internet-artifacts/"}]
 ---
 
-目的が狭すぎる道具や、解決する問題の方が珍しい発明を探したい。
+Internet Artifactsには1996年版の映画Space Jamのサイトや、Zombo.comなど、昔のインターネットの断片が並ぶ。展示はリンク先の参考資料まで含めて楽しめる。
 
-便利さだけでなく、思いついた人の視点が面白いものを選ぶ。
+英語サイト。懐かしいというより、今のSNSとは全然違うネットの使われ方を眺める場所。
