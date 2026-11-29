@@ -1,3 +1,5 @@
 # curio production entrypoint
 毎回 docs/EDITORIAL.md を最新版として読む。docs/editorial/SOURCES.md の情報源と docs/editorial/CHANGELOG.md の実績を参照し、実際の関心シグナル→具体的な対象の探索→原典確認→短い紹介→静的サイト追加→ビルド検証まで行う。
 閲覧者が検索しなくてもホームで紹介内容が読め、直接外部へ行けることを維持する。管理画面にしない。私的いいねデータを公開しない。本人FBとAI仮説は分離。運用方法に改善があれば本書・編集方針・履歴を実際に更新。新規Scheduled Taskは作らない。
+
+改善作業時は docs/IMPROVEMENT_TRACKER.md を読み、開始前に対象ID、実施後に成果・検証・残件を更新する。媒体の原典・権利・本人評価・動作検証は別々の証拠として扱う。保存した評価JSONは本人が提供した場合にのみ取り込む。

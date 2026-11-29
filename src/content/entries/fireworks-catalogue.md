@@ -12,7 +12,12 @@ teaser: "1880年代ごろの日本の花火カタログを集めたThe Public Do
 draft: false
 featured: false
 checked: "2026-11-29"
-sources: [{"title":"花火の図版を見る","url":"https://publicdomainreview.org/collection/japanese-fireworks-catalogues/"}]
+sources: [{"title":"花火の図版を見る","url":"https://publicdomainreview.org/collection/japanese-fireworks-catalogues/"},{"title":"横浜市立図書館・原資料","url":"https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/shuroku/hirayama.html"}]
+creator: "平山煙火製造所ほか"
+language: "英語・日本語資料あり"
+access: "無料"
+originalDate: "1880年代頃"
+verification: "横浜市立図書館とPDRの資料説明を確認。PDRデジタル版の再利用条件は不明のため画像未転載"
 ---
 
 1880年代ごろの日本の花火カタログを集めたThe Public Domain Reviewの展示。夜空に開く花火が、独特の色や形のイラストで描かれている。

@@ -1,15 +1,15 @@
 ---
-import Art from './Art.astro';
-import {entryUrl,tone} from '../lib/entries';
+import SourceMedia from './SourceMedia.astro';
+import PickActions from './PickActions.astro';
+import {tone} from '../lib/entries';
 const {entry}=Astro.props;
-const d=entry.data;
-const target=d.sources[0];
+const d=entry.data;const target=d.sources[0];
 const host=target?new URL(target.url).hostname.replace(/^www\./,''):'';
 ---
-<article class:list={['pick',tone(d.art,d.color)]} data-pick={entry.id}>
- <div class="pick-art"><Art art={d.art}/></div>
+<article class:list={['pick',tone(d.art,d.color),d.media?'has-media':'text-pick',d.featured&&'featured-pick']} data-pick={entry.id} data-kind={d.kind}>
  <div class="pick-copy"><div class="pick-meta"><span class="pill">{d.kind}</span><span>{d.format??'メモ'}</span>{host&&<span class="pick-host">{host}</span>}</div>
- <h3>{d.title}</h3><p>{d.teaser??d.description}</p>
- <div class="pick-actions">{target&&<a class="pick-open" href={target.url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}<a class="pick-detail" href={entryUrl(entry.id)}>紹介メモ</a></div>
+ <h3>{d.title}</h3>{d.media&&<SourceMedia entry={entry}/>}<p>{d.teaser??d.description}</p>
+ {(d.creator||d.access||d.language||d.originalDate)&&<div class="pick-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</div>}
+ <PickActions entry={entry}/>
  </div>
 </article>

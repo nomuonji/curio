@@ -1,8 +1,9 @@
 ---
-import Art from './Art.astro';
+import SourceMedia from './SourceMedia.astro';
+import PickActions from './PickActions.astro';
 import { entryUrl, tone } from '../lib/entries';
 const { entries } = Astro.props;
-const cards = entries.slice(0,24);
+const cards = entries.slice(0,24); // capped for page weight; feed below remains available
 const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith('#')&&!s.startsWith('!['))?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]/g,'').slice(0,180) || entry.data.description;
 ---
 {cards.length>0 && <section class="discovery" aria-labelledby="discovery-heading" data-discovery>
@@ -12,8 +13,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
  </div>
  <div class="station-stage">
  {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} data-slide data-entry={entry.id}>
-  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><div class="pick-actions">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<a class="pick-detail" href={entryUrl(entry.id)}>紹介メモ</a></div></div>
-  <Art art={entry.data.art} eager={i===0}/>
+  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-deck">{entry.data.description}</p><p class="station-teaser">{teaser(entry)}</p><div class="station-links">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button></div></div>
+  {entry.data.media&&<SourceMedia entry={entry} compact={true}/>}
  </article>)}
  </div>
  <div class="station-bottom" hidden data-controls><div class="station-track" aria-hidden="true"><span data-progress></span></div><p data-status>自動で次の話題が届きます</p></div>
@@ -32,10 +33,11 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   const stage=root.querySelector<HTMLElement>('.station-stage')!;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
-  const duration=22000;
+  const duration=()=>slides[index]?.querySelector('.source-video')?35000:slides[index]?.querySelector('.source-gallery')?28000:Math.max(12000, Math.min(25000, (slides[index]?.querySelector('.station-teaser')?.textContent?.length||0)*120+7000));
   let paused=motion.matches;
   try{const saved=localStorage.getItem('curio.station.paused');if(saved==='1')paused=true;else if(saved==='0'&&!motion.matches)paused=false;}catch{}
   const show=(n:number)=>{
+   const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    slides.forEach((s,i)=>s.hidden=i!==index);
    position.textContent=(index+1)+' / '+slides.length;
@@ -51,12 +53,13 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();},{threshold:[0,.3]});
    observer.observe(stage);
    const loop=(now:number)=>{
-    if(!paused&&onScreen&&!document.hidden&&!inside&&!focused){elapsed+=Math.min(now-last,250);if(elapsed>=duration)show(index+1);progress.style.width=Math.min(100,elapsed/duration*100)+'%';}
-    last=now;requestAnimationFrame(loop);
+    if(!paused&&onScreen&&!document.hidden&&!inside&&!focused){elapsed+=Math.min(now-last,500);if(elapsed>=duration())show(index+1);progress.style.width=Math.min(100,elapsed/duration()*100)+'%';}
+    last=now;
    };
-   requestAnimationFrame(loop);
+   window.setInterval(()=>loop(performance.now()),250);
    const setPaused=(v:boolean)=>{paused=v;last=performance.now();try{localStorage.setItem('curio.station.paused',v?'1':'0');}catch{}renderControls();};
    pause.addEventListener('click',()=>setPaused(!paused));
+   root.addEventListener('curio:play',()=>setPaused(true));
    prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
    stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){inside=true;renderControls();}});
    stage.addEventListener('pointerleave',()=>{inside=false;last=performance.now();renderControls();});

@@ -9,13 +9,13 @@ const kinds=[...new Map(entries.map(e=>[e.data.kind,{label:e.data.kind,color:ton
 const draftOnly=entries.length===0||entries.every(e=>e.data.draft);
 ---
 <Base noindex={draftOnly}>
- <section class="hero feed-hero" aria-label="curioについて">
+ <section class="hero feed-hero compact-hero" aria-label="curioについて">
   <div class="hero-copy"><p class="eyebrow">✦ インターネットの寄り道</p><h1><span>なんか気になる。</span></h1><p class="hero-deck">見つけたものを、いろいろ置いていく。</p><div class="hero-bottom">{entries.length>0&&<a class="random" id="random" href={entryUrl(entries[0].id)}>なんか見る ↗</a>}<a class="browse-link" href="/browse/">全部見る ↗</a></div></div>
   <div class="hero-scene"><Art art="cabinet" eager={true}/></div>
  </section>
  <DiscoveryStream entries={entries}/>
  <section id="new" class="issue"><div class="section-head"><h2 class="notepaper">拾ってきたもの。</h2><a class="text-link" href="/browse/">すべて見る ↗</a></div>
- <div class="picks">{entries.slice(0,18).map(entry=><PickCard entry={entry}/>)}</div>
+ <div class="picks home-feed">{entries.slice(0,18).map(entry=><PickCard entry={entry}/>)}</div>
  {entries.length===0&&<p class="empty">まだ拾いものがありません。</p>}
  <a class="all-entries" href="/browse/">もっと見る ↗</a></section>
  <section id="shelves" class="shelves"><h2><span>いろいろ置いてある。</span></h2><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>

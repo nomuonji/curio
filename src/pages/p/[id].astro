@@ -1,8 +1,9 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Art from '../../components/Art.astro';
-import EntryCard from '../../components/EntryCard.astro';
+import SourceMedia from '../../components/SourceMedia.astro';
+import PickActions from '../../components/PickActions.astro';
+import PickCard from '../../components/PickCard.astro';
 import { getEntries, entryUrl, shelfUrl, tone } from '../../lib/entries';
 export async function getStaticPaths() {
  const all=await getEntries();
@@ -14,17 +15,19 @@ const d=entry.data;
 ---
 <Base title={d.title+' | curio'} description={d.description} noindex={d.draft}>
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/browse/">記事一覧</a><span aria-hidden="true">/</span><a href={shelfUrl(d.kind)}>{d.kind}</a></nav>
- <article class="article"><header class:list={['article-head',tone(d.art,d.color)]}><div><a class="pill" href={shelfUrl(d.kind)}>{d.kind} ↗</a><h1>{d.title}</h1><p>{d.description}</p><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0,10)}</time></div><Art art={d.art} eager={true}/></header>
+ <article class="article"><header class:list={['article-head',tone(d.art,d.color)]}><div><a class="pill" href={shelfUrl(d.kind)}>{d.kind} ↗</a><h1>{d.title}</h1><p>{d.description}</p><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0,10)}</time></div></header>
  {d.draft && <aside class="draft-note">まだ調査・編集前の試作メモです。</aside>}
  {d.sources[0]&&<div class="article-source"><span>{d.format??'外部情報'} · {new URL(d.sources[0].url).hostname}</span><a class="station-read" href={d.sources[0].url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a></div>}
+ {d.media&&<SourceMedia entry={entry}/>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>
+ <PickActions entry={entry}/>
  <nav class="article-navigation" aria-label="次に読む">
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
  {next && <a class="article-step" href={entryUrl(next.id)}><span>次の記事 →</span><strong>{next.data.title}</strong></a>}
  </nav>
  <div class="article-actions"><a class="all-entries" href="/browse/">記事一覧へ</a>{randomUrls.length>0 && <a class="random" id="article-random" href={randomUrls[0]}>別の寄り道 ↗</a>}</div>
  </article>
- {related.length>0 && <section class="related"><h2 class="notepaper">もうちょっと寄り道。</h2><div class="tile-grid related-grid">{related.map(e=><EntryCard entry={e}/>)}</div></section>}
+ {related.length>0 && <section class="related"><h2 class="notepaper">もうちょっと寄り道。</h2><div class="picks">{related.map(e=><PickCard entry={e}/>)}</div></section>}
  <a class="back" href="/browse/">← 記事一覧へ</a>
 </Base>
 

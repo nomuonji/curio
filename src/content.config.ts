@@ -1,5 +1,11 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS only');
+const media = z.discriminatedUnion('type',[
+ z.object({type:z.literal('gallery'),images:z.array(z.object({url:https,alt:z.string().min(1),credit:z.string().min(1),rights:z.string().min(1),source:https})).min(1).max(8)}),
+ z.object({type:z.literal('youtube'),id:z.string().regex(/^[A-Za-z0-9_-]{11}$/),credit:z.string(),source:https}),
+ z.object({type:z.literal('quote'),text:z.string().min(1).max(300),credit:z.string(),source:https,rights:z.string()})
+]);
 const entries = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/entries' }),
   schema: z.object({
@@ -7,10 +13,11 @@ const entries = defineCollection({
     teaser: z.string().max(240).optional(),
     format: z.string().optional(), sourceLabel: z.string().optional(),
     tags: z.array(z.string()).default([]), checked: z.string().optional(),
+    media: media.optional(), creator: z.string().optional(), language: z.string().optional(), access: z.string().optional(), originalDate: z.string().optional(), verification: z.string().optional(), priority: z.number().int().default(0),
     color: z.enum(['yellow','pink','blue','green','purple','paper']),
     art: z.enum(['book','ice','planet','robot','curtain','laugh','thought','misc']),
     draft: z.boolean().default(true), featured: z.boolean().default(false),
-    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([])
+    sources: z.array(z.object({ title: z.string(), url: https })).default([])
   }).refine(d=>d.draft||Boolean(d.teaser&&d.sources.length&&d.sourceLabel&&d.format&&d.checked),{message:'Published picks require teaser, format, sourceLabel, checked and source URL'})
 });
 export const collections = { entries };
