@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Doodle from '../../components/Doodle.astro';
+export async function getStaticPaths() { return (await getCollection('entries')).map(entry=>({ params:{id:entry.id},props:{entry} })); }
+const {entry}=Astro.props;
+const {Content}=await render(entry);
+---
+<Base title={entry.data.title+' | curio'} description={entry.data.description}>
+  <a class="back" href="/">← 拾いものに戻る</a>
+  <article class="article"><header class={'article-head '+entry.data.color}><span class="pill">{entry.data.kind}</span><h1>{entry.data.title}</h1><p>{entry.data.description}</p><Doodle art={entry.data.art}/></header>
+  {entry.data.draft && <p class="draft-note">試作メモ：まだ調査・編集前の企画です。</p>}
+  <div class="prose"><Content />{entry.data.sources.length>0 && <section><h2>たどった先</h2>{entry.data.sources.map(s=><p><a href={s.url} rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div></article>
+  <a class="back" href="/">← 次の寄り道を探す</a>
+</Base>

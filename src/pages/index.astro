@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+const entries = (await getCollection('entries')).sort((a,b) => Number(b.data.featured)-Number(a.data.featured) || b.data.date.getTime()-a.data.date.getTime());
+const [lead, ...rest] = entries;
+const kinds = [...new Set(entries.map(e=>e.data.kind))];
+---
+<Base>
+  <section class="intro"><div><div class="eyebrow"><span class="live-dot"></span> インターネットの寄り道</div><h1>なんか<br/>気になる。</h1><p>面白いもの、変なもの、ちょっと使えるもの。<br class="desktop"/> 分けるのはあとでいい。</p></div><div class="intro-side"><span class="sticker">とくに<br/>用はない</span><Doodle art="misc"/><button id="random" class="random">なんか読む <span>↗</span></button></div></section>
+  <div id="new" class="section-head"><h2>今日の拾いもの<span>。</span></h2><small>試作号 / まだ編集中</small></div>
+  {lead && <a href={'/p/'+lead.id+'/'} class={'lead '+lead.data.color}><div class="lead-copy"><span class="pill">{lead.data.kind}</span><h2>{lead.data.title}</h2><p>{lead.data.description}</p><span class="read">ちょっと覗く ↗</span></div><div class="lead-art"><Doodle art={lead.data.art}/><span>＼ 寄り道推奨 ／</span></div></a>}
+  <section class="tile-grid" aria-label="読みもの">{rest.map((e,i)=><a href={'/p/'+e.id+'/'} class={'tile '+e.data.color} data-entry={e.id}><div class="tile-top"><span class="pill">{e.data.kind}</span><span class="index">{String(i+2).padStart(2,'0')}</span></div><Doodle art={e.data.art}/><h3>{e.data.title}</h3><p>{e.data.description}</p><span class="arrow">↗</span></a>)}</section>
+  <section id="shelves" class="shelves"><h2>いろいろ置いてある。</h2><p>気分で選んでいい。</p><div class="chips">{kinds.map(k=><a href={'/shelf/'+encodeURIComponent(k)+'/'}>{k} ↗</a>)}</div></section>
+</Base>
+<script define:vars={{ urls: entries.map(e=>'/p/'+e.id+'/') }}>
+  document.getElementById('random')?.addEventListener('click',()=>{ if(urls.length) location.href=urls[Math.floor(Math.random()*urls.length)]; });
+</script>
