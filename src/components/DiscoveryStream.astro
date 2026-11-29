@@ -3,7 +3,7 @@ import SourceMedia from './SourceMedia.astro';
 import PickActions from './PickActions.astro';
 import { entryUrl, tone } from '../lib/entries';
 const { entries } = Astro.props;
-const cards = entries.slice(0,24); // capped for page weight; feed below remains available
+const cards = entries.slice(0,24); // all current picks; revisit cap when inventory grows
 const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith('#')&&!s.startsWith('!['))?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]/g,'').slice(0,180) || entry.data.description;
 ---
 {cards.length>0 && <section class="discovery" aria-labelledby="discovery-heading" data-discovery>
@@ -40,6 +40,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   let paused=motion.matches;
   try{const saved=localStorage.getItem('curio.station.paused');if(saved==='1')paused=true;else if(saved==='0'&&!motion.matches)paused=false;}catch{}
   const show=(n:number)=>{
+   slides[index]?.querySelectorAll('audio').forEach(a=>a.pause());
    const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    slides.forEach((s,i)=>s.hidden=i!==index);
@@ -64,6 +65,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const setPaused=(v:boolean)=>{paused=v;last=performance.now();try{localStorage.setItem('curio.station.paused',v?'1':'0');}catch{}renderControls();};
    pause.addEventListener('click',()=>setPaused(!paused));
    root.addEventListener('curio:play',()=>setPaused(true));
+   root.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)setPaused(true);},true);
    prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
    stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){inside=true;renderControls();}});
    stage.addEventListener('pointerleave',()=>{inside=false;last=performance.now();renderControls();});

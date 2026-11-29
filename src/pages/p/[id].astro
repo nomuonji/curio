@@ -7,7 +7,7 @@ import PickCard from '../../components/PickCard.astro';
 import { getEntries, entryUrl, shelfUrl, tone } from '../../lib/entries';
 export async function getStaticPaths() {
  const all=await getEntries();
- return all.map((entry,i)=>({params:{id:entry.id},props:{entry,previous:all[i-1],next:all[i+1],randomUrls:all.filter(e=>e.id!==entry.id).map(e=>entryUrl(e.id)),related:[...all.filter(e=>e.id!==entry.id && e.data.kind===entry.data.kind),...all.filter(e=>e.id!==entry.id && e.data.kind!==entry.data.kind)].slice(0,3)}}));
+ return all.map((entry,i)=>({params:{id:entry.id},props:{entry,previous:all[i-1],next:all[i+1],randomUrls:all.filter(e=>e.id!==entry.id).map(e=>entryUrl(e.id)),related:all.filter(e=>e.id!==entry.id).map(e=>({e,score:e.data.tags.filter(t=>entry.data.tags.includes(t)).length*2+Number(e.data.kind===entry.data.kind)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.e)}}));
 }
 const {entry,related,previous,next,randomUrls}=Astro.props;
 const {Content}=await render(entry);

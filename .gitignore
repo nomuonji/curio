@@ -3,3 +3,6 @@ dist/
 .astro/
 .env*
 screenshots/
+
+.private/
+curio-feedback.json

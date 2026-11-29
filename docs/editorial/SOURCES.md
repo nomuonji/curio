@@ -11,3 +11,8 @@
 |[GitHub](https://github.com/)|個人開発・OSS|README・リリース・実用条件を確認|
 |[YouTube](https://www.youtube.com/)|公式動画・作品|公式公開を優先し、視聴未確認を区別|
 |[Radio Garden](https://radio.garden/)、[WindowSwap](https://www.window-swap.com/)|体験型Web|目的なく楽しめる別領域へ|
+
+- [デイリーポータルZ・これすごくない？](https://dailyportalz.jp/koresugo) — 短い街の観察。個人投稿→作者探索。
+- [Citizen DJ](https://citizen-dj.labs.loc.gov/) — 歴史録音から制作への転用。
+- [Wikimedia Commons](https://commons.wikimedia.org/) — ファイル単位で原著・権利を確認し、画像だけでなく音声も探索。
+- [青空文庫・坂口安吾作品一覧](https://www.aozora.gr.jp/index_pages/person1095.html) — 代表作から短編、同時代評へ。

@@ -16,12 +16,12 @@ try{
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'なんか気になる。');
    const total=await page.locator('.station-card').count();assert.ok(total>=2);assert.ok(await page.locator('.pick').count()>=2);
-   const urls=await page.locator('.picks .pick-detail').evaluateAll(els=>els.map(e=>e.href));
+   const urls=await page.locator('.station-card h3 a').evaluateAll(els=>els.map(e=>e.href));
    const shelves=await page.locator('.chips a').evaluateAll(els=>els.map(e=>e.href));
    await page.evaluate(async()=>{const imgs=[...document.images].filter(i=>!i.hasAttribute('data-external-image'));imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
    assert.equal(await page.locator('img:not([data-external-image])').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
-   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.ok(await page.locator('.home-feed [data-pick=manzai] [data-play-video]').isVisible());assert.equal(await page.locator('iframe').count(),0);await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.ok(await page.locator('.home-feed [data-pick=manzai] [data-play-video]').isVisible());assert.equal(await page.locator('iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
    // Fake only the clock, not the discovery state: verify timed advancement and pause.
    await page.locator('.station-stage').scrollIntoViewIfNeeded();
    await page.mouse.move(1,1);

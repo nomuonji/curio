@@ -1,4 +1,4 @@
-# curio 編集方針 v1.0 — 外の世界が主役
+# curio 編集方針 v1.2 — 外の世界が主役
 
 目的は本人の好奇心を広げること。AIの文章を読ませるのではなく、実在する作品・動画・サイト・ツール・物・店・記事・資料を仕入れ、短い紹介を添え、読者が直接その対象に出会えるようにする。文学も笑いも生活も技術も混ざってよい。真面目な考察は必要な時だけ。毎回の制作でこの方針自体を検証・改訂する。
 
@@ -20,3 +20,6 @@
 ## データと更新
 公開用ファイルは src/content/entries/*.md。必須: title, description, kind, date, color, art, draft, format, sourceLabel, teaser, checked, sources（先頭を主リンク）。tags は内部検索用の自由な複数タグ。AIの推定した関心、私的な投稿ID・全文・評価はMy Portal内に留める。下書きは既定で非表示（CURIO_INCLUDE_DRAFTS=1で編集プレビューのみ）。
 次の制作担当は AGENTS.md と本書、docs/editorial/SOURCES.md、docs/editorial/CHANGELOG.md を読み、掲載済み一覧を確認。既存の版を更新する際は変更理由・実際の成果・反例・本人評価の有無を記録。長文を増やすことや処理件数を目的化しない。
+
+## 改善の実行条件
+実物・音声・動画は権利確認の範囲に従う。確認不能ならリンクで紹介し、素材の再利用や試聴を捏造しない。素材の主出典はビルドで重複検査する。本人が提供した私的評価・いいねの正規取得には [INTAKE.md](editorial/INTAKE.md) を使用。毎回の編集は [OPERATIONS.md](editorial/OPERATIONS.md) と改善台帳を更新する。
