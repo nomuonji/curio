@@ -10,6 +10,9 @@ function state(mount:HTMLElement,value:'loading'|'rendered'|'failed'){
  if(value!=='loading'){clearTimeout(timers.get(mount));timers.delete(mount);}
  if(value==='failed')mount.querySelector('iframe')?.remove();
 }
+const measuredHeights=new Map<string,number>();
+const heightKey=(mount:HTMLElement)=>mount.dataset.embedUrl+':'+Math.round(Math.min(550,mount.clientWidth)/20);
+const initialHeight=(mount:HTMLElement)=>{const width=Math.min(550,mount.clientWidth);const desktop=Number(mount.dataset.reserveDesktop)||320,mobile=Number(mount.dataset.reserveMobile)||320;const fraction=Math.max(0,Math.min(1,(width-294)/(550-294)));return measuredHeights.get(heightKey(mount))??Math.round(mobile+(desktop-mobile)*fraction);};
 let serial=0;
 const mountFrame=(mount:HTMLElement)=>{
  if(mount.querySelector('iframe'))return;
@@ -19,7 +22,7 @@ const mountFrame=(mount:HTMLElement)=>{
  frame.id='curio-x-'+(++serial);
  frame.title='Xの元投稿';
  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
- frame.referrerPolicy='no-referrer';frame.style.height='220px';
+ frame.referrerPolicy='no-referrer';frame.style.height=initialHeight(mount)+'px';
  const u=new URL('/embed/Tweet.html',provider);
  u.search=new URLSearchParams({id,dnt:'true',hideThread:'true',hideCard:'false',theme:'light',lang:'ja',origin:location.origin,embedId:frame.id,frame:'false'}).toString();
  frame.src=u.href;
@@ -39,7 +42,7 @@ window.addEventListener('message',e=>{
  if(msg.method==='twttr.private.no_results'){state(mount,'failed');return;}
  if(msg.method==='twttr.private.resize'){
   const h=msg.params?.[0]?.height;
-  if(typeof h==='number'&&Number.isFinite(h)&&h>0)frame.style.height=Math.max(60,Math.min(2400,h))+'px';
+  if(typeof h==='number'&&Number.isFinite(h)&&h>0){const height=Math.max(60,Math.min(2400,h));frame.style.height=height+'px';measuredHeights.set(heightKey(mount),height);}
  }
  if(msg.method==='twttr.private.rendered'||msg.method==='twttr.private.results')state(mount,'rendered');
 });
