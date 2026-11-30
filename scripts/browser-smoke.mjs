@@ -316,10 +316,11 @@ try{
    await p.clock.runFor(500);assert.equal(await current(),newest.id,'slow load must not consume the viewing interval');
    const countdown=await status();assert.match(countdown,/^約[0-9]+秒で次へ$/);assert.ok(Number(countdown.match(/[0-9]+/)[0])>=13,'reader retains time after loading: '+countdown);
    // Focused links and scroll-away reading prevent automatic replacement.
-   await active().locator('.trail-original').focus();await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.equal(await current(),newest.id,'focused link stays in place');
-   await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:not([hidden]) .trail-post').getBoundingClientRect();scrollBy(0,h.bottom+30);});
+   await active().locator('.trail-original').focus();await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.clock.runFor(60000);assert.equal(await current(),newest.id,'focused link stays in place');
+   await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:not([hidden]) .trail-post').getBoundingClientRect();scrollBy({top:h.bottom+30,behavior:'instant'});});
+   assert.ok(await p.evaluate(()=>document.querySelector('.trail-card:not([hidden]) .trail-post').getBoundingClientRect().top<-32),'scroll position reached');
    await p.clock.runFor(60000);assert.equal(await current(),newest.id,'scroll-away reading stays in place');
-   await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.notEqual(await current(),newest.id,'automatic advance resumes at the reading start');
+   await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.clock.runFor(60000);assert.notEqual(await current(),newest.id,'automatic advance resumes at the reading start');
    // All published origins remain reachable in publication order; hidden embeds are removed.
    await p.evaluate(()=>{localStorage.removeItem('curio.reader.v1');localStorage.setItem('curio.trail.paused','1');});
    await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture(0,Number(new URL(r.request().url()).searchParams.get('id').slice(-1))%2?1100:160)}));
@@ -348,7 +349,7 @@ try{
    while(await current()!==galleryId){assert.ok(!(await p.locator('[data-trail-next]').isDisabled()));await p.locator('[data-trail-next]').click();}
    const gallerySeconds=await readSeconds();assert.ok(gallerySeconds>textSeconds,'image gallery gets more time than this short text article');
    while(await current()!==monkeyId){assert.ok(!(await p.locator('[data-trail-prev]').isDisabled()));await p.locator('[data-trail-prev]').click();}
-   await active().locator('[data-monkey-run]').click();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});await p.clock.runFor(60000);assert.equal(await current(),monkeyId,'playing a local work explicitly pauses delivery');
+   await active().locator('[data-monkey-run]').click();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.evaluate(()=>{document.activeElement.blur();scrollTo({top:0,behavior:'instant'});});await p.clock.runFor(60000);assert.equal(await current(),monkeyId,'playing a local work explicitly pauses delivery');
    console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true}));
   }finally{await rc.close();}
  }
