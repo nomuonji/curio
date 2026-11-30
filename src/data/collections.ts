@@ -21,4 +21,5 @@ export const collections=[
  {id:'unhelpful-heroes',title:'うまくいかないのに、話がうまい。',note:'自転車の練習、きのこの会議、博士の言い分。',entries:['souseki-bicycle','yumeno-mushrooms','ango-wind']}
  ,{id:'everyday-oddities',title:'日用品をまじまじと見る。',note:'安全ピン、歯ブラシ、菓子缶。それぞれの物をわざわざ集めた人たち。',entries:['safety-pin-morley','toothbrush-collection','yokumoku-second-life']}
  ,{id:'words-misbehaving',title:'言葉が勝手にふざける。',note:'哲学者の名前と菓子、手書きの貝、そして文字の見た目。',entries:['kuki-puns','reed-clam-letter','dakuten-graphics']}
+ ,{id:'tools-not-quite-right',title:'道具の小さな不便。',note:'机のハサミ、お辞儀の帽子、一本の安全ピン。',entries:['scissors-two-inventions','auto-salute-hat','safety-pin-morley']}
 ];
