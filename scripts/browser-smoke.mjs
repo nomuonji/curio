@@ -219,8 +219,8 @@ try{
    await page.locator('.archive-feed summary').click();assert.ok(await page.locator('.archive-feed [data-pick="'+excluded+'"]').isVisible());
    const firstHeading=page.locator('.home-feed .pick h3').first();await firstHeading.scrollIntoViewIfNeeded();
    await page.waitForFunction(id=>!!JSON.parse(localStorage.getItem('curio.reader.v1')).magazineShown[id],firstFour[0]);
-   await page.goto(base+'/browse/');const game=page.locator('.browse-item[data-id="pippin-office"] .pick-open');
-   assert.equal(await game.count(),1);assert.equal(await game.getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('curio.reader.v1'));delete s.seen['pippin-office'];localStorage.setItem('curio.reader.v1',JSON.stringify(s));});await game.evaluate(a=>{a.addEventListener('click',e=>e.preventDefault(),{once:true});a.click();});assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('curio.reader.v1')).seen['pippin-office']));
+   await page.goto(base+'/browse/');const browseGame=page.locator('.browse-item[data-id="pippin-office"] .pick-open');
+   assert.equal(await browseGame.count(),1);assert.equal(await browseGame.getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('curio.reader.v1'));delete s.seen['pippin-office'];localStorage.setItem('curio.reader.v1',JSON.stringify(s));});await browseGame.evaluate(a=>{a.addEventListener('click',e=>e.preventDefault(),{once:true});a.click();});assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('curio.reader.v1')).seen['pippin-office']));
    assert.deepEqual(errors,[]);
    await context.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
