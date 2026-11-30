@@ -1,5 +1,6 @@
 import {chromium,request} from 'playwright';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const {items}=JSON.parse(await readFile('dist/catalog.json','utf8'));
 const out=[];
@@ -25,9 +26,18 @@ try{
  for(const item of items.filter(e=>e.media?.type==='audio')){
   let response;
   try{
-   response=await api.get(item.media.url,{timeout:25000,failOnStatusCode:false});
-   assert.ok(response.ok(),'HTTP '+response.status());
-   const bytes=await response.body();
+   let bytes;const delivery=item.media.localUrl??item.media.url;
+   if(item.media.localUrl){
+    const file=resolve('dist','.'+item.media.localUrl);assert.ok(file.startsWith(resolve('dist')+sep),'invalid local media path');
+    bytes=await readFile(file);
+   }else{
+    response=await api.get(delivery,{timeout:25000,failOnStatusCode:false});
+    if([429,403,503].includes(response.status())){
+     out.push({id:item.id,passed:null,status:'external-unavailable',http:response.status(),delivery:'remote',scope:'provider refused request; audio not verified; no retry or bypass'});
+     continue;
+    }
+    assert.ok(response.ok(),'HTTP '+response.status());bytes=await response.body();
+   }
    const signal=await page.evaluate(async (b64)=>{
     const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     const ctx=new AudioContext();
@@ -38,7 +48,7 @@ try{
    },bytes.toString('base64'));
    assert.ok(signal.duration>0&&signal.rms>0&&signal.peak>0,'empty signal');
    if(item.media.duration)assert.ok(Math.abs(signal.duration-item.media.duration)<3,'duration differs from catalog');
-   out.push({id:item.id,passed:true,bytes:bytes.length,...signal,scope:'complete audio decoding and sampled signal, not listening'});
+   out.push({id:item.id,passed:true,status:'decoded',delivery:item.media.localUrl?'bundled':'remote',bytes:bytes.length,...signal,scope:'complete audio decoding and sampled signal, not listening'});
   }catch(e){out.push({id:item.id,passed:false,error:e.message});}
   finally{await response?.dispose();}
  }
@@ -46,4 +56,7 @@ try{
 }finally{await api.dispose();await browser.close();}
 for(const e of out)console.log('ORIGINAL_EXPERIENCE '+JSON.stringify(e));
 await writeFile('screenshots/original-experiences.json',JSON.stringify(out,null,2)+'\n');
-if(out.some(e=>!e.passed))process.exitCode=1;
+const summary={passed:out.filter(e=>e.passed===true).length,failed:out.filter(e=>e.passed===false).length,unverified:out.filter(e=>e.passed===null).length};
+console.log('ORIGINAL_EXPERIENCE_SUMMARY '+JSON.stringify(summary));
+if(summary.failed)process.exitCode=1;
+if(summary.unverified)console.log('::warning::External availability incomplete; blocked items are NOT verified.');
