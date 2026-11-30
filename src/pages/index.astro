@@ -20,7 +20,7 @@ const archive=[...visual,...brief];
 <Base noindex={draftOnly}>
  {entries.length===0&&<h1>Curio</h1>}
  <PostTrails home={true}/>
- <div class="archive-divider"><h2>過去の拾いもの</h2><p>以前の作品をもう一度、気分で寄り道できます。</p></div>
+ <div class="archive-divider"><h2>過去の拾いもの</h2><p>以前の作品をもう一度、気分で寄り道できます。新着とは別の過去探索です。</p></div>
  <DiscoveryStream entries={older}/>
  <nav class="home-shortcuts" aria-label="別の寄り道">{entries.length>0&&<a class="random" id="random" data-random-urls={JSON.stringify(older.map(e=>entryUrl(e.id)))} href={entryUrl((older[0]??entries[0]).id)}>過去からなんか見る ↗</a>}<a class="browse-link" href="/browse/">全部見る ↗</a><a class="browse-link" href="/from-posts/">投稿から寄り道 ↗</a></nav>
  <section id="new" class="issue"><div class="section-head"><h2 class="notepaper">過去の作品棚。</h2><a class="text-link" href="/browse/">すべて見る ↗</a></div>
