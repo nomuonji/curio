@@ -48,7 +48,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   let paused=motion.matches;
   try{const saved=localStorage.getItem('curio.station.paused');if(saved==='1')paused=true;else if(saved==='0'&&!motion.matches)paused=false;}catch{}
   const show=(n:number,queue=slides)=>{
-   slides[index]?.querySelectorAll('audio').forEach(a=>a.pause());
+   slides[index]?.querySelectorAll('audio,video').forEach(a=>a.pause());
    const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    slides=queue;index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    allSlides.forEach(s=>{const hide=s!==slides[index];s.hidden=hide;s.inert=hide;if(hide)s.setAttribute('aria-hidden','true');else s.removeAttribute('aria-hidden');});

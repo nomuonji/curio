@@ -120,6 +120,24 @@ try{
      const dimensions=await images.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));
      assert.ok(dimensions.every(([w,h])=>w>=600&&h>=800),'patent drawings must be legible, not low-resolution thumbnails');console.log('hat scan dimensions '+JSON.stringify(dimensions));
    }
+   // Native film: no network until requested, and a failed provider leaves the source reachable.
+   await page.goto(base+'/p/fantasmagorie-cohl/');
+   const film=page.locator('.article .source-film');const video=film.locator('video');
+   assert.equal(await video.getAttribute('src'),null);
+   await page.route('**/Fantasmagorie_*.360p.mp4',r=>r.abort('failed'));
+   await film.locator('[data-play-film]').click();
+   await film.locator('.film-fallback').waitFor({state:'visible'});
+   assert.ok((await film.locator('.film-fallback a').getAttribute('href')).includes('commons.wikimedia.org'));
+   await page.unroute('**/Fantasmagorie_*.360p.mp4');
+   if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
+     await page.goto(base+'/p/fantasmagorie-cohl/');
+     await page.locator('.article [data-play-film]').click();
+     const movie=page.locator('.article .source-film video');
+     await movie.evaluate(v=>{v.muted=true;});
+     await page.waitForFunction(()=>{const v=document.querySelector('.article .source-film video');return v.videoWidth>0&&v.currentTime>.2;},{},{timeout:25000});
+     const facts=await movie.evaluate(v=>({duration:v.duration,width:v.videoWidth,height:v.videoHeight}));assert.ok(Math.abs(facts.duration-98.2)<3);console.log('native film decoded '+JSON.stringify(facts));
+     for(const t of [5,35,65,94]){await movie.evaluate(async(v,t)=>{v.pause();await new Promise(resolve=>{v.addEventListener('seeked',resolve,{once:true});v.currentTime=t;});},t);await movie.screenshot({path:'screenshots/film-'+t+'.png'});}
+   }
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
    // Licensed local copy should play without contacting the upstream provider.
    await page.goto(base+'/p/singing-saw/');
