@@ -94,6 +94,15 @@ try{
    const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));
    assert.ok(savedIds.includes(ids[2])&&savedIds.includes(ids[7]),'cross-tab saves preserved');
    await tab.close();
+   await page.goto(base+'/p/fireflies-case/');
+   const fire=page.locator('.article [data-fireflies]').first();
+   const canvas=fire.locator('canvas');const still=await canvas.evaluate(c=>c.toDataURL());
+   await fire.locator('[data-firefly-mode=sync]').click();
+   assert.equal(await fire.locator('[data-firefly-mode=sync]').getAttribute('aria-pressed'),'true');
+   await page.waitForFunction(old=>document.querySelector('.article [data-fireflies] canvas').toDataURL()!==old,still);
+   await fire.locator('[data-firefly-pause]').click();const stopped=await canvas.evaluate(c=>c.toDataURL());await page.waitForTimeout(180);assert.equal(await canvas.evaluate(c=>c.toDataURL()),stopped);
+   await fire.locator('[data-firefly-reset]').click();assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),stopped);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    // Verify real one- and two-image layouts, including narrow viewports.
    for(const [id,count] of [['terada-phonograph',1],['auto-salute-hat',2]]){
     await page.goto(base+'/p/'+id+'/');
