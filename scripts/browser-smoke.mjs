@@ -28,12 +28,16 @@ try{
    if(process.env.CURIO_MEDIA_CHECK==='1'){const firstGallery=page.locator('.home-feed [data-pick=auto-salute-hat] .gallery-image img');await firstGallery.first().scrollIntoViewIfNeeded();await firstGallery.evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));});assert.ok(await firstGallery.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)),'scrolled real gallery images decoded');await page.screenshot({path:'screenshots/'+name+'-scrolled-gallery.png'});await page.evaluate(()=>scrollTo(0,0));}
    // The real game must be the first actionable destination, not its explanatory page.
    const game=page.locator('.station-card[data-entry=pippin-office]');assert.equal(await game.locator('.station-links a').first().getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.equal(await game.locator('.station-source-secondary').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/info/');
-   const gamePage=await context.newPage();await gamePage.goto(base+'/p/pippin-office/');assert.equal(await gamePage.locator('.article-source [data-demo-link]').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.ok(await gamePage.locator('.article-source [data-demo-link]').isVisible());assert.ok(await gamePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await gamePage.close();
    // Fake only the clock, not the discovery state: verify timed advancement and pause.
-   await page.locator('.station-stage').scrollIntoViewIfNeeded();
-   await page.mouse.move(1,1);
-   await page.waitForTimeout(150);
-   const beforeHeight=await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height);
+   await page.bringToFront();
+    await page.locator('.station-stage').scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    await page.waitForFunction(()=>document.visibilityState==='visible'&&document.querySelector('[data-status]')?.textContent?.includes('次の話題まで'));
+    // Reset elapsed time using the real controls after screenshots and scrolling.
+    await page.locator('[data-next]').click();await page.locator('[data-prev]').click();
+    assert.equal(await page.locator('[data-position]').innerText(),'1 / '+total);
+    await page.waitForFunction(()=>document.querySelector('[data-status]')?.textContent?.includes('次の話題まで'));
+    const beforeHeight=await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height);
    assert.ok(beforeHeight<=(name==='mobile'?481:361),'channel height bounded');
    assert.ok(await page.locator('.station-card:visible .station-links').evaluate(e=>e.getBoundingClientRect().bottom<=e.closest('.station-card').getBoundingClientRect().bottom+1),'first work controls fit without internal scroll');
    if(name==='desktop')await page.locator('.station-stage').hover({position:{x:10,y:10}});
@@ -50,6 +54,8 @@ try{
    const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('[data-feedback-panel] summary').click();await saved.locator('[data-feedback=quality]').click();assert.equal(await saved.locator('[data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.goto(base);
    await page.evaluate(()=>localStorage.removeItem('curio.station.paused'));
    await page.clock.resume();
+   const gamePage=await context.newPage();await gamePage.goto(base+'/p/pippin-office/');assert.equal(await gamePage.locator('.article-source [data-demo-link]').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.ok(await gamePage.locator('.article-source [data-demo-link]').isVisible());assert.ok(await gamePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await gamePage.close();
+    await page.bringToFront();
    const article=await page.goto(urls[0]);assert.equal(article.status(),200);
    assert.ok(await page.locator('.article h1').isVisible());
    assert.equal(await page.locator('.draft-note').count(),0);assert.ok(await page.locator('.article-source a').isVisible());
