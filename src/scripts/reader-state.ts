@@ -15,6 +15,21 @@ const update=()=>{
 };
 document.addEventListener('click',e=>{
  const t=e.target;if(!(t instanceof Element))return;
+ const random=t.closest<HTMLAnchorElement>('[data-random-urls]');
+ if(random&&e instanceof MouseEvent&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+  try{
+   const urls:unknown=JSON.parse(random.dataset.randomUrls||'[]');
+   if(Array.isArray(urls)){
+    const valid=urls.filter((u):u is string=>typeof u==='string'&&/^\/p\/[a-z0-9-]+\/$/.test(u));
+    const id=(u:string)=>u.slice(3,-1);
+    const eligible=valid.filter(u=>!(state.feedback[id(u)]||[]).some(v=>v==='known'||v==='topic'));
+    const unseen=eligible.filter(u=>!state.seen[id(u)]&&!state.shown[id(u)]);
+    const unopened=eligible.filter(u=>!state.seen[id(u)]);
+    const pool=unseen.length?unseen:unopened.length?unopened:eligible.length?eligible:valid;
+    if(pool.length){e.preventDefault();location.href=pool[Math.floor(Math.random()*pool.length)];return;}
+   }
+  }catch{/* preserve ordinary navigation */}
+ }
  const save=t.closest<HTMLButtonElement>('[data-save]');
  if(save){const id=save.dataset.save!;state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];if(!persist())alert('端末への保存に失敗しました。');update();return;}
  const feedback=t.closest<HTMLButtonElement>('[data-feedback]');
@@ -27,5 +42,6 @@ document.querySelectorAll<HTMLImageElement>('[data-external-image]').forEach(img
 document.querySelectorAll<HTMLAudioElement>('.source-audio audio').forEach(audio=>audio.addEventListener('error',()=>{const fallback=audio.parentElement?.querySelector<HTMLElement>('.audio-fallback');if(fallback)fallback.hidden=false;}));
 document.querySelector('[data-export]')?.addEventListener('click',()=>{const data=new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download='curio-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 document.addEventListener('curio:shown',e=>{const id=(e as CustomEvent).detail?.id;if(typeof id==='string'){state.shown[id]=new Date().toISOString();persist();}});
+const currentEntry=document.querySelector<HTMLElement>('[data-current-entry]')?.dataset.currentEntry;if(currentEntry)mark(currentEntry);
 window.addEventListener('pageshow',()=>{try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state={...blank(),...raw};}catch{}update();});
 update();

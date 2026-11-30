@@ -31,3 +31,7 @@
 - [オモコロ杯第5回](https://omocoro.jp/kiji/132432/) — 編集者の審査から受賞者の個人ブログへ。選評ではなく原作品を採用。
 - [おにノート](https://oni-gawara.hatenablog.com/) — 観察から仮説・実験・結末までの記録。
 - [Google Creatability: Seeing Music](https://experiments.withgoogle.com/seeing-music) — アクセシビリティと音の可視化。操作可否と制作元の説明を分ける。
+
+- [Damiano Tagliaferriの作品一覧](https://icutter.itch.io/) — ゲームジャム作品から、実際のルールや遊び方が具体的に確認できる作品へ。Neverwashを選定。作者の他作品も調査したが、同じ作者への偏りを避ける。
+- [Skullbutton Interactive](https://skullbutton.itch.io/) — 思考実験をゲームにする個人制作者。作品ページにある設計の背景を含めて確認。
+- [Jesse Andersonの実験記録](https://www.jesse-anderson.com/2011/10/a-few-million-monkeys-randomly-recreate-every-work-of-shakespeare/) — 断片のランダム生成から可視化作品へ辿る。作者の数値と独立実測を区別。
