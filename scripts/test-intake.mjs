@@ -4,6 +4,12 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {makeDiscoveryQueue} from './lib/editorial-queue.mjs';
+const now=Date.parse('2026-11-30T00:00:00Z');
+const queue=makeDiscoveryQueue({now,saved:[{postId:'1',url:'https://x.com/a/status/1',text:'full',handle:'a',media:[],context:{links:[{url:'https://example.org/new?utm_source=x'},{url:'https://example.org/rejected'},{url:'https://example.org/published'}]}},{postId:'2',url:'https://x.com/b/status/2',text:'full',media:[{}]},{postId:'3',url:'https://x.com/c/status/3',text:'already published'}],annotations:[{postId:'1',version:'v1',annotatedAt:'2026-11-29T00:00:00Z',topics:['音'],entities:['creator'],missingFields:[],interestHypotheses:[{reason:'sound',evidence:'actual text',confidence:.5}]}],catalog:[{id:'a',tags:['音'],originPost:{url:'https://x.com/c/status/3'},sources:[{url:'https://example.org/published'}]}],reviews:{run:{id:'run',recordedAt:'2026-11-29T00:00:00Z',nextExperiment:'other source',candidates:[{url:'https://example.org/rejected',decision:'rejected',route:'creator',reviewReason:'weak'},{url:'https://example.org/published',decision:'selected',entryId:'a',route:'entity'}]}},feedback:{feedback:{a:['more','quality']},feedbackAt:{a:{more:'2026-11-29T00:00:00Z',quality:'2025-01-01T00:00:00Z'}}}});
+assert.deepEqual(queue.origins.map(o=>o.postId),['1','2']);
+assert.equal(queue.origins[0].state,'ready-for-editorial-review');assert.deepEqual(queue.origins[0].signals.map(s=>s.signal),['more']);assert.ok(queue.origins[1].blockers.includes('media-inspection'));
+assert.deepEqual(queue.candidates.map(c=>c.url),['https://example.org/new']);assert.equal(queue.learning.routeOutcomes[0].entryId,'a');
 const work=await mkdtemp(join(tmpdir(),'curio-intake-'));
 const cli=fileURLToPath(new URL('./editorial.mjs',import.meta.url));
 const run=(...args)=>execFileSync(process.execPath,[cli,...args],{cwd:work,encoding:'utf8'});
@@ -23,8 +29,10 @@ try{
  run('feedback','feedback.json','catalog.json');const ratings=JSON.parse(await readFile(join(work,'.private/curio/feedback-import.json'),'utf8'));
  assert.deepEqual(ratings.dated,{recent:1,older:1,unknown:1});assert.equal(ratings.recentByTag['音'].more,1);assert.equal(ratings.recentByTag['音'].quality,0);assert.equal(ratings.byHost['example.com'].topic,1);
  run('plan','catalog.json');const plan=JSON.parse(await readFile(join(work,'.private/curio/run-plan.json'),'utf8'));assert.equal(plan.pendingOrigins.length,3);assert.ok(plan.pendingOrigins.every(p=>p.status==='source-review'));assert.equal(plan.learning.recentByTag['音'].more,1);
- const review={schemaVersion:1,id:'test-run',sourceCheckpoint:'fixture only',editor:'editor-a',reviewer:'reviewer-b',routes:['author','archive'],candidates:[{url:'https://example.com/a',route:'author',sourceEvidence:'fixture',reviewReason:'fixture not published',decision:'hold'}],feedbackStatus:'fixture',nextExperiment:'compare another route'};
+ const review={schemaVersion:1,id:'test-run',sourceCheckpoint:'fixture only',editor:'editor-a',reviewer:'reviewer-b',routes:['author','archive'],candidates:[{url:'https://example.com/a',route:'author',sourceEvidence:'fixture',reviewReason:'fixture not published',decision:'hold'},{url:'https://example.com/b',route:'archive',sourceEvidence:'fixture',reviewReason:'known published source',decision:'rejected'}],feedbackStatus:'fixture',nextExperiment:'compare another route'};
  await writeFile(join(work,'review.json'),JSON.stringify(review));run('review-run','review.json','catalog.json');const records=JSON.parse(await readFile(join(work,'.private/curio/review-runs.json'),'utf8'));assert.equal(records['test-run'].candidates[0].decision,'hold');assert.deepEqual(records['test-run'].catalogMatched,[]);
  await writeFile(join(work,'invalid-review.json'),JSON.stringify({...review,id:'invalid-run',reviewer:review.editor}));assert.throws(()=>run('review-run','invalid-review.json','catalog.json'));
+ run('plan','catalog.json');const followup=JSON.parse(await readFile(join(work,'.private/curio/run-plan.json'),'utf8'));assert.equal(followup.learning.nextExperiments[0].nextExperiment,review.nextExperiment);
+ assert.throws(()=>run('review-run','review.json','catalog.json'),'duplicate run is rejected');
  console.log('Private intake, feedback, preparation and review handoff preserve provenance.');
 }finally{await rm(work,{recursive:true,force:true});}

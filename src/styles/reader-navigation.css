@@ -18,3 +18,32 @@
 .reader-library-note{font:14px/1.6 system-ui,sans-serif;color:#665d50}
 .reader-data{margin:28px 0;color:#665d50;border-top:1px solid #d7c9ae;padding-top:10px;font:13px/1.7 system-ui,sans-serif}
 .reader-data summary{cursor:pointer;min-height:40px;display:list-item;align-content:center}
+
+/* Reader surfaces use one shared scale; avoid decorating every element. */
+:root{--reader-surface:#fffdf8;--reader-border:#ded4c3;--reader-muted:#665e52;--reader-accent:#785d26;--reader-space:12px;--reader-radius:10px;--reader-body:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+.reader-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--reader-space);align-items:start;margin:14px 0 30px}
+.reader-card-grid>[data-saved-item],.reader-card-grid>[data-history-item]{min-width:0}
+.reader-card-grid>[hidden],.reader-card[hidden]{display:none!important}
+.reader-card-grid .reader-card{grid-column:auto;min-width:0;padding:14px;background:var(--reader-surface);border:1px solid var(--reader-border);border-radius:var(--reader-radius);overflow-wrap:anywhere}
+.reader-card-meta{display:flex;gap:7px;flex-wrap:wrap;font:12px/1.5 var(--reader-body);color:var(--reader-muted)}
+.reader-card-meta span+span:before{content:"·";margin-right:7px}
+.reader-card h3{font-size:18px;line-height:1.45;margin:8px 0}.reader-card h3 a:hover{text-decoration:underline}
+.reader-card p{font:14px/1.7 var(--reader-body);margin:6px 0 12px}.reader-card .pick-actions,.reader-card .archive-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.reader-card .pick-open,.reader-card .save-pick,.reader-card summary,.trail-player button,.trail-jump,.trail-back,.trail-further summary,.reader-data summary{min-height:44px}
+.reader-card .pick-open,.reader-card summary,.trail-further summary{display:flex;align-items:center}
+.reader-card .feedback-options button{min-height:44px}
+.reader-card .feedback{margin-top:4px}
+.post-trails .trail-heading{font-size:clamp(21px,2.5vw,27px);line-height:1.4;margin:0 0 10px}
+.trail-teaser{font:15px/1.8 var(--reader-body)}
+.trail-further{border-top:1px solid var(--reader-border);margin:12px 0 0;color:var(--reader-muted);font:13px/1.6 var(--reader-body)}
+.trail-further summary{cursor:pointer;display:list-item;align-content:center}
+.trail-further .editorial-connections{border:0;margin:0;padding:0}
+.reader-card-grid .history-label{margin:0 0 5px}
+:where(input,select,summary):focus-visible{outline:3px solid #1765c2;outline-offset:3px}
+.mast nav a{min-height:44px}.mast nav .nav-search{min-height:44px;min-width:44px}
+@media(max-width:480px){.reader-card-grid{grid-template-columns:1fr}.mast{gap:8px}.mast nav{gap:6px;font-size:12px}.mast nav a{padding:0 2px}.mast nav .nav-search{padding:5px}.mast .logo{font-size:30px}.trail-card .trail-player button{min-height:44px}.trail-player button{min-height:44px}.post-trails h1{font-size:24px}.trail-intro{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.mast nav a:hover,.random:hover{transform:none}}
+
+@media(max-width:345px){.mast{flex-wrap:wrap;gap:0;padding-top:5px}.mast nav{width:100%;margin:0;justify-content:space-between;gap:4px;font-size:12px}.mast .logo{font-size:28px}}
+
+.archive-explore{border-top:1px solid var(--reader-border);padding-top:8px}.archive-explore summary{cursor:pointer;min-height:44px;display:list-item}.archive-explore summary h2{display:inline;font-size:20px;margin:0}.archive-explore .collection-grid{margin:12px 0}

@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import PickCard from '../components/PickCard.astro';
+import ReaderCard from '../components/ReaderCard.astro';
 import {getEntries} from '../lib/entries';
 const entries=await getEntries();
 ---
 <Base title="最近の寄り道 | curio" noindex={true}>
- <section data-history-page><div class="section-head"><h1 class="notepaper">最近の寄り道。</h1></div><nav class="reader-library-nav" aria-label="自分のライブラリ"><a href="/saved/">保存</a><a href="/history/" aria-current="page">履歴</a></nav><p class="reader-library-note">最近開いたもの、配信で流れたもの。</p><div class="picks history-grid">{entries.map(entry=><div data-history-item={entry.id} hidden><p class="history-label" data-history-label></p><PickCard entry={entry}/></div>)}</div><p class="empty" data-history-empty>まだ履歴はありません。<a href="/">ホームへ ↗</a></p><noscript>履歴はJavaScriptが必要です。</noscript></section>
+ <section data-history-page><div class="section-head"><h1 class="notepaper">最近の寄り道。</h1></div><nav class="reader-library-nav" aria-label="自分のライブラリ"><a href="/saved/">保存</a><a href="/history/" aria-current="page">履歴</a></nav><p class="reader-library-note">最近開いたもの、配信で流れたもの。</p><div class="reader-card-grid history-grid">{entries.map(entry=><div data-history-item={entry.id} hidden><p class="history-label" data-history-label></p><ReaderCard entry={entry}/></div>)}</div><p class="empty" data-history-empty>まだ履歴はありません。<a href="/">ホームへ ↗</a></p><noscript>履歴はJavaScriptが必要です。</noscript></section>
 </Base>
