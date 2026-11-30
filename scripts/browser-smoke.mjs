@@ -256,4 +256,21 @@ try{
    await context.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
  }
+
+ // Synthetic post only: exercise private import and the isolated embed integration without owner data or external X calls.
+ const tc=await browser.newContext({viewport:{width:390,height:844}});
+ try{
+  const p=await tc.newPage();let calls=0;
+  await tc.route('https://platform.twitter.com/widgets.js',async route=>{calls++;await route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Fixture '+id;host.append(el);return el;}}};"});});
+  await p.goto(base+'/from-posts/');
+  const fixture={schemaVersion:1,trails:[{postUrl:'https://x.com/example/status/123456789',title:'Test trail',summary:'Fixture summary',branches:[{entryId:'cats-1911',reason:'Fixture relationship'}]}]};
+  await p.locator('[data-trail-import]').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+  await p.locator('.trail-card').waitFor();assert.equal(await p.locator('.trail-branch article a').getAttribute('href'),'/p/cats-1911/');assert.equal(calls,0);
+  await p.goto(base+'/');await p.locator('.trail-card').waitFor();assert.ok(await p.locator('[data-post-trails]').isVisible());assert.equal(calls,0);
+  await p.locator('.trail-embed').click();await p.frameLocator('.trail-embed-mount iframe').locator('#post').getByText('Fixture 123456789').waitFor();assert.equal(calls,1);assert.equal(await p.locator('.trail-embed-mount iframe').getAttribute('sandbox'),'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  await p.locator('.trail-embed').click();assert.equal(await p.locator('.trail-embed-mount iframe').count(),0);
+  await p.goto(base+'/from-posts/');await p.locator('[data-trail-clear]').click();assert.equal(await p.locator('.trail-card').count(),0);
+  await p.goto(base+'/');assert.equal(await p.locator('[data-post-trails]').isVisible(),false);
+  console.log('private post trails import, home priority, isolated mocked embed, clear passed');
+ }finally{await tc.close();}
 }finally{await browser?.close();server.kill();}

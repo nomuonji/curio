@@ -1,0 +1,20 @@
+---
+import {getEntries,entryUrl} from '../lib/entries';
+const {home=false}=Astro.props;
+const entries=(await getEntries()).filter(e=>!e.data.draft);
+---
+<section class="post-trails" data-post-trails data-home={home?'yes':'no'} hidden={home}>
+ {home?<h2>いいねから、寄り道。</h2>:<h1>いいねから、寄り道。</h1>}
+ <p class="trail-intro">元の投稿から、ひとつ先の作品へ。</p>
+ <div data-trail-empty><p>非公開の寄り道データを読み込むと、元投稿と関連作品がここに並びます。</p></div>
+ <div data-trail-list></div>
+ <div class="trail-settings" hidden={home}>
+  <label>寄り道データを読み込む <input data-trail-import type="file" accept=".json,application/json"/></label>
+  <button data-trail-clear type="button" hidden>この端末から消す</button>
+  <p>この端末内に保存します。Xの投稿を読み込むときだけXへ接続します。</p>
+  <p data-trail-status role="status" aria-live="polite"></p>
+ </div>
+ {home&&<a class="trail-manage" href="/from-posts/">寄り道データを管理する</a>}
+ <template data-trail-catalog>{entries.map(e=><article data-work-id={e.id}><a href={entryUrl(e.id)}>{e.data.title}</a><p>{e.data.teaser??e.data.description}</p><span>{e.data.format}</span></article>)}</template>
+</section>
+<script>import '../scripts/post-trails';</script>
