@@ -11,7 +11,7 @@ language: "英語"
 access: "無料・ブラウザ"
 sourceLabel: "Strudelで音を作る"
 originPost: {"url":"https://x.com/old_pgmrs_will/status/2007837854584709361","summary":"GPT-5.2にStrudelの演奏用コードを書かせる試み。音楽をコードで作る道具の紹介。","branches":[{"title":"まず2音、次に4音","note":"公式の入門教材には編集可能なミニ演奏環境がある。ドラムのパターンを変えて再評価するところから始められる。","url":"https://strudel.cc/workshop/getting-started/","action":"ミニ演奏を開く"},{"title":"コードを演奏する","note":"ブラウザのREPLでパターンを編集して演奏する。教材にはeddyfluxによるcoastlineなど、作者の作品例もある。","url":"https://strudel.cc/","action":"演奏画面を開く"},{"title":"円周率をずっと演奏するラジオ","note":"同じく規則から音を生む別作品。数字を旋律に変え、0と9を休符として扱う。","url":"https://pudding.cool/projects/lopi/","action":"円周率のラジオを開く"}]}
-verification: "元投稿は保存本文を確認。公式の現時点のX描画未確認。Strudel公式入門の説明・コード例・作品例を読解。演奏・試聴は未実施。"
+verification: "元投稿本文を確認。Strudel公式入門の説明・コード例・作品例を読解。演奏・試聴は未実施。 本番CI 46402232137でPC・スマホの公開X実描画を確認（2026-11-30）。添付内容の細部や原作体験とは別。"
 sources: [{"title":"Strudel公式入門","url":"https://strudel.cc/workshop/getting-started/"},{"title":"Strudel REPL","url":"https://strudel.cc/"},{"title":"lo-pi radio","url":"https://pudding.cool/projects/lopi/"}]
 demo: {"url":"https://strudel.cc/","label":"コードで演奏する"}
 edition: 41

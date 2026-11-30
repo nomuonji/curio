@@ -14,7 +14,7 @@ sourceLabel: "本物の特許図面を見る"
 originPost: {"url":"https://x.com/rute1203d/status/1994328564246958279","summary":"クルトガを例に、AIで物の分解図を描くプロンプトを紹介した投稿。ここでは生成画像の正確さを仮定せず、実際の筆記具の機構を原資料から見てみる。","branches":[{"title":"本物の機構図：図4A〜4C","note":"三菱鉛筆の米国特許US7802936B1。芯を押す時と離す時、両側のカムが交互に噛み合う動作を図4A〜4Cで説明している。","url":"https://patents.google.com/patent/US7802936B1/en","action":"特許図面を見る"},{"title":"芯だけが回る理由","note":"メーカーの商品ページには中ギアと上下ギアの説明図がある。軸ごと持ち替えなくても芯先が少しずつ回る。","url":"https://mpuni.life/products/mechanical_pencils/sharp_pen/kurutoga/standard.html","action":"メーカーの機構説明を見る"},{"title":"最初は歯車の経験がなかった設計者","note":"開発記録では、手作りの試作で油や部品を足したり引いたりし、動く仕組みにたどり着いた過程が読める。","url":"https://mpuni.life/jinji/job/story2/index.html","action":"開発記録を読む"}]}
 media: {"type":"mechanism","model":"lead-rotation","source":"https://patents.google.com/patent/US7802936B1/en","credit":"Curio独自の概念模型（US7802936B1の図4A〜4C・メーカー説明を参照）"}
 sources: [{"title":"US7802936B1 — Mechanical pencil","url":"https://patents.google.com/patent/US7802936B1/en"},{"title":"三菱鉛筆 クルトガ スタンダードモデル","url":"https://mpuni.life/products/mechanical_pencils/sharp_pen/kurutoga/standard.html"},{"title":"三菱鉛筆 開発ストーリー","url":"https://mpuni.life/jinji/job/story2/index.html"}]
-verification: "メーカー商品説明・開発記録Phase 1と特許本文（図4A〜4Cの説明・請求項）を照合。現物の分解・筆記試験と投稿添付画像の精度評価は未実施。模型の角度・歯数・縮尺は説明用で実測値ではない。公開X表示と操作検証はCIで別途実施。"
+verification: "メーカー商品説明・開発記録Phase 1と特許本文（図4A〜4Cの説明・請求項）を照合。現物の分解・筆記試験と投稿添付画像の精度評価は未実施。模型の角度・歯数・縮尺は説明用で実測値ではない。 本番CI 46402232137でPC・スマホの公開X実描画を確認（2026-11-30）。添付内容の細部や原作体験とは別。"
 tags: ["文房具","機構","特許","デザイン","制作"]
 edition: 45
 date: "2026-11-30"

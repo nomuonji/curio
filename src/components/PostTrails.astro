@@ -20,10 +20,11 @@ const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
   <button type="button" data-trail-mode aria-pressed="false">一覧で読む</button>
   <span class="trail-player-status" data-trail-status role="status"></span>
  </div>
- <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()}>
+ <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()} data-trail-media={e.data.media?.type??"text"}>
  <div class="trail-date"><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time></div>
- <OriginPost post={e.data.originPost} eager={false} jumpTo={'trail-expansion-'+e.id}/>
+ <OriginPost post={e.data.originPost} eager={false} jumpTo={'trail-expansion-'+e.id} jumpLabel={e.data.media?"実物・関連作品へ":"記事・関連作品へ"} anchorId={'trail-origin-'+e.id}/>
  <div class="trail-expansion" id={'trail-expansion-'+e.id}>
+ <a class="trail-back" href={'#trail-origin-'+e.id}>↑ 元投稿へ戻る</a>
  <h3 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h3>
  <p class="trail-teaser">{e.data.teaser}</p>
  {e.data.media&&<SourceMedia entry={e} compact={true}/>}

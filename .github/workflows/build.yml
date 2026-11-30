@@ -38,6 +38,9 @@ jobs:
       - name: Inspect original works for this requested edit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-works]')
         run: node scripts/inspect-external-works.mjs
+      - name: Inspect original interactive and audio experiences
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-demos]')
+        run: node scripts/audit-original-experiences.mjs
       - name: Inspect all published source image payloads for this requested edit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-images]')
         run: node scripts/audit-images.mjs

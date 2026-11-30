@@ -253,3 +253,14 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 
 /* Reserve space before client hydration, not only after iframe insertion. */
 .trail-embed-mount[data-embed-state=pending]{min-height:var(--reserve-mobile,336px);background:#f8f7f3;border-radius:8px}.trail-embed-mount[data-embed-state=pending] .trail-embed-status{position:absolute;top:10px;left:10px;right:10px;pointer-events:none}@media(min-width:1040px){.trail-embed-mount[data-embed-state=pending]{min-height:var(--reserve-desktop,336px)}}@media(scripting:none){.trail-embed-mount[data-embed-state=pending]{min-height:0;background:none}.trail-embed-mount[data-embed-state=pending] .trail-embed-status{position:static}}
+
+/* A single documented original image must reserve its display geometry before decoding. */
+.gallery-images[data-image-count="1"] .gallery-image[style*="--image-ratio"]{aspect-ratio:var(--image-ratio);position:relative;width:100%;min-height:0}
+.gallery-images[data-image-count="1"] .gallery-image[style*="--image-ratio"] img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-height:100%}
+.gallery-images[data-image-count="1"] .gallery-image[style*="--image-ratio"] .media-fallback{position:absolute;inset:0;align-content:center;text-align:center}
+.article .gallery-images[data-image-count="1"] .gallery-image[style*="--image-ratio"]{max-width:var(--image-width,100%);justify-self:center;max-height:680px}
+
+/* Source and expansion remain independently reachable even for long posts. */
+.trail-back{display:inline-block;color:#64563d;font:600 13px/1.5 system-ui,sans-serif;text-decoration:underline;margin:0 0 8px}.trail-post[id],.trail-expansion[id]{scroll-margin-top:76px}.trail-jump{background:#fff5de;border:1px solid #dac9a3;border-radius:8px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}.trail-player{scroll-margin-top:8px}
+@media(max-width:1039px){.trail-player:not([hidden]){position:sticky;top:0;z-index:5;background:#fffdf7;padding:6px 0;box-shadow:0 2px 5px #42341a12}.trail-player button{min-height:32px}.trail-jump{width:100%;justify-content:center}.trail-back{padding:8px 0;min-height:36px}.trail-expansion{scroll-margin-top:78px}}
+@media(min-width:1040px){.trail-back,.trail-jump{display:none}}
