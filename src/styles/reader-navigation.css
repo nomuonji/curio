@@ -41,5 +41,9 @@
 .reader-card-grid .history-label{margin:0 0 5px}
 :where(input,select,summary):focus-visible{outline:3px solid #1765c2;outline-offset:3px}
 .mast nav a{min-height:44px}.mast nav .nav-search{min-height:44px;min-width:44px}
-@media(max-width:480px){.reader-card-grid{grid-template-columns:1fr}.mast{flex-wrap:wrap;gap:0;padding-top:8px}.mast nav{width:100%;margin:0;justify-content:space-between;gap:4px;font-size:13px}.mast nav a{padding:0 5px}.mast nav .nav-search{padding:5px}.mast .logo{font-size:32px}.trail-card .trail-player button{min-height:44px}.trail-player button{min-height:44px}.post-trails h1{font-size:24px}.trail-intro{margin-bottom:8px}}
+@media(max-width:480px){.reader-card-grid{grid-template-columns:1fr}.mast{gap:8px}.mast nav{gap:6px;font-size:12px}.mast nav a{padding:0 2px}.mast nav .nav-search{padding:5px}.mast .logo{font-size:30px}.trail-card .trail-player button{min-height:44px}.trail-player button{min-height:44px}.post-trails h1{font-size:24px}.trail-intro{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.mast nav a:hover,.random:hover{transform:none}}
+
+@media(max-width:345px){.mast{flex-wrap:wrap;gap:0;padding-top:5px}.mast nav{width:100%;margin:0;justify-content:space-between;gap:4px;font-size:12px}.mast .logo{font-size:28px}}
+
+.archive-explore{border-top:1px solid var(--reader-border);padding-top:8px}.archive-explore summary{cursor:pointer;min-height:44px;display:list-item}.archive-explore summary h2{display:inline;font-size:20px;margin:0}.archive-explore .collection-grid{margin:12px 0}

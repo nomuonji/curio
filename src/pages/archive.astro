@@ -25,6 +25,6 @@ const archive=[...visual,...brief];
  {entries.length>0&&<details class="archive-feed" hidden={archive.length===0}><summary>ほかの拾いものも見る（{archive.length}件）</summary><div class="picks">{archive.map(entry=><PickCard entry={entry}/>)}</div></details>}
  {entries.length===0&&<p class="empty">まだ拾いものがありません。</p>}
  <a class="all-entries" href="/browse/">もっと見る ↗</a></section>
- <section class="curated-groups" aria-label="小さな特集"><h2 class="notepaper">ちょっとつながった。</h2><div class="collection-grid">{collections.map(group=>{const picks=group.entries.flatMap(id=>{const e=entries.find(e=>e.id===id);return e?[e]:[]});return picks.length>1&&<article class="collection-card"><h3>{group.title}</h3><p>{group.note}</p><ul>{picks.map(e=><li><a href={entryUrl(e.id)}>{e.data.title} ↗</a></li>)}</ul></article>})}</div></section>
- <section id="shelves" class="shelves"><h2><span>いろいろ置いてある。</span></h2><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>
+ <section class="curated-groups" aria-label="小さな特集"><details class="archive-explore"><summary><h2>小さな特集</h2></summary><div class="collection-grid">{collections.map(group=>{const picks=group.entries.flatMap(id=>{const e=entries.find(e=>e.id===id);return e?[e]:[]});return picks.length>1&&<article class="collection-card"><h3>{group.title}</h3><p>{group.note}</p><ul>{picks.map(e=><li><a href={entryUrl(e.id)}>{e.data.title} ↗</a></li>)}</ul></article>})}</div></details></section>
+ <section id="shelves" class="shelves"><h2><span>カテゴリから探す</span></h2><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>
 </Base>
