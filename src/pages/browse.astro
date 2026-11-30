@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import OriginPost from '../components/OriginPost.astro';
-import TrailBranches from '../components/TrailBranches.astro';
+import ReaderCard from '../components/ReaderCard.astro';
 import { getEntries, entryUrl, shelfUrl } from '../lib/entries';
 const entries=await getEntries();
 const kinds=[...new Set(entries.map(e=>e.data.kind))];
@@ -9,14 +8,14 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
 <Base title="記事一覧 | curio" noindex={entries.length===0||entries.every(e=>e.data.draft)}>
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>記事一覧</span></nav>
  <header class="browse-heading"><h1 class="notepaper">記事一覧。</h1><p>気になるものから、どうぞ。</p></header>
- <p data-exhausted-notice class="exhausted-notice" hidden>新しい候補はすべて除外済みです。ここでは全作品を選べます。<a href="/">寄り道便に戻る ↗</a></p>
+ <p data-exhausted-notice class="exhausted-notice" hidden>新しい候補はすべて除外済みです。ここでは全作品を選べます。<a href="/archive/">寄り道便に戻る ↗</a></p>
  <div class="chips browse-shelves"><a href="/browse/" aria-current="page">すべて</a>{kinds.map(k=><a href={shelfUrl(k)}>{k}</a>)}</div>
  <form class="browse-search" id="search" role="search" hidden>
   <div class="search-field"><label for="query">記事を検索</label><div class="search-input-wrap"><input id="query" name="q" type="search" placeholder="AI、アイス、読書…" autocomplete="off"/><button type="button" id="clear-search" class="search-clear">クリア</button></div></div>
   <div class="search-category"><label for="category">カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
- <div class="archive-list" id="browse-results">{entries.map(entry=><article class="browse-item" data-kind={entry.data.kind} data-id={entry.id} data-pick={entry.id}><div class="pick-meta"><span class="pill">{entry.data.kind}</span><span>{entry.data.format}</span></div><h3><a class="pick-detail" href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p>{entry.data.description}</p>{entry.data.originPost&&<><OriginPost post={entry.data.originPost}/><TrailBranches post={entry.data.originPost}/></>}<div class="archive-actions"><a class="pick-open" href={entry.data.demo?.url??entry.data.sources[0]?.url??entryUrl(entry.id)} target="_blank" rel="noopener noreferrer">{entry.data.demo?.label??entry.data.sourceLabel??'元の情報を見る'} ↗</a><button type="button" class="save-pick" data-save={entry.id} hidden aria-pressed="false">☆ 保存</button></div></article>)}</div>
+ <div class="archive-list reader-card-grid" id="browse-results">{entries.map(entry=><ReaderCard entry={entry} actions={false}/>)}</div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
 </Base>
 <script>

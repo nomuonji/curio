@@ -150,7 +150,7 @@ try{
    const first=page.locator('[data-save][data-save="'+ids[7]+'"]').first();const second=tab.locator('[data-save][data-save="'+ids[2]+'"]').first();
    await first.click();await second.click();
    await page.goto(base+'/saved/');
-   const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));
+   const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));assert.equal(await page.locator('[data-embed-url],iframe,.source-media').count(),0,'saved library is lightweight');
    assert.ok(savedIds.includes(ids[2])&&savedIds.includes(ids[7]),'cross-tab saves preserved');
    await tab.close();
    await page.goto(base+'/p/fireflies-case/');
@@ -279,7 +279,7 @@ try{
   await p.mouse.move(0,0);
   await p.locator('[data-trail-pause]').click();const pausedId=await p.locator('.trail-card:visible').getAttribute('data-trail-entry');await p.clock.runFor(95000);assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),pausedId);
   await p.locator('[data-trail-mode]').click();assert.equal(await p.locator('.trail-card:visible').count(),trails.length);
-  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
+  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);assert.equal(await p.locator('[data-embed-url],iframe,.source-media').count(),0,'search results do not instantiate media');await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
   await p.evaluate(id=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{[id]:'2026-11-30T07:00:00Z'},feedback:{[id]:['known']}})),newest.id);await p.reload();assert.ok(await p.locator('[data-trail-entry="'+newest.id+'"]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),newest.id);
@@ -359,4 +359,17 @@ try{
    console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true}));
   }finally{await rc.close();}
  }
+ // Dedicated route/keyboard/viewport acceptance; do not use screenshots as a substitute for assertions.
+ for(const width of [320,768]){
+  const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+  try{await ctx.route('https://platform.twitter.com/embed/Tweet.html?*',r=>r.abort());const p=await ctx.newPage();
+   for(const path of ['/','/archive/','/browse/','/saved/','/history/',newest.path]){
+    await p.goto(base+path);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'route overflow '+width+' '+path);
+    if(['/browse/','/saved/','/history/'].includes(path))assert.equal(await p.locator('[data-embed-url],iframe,.source-media').count(),0);
+   }
+   await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.keyboard.press('Tab');assert.ok(await p.locator('.skip').evaluate(e=>document.activeElement===e));
+   assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
+  }finally{await ctx.close();}
+ }
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
 }finally{await browser?.close();server.kill();}

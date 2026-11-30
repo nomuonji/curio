@@ -13,3 +13,5 @@
 旧71作品の個別処理は docs/editorial/STAGE-47-ARCHIVE-REVIEW.md を参照。旧作品は出典と編集接続を区別し、確認が進んだ場合は台帳も更新する。
 
 構造・画面の責務は docs/ARCHITECTURE.md を参照。手動制作前に正本の非公開Contextを確認し、ローカル入力がある場合のみ editorial -- plan を補助利用する。公開画面に仕入れ・評価の内部情報を出さない。
+
+構造改善時は docs/STRUCTURAL_TRACKER.md の開始・証拠・残件を各バッチで更新し、CIだけで本人体験や探索精度をPASSにしない。

@@ -1,0 +1,12 @@
+---
+import {entryUrl} from '../lib/entries';
+import PickActions from './PickActions.astro';
+const {entry,actions=true}=Astro.props;
+const d=entry.data;
+---
+<article class="reader-card browse-item" data-id={entry.id} data-pick={entry.id} data-kind={d.kind}>
+ <div class="reader-card-meta"><span>{d.kind}</span><span>{d.format??'読みもの'}</span>{d.originPost&&<span data-origin-post>投稿起点</span>}</div>
+ <h3><a class="pick-detail" href={entryUrl(entry.id)}>{d.title}</a></h3>
+ <p>{d.teaser??d.description}</p>
+ {actions?<PickActions entry={entry}/>:<div class="archive-actions"><a class="pick-open" href={d.demo?.url??d.sources[0]?.url??entryUrl(entry.id)} target="_blank" rel="noopener noreferrer">{d.demo?.label??d.sourceLabel??'元の情報を見る'} ↗</a><button type="button" class="save-pick" data-save={entry.id} hidden aria-pressed="false">☆ 保存</button></div>}
+</article>
