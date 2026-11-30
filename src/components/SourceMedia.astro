@@ -1,6 +1,7 @@
 ---
 import FireflyPreview from './FireflyPreview.astro';
 import PatternPreview from './PatternPreview.astro';
+import LeadRotationPreview from './LeadRotationPreview.astro';
 const {entry,compact=false,defer=false}=Astro.props;
 const m=entry.data.media;
 const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[JSON.stringify([img.credit,img.rights,img.rightsUrl,img.source]),img])).values()):[];
@@ -13,6 +14,8 @@ const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[J
 {m?.type==='youtube' && <figure class="source-media source-video"><div class="video-frame" data-video={m.id}><button type="button" data-play-video aria-label={entry.data.title+'を再生'}><span class="play-icon" aria-hidden="true">▶</span><span>ここで動画を見る</span><small>YouTubeのプレイヤーを読み込みます</small></button></div><figcaption>{m.credit} · <a href={m.source} target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></figcaption></figure>}
 
 {m?.type==='audio'&&<figure class="source-media source-audio"><div class="audio-note">音声 · {m.duration?m.duration+'秒':'録音'}</div><audio controls preload="none" src={m.localUrl??m.url} aria-label={entry.data.title}/><p class="audio-fallback" hidden>この環境では音声を読み込めません。<a href={m.source} target="_blank" rel="noopener noreferrer">原典で聴く ↗</a></p><figcaption>{m.credit} · {m.rightsUrl?<a href={m.rightsUrl} target="_blank" rel="noopener noreferrer">{m.rights}</a>:m.rights} · <a href={m.source} target="_blank" rel="noopener noreferrer">出典 ↗</a></figcaption></figure>}
+
+{m?.type==='mechanism'&&<LeadRotationPreview source={m.source} credit={m.credit}/>}
 
 {m?.type==='pattern'&&<PatternPreview source={m.source} credit={m.credit}/>}
 
