@@ -13,9 +13,17 @@ try{
    assert.ok(response?.ok(),'original game unavailable');
    const bonus=page.locator('#bonus-ok');
    await page.locator('#open-settings').waitFor({timeout:15000});
-   // The login bonus appears asynchronously; wait for either the dialog or an actionable settings button.
-   await page.waitForFunction(()=>{const bonus=document.querySelector('#bonus-ok');const settings=document.querySelector('#open-settings');return (bonus&&bonus.getClientRects().length&&!bonus.closest('[inert]'))||(settings&&!settings.closest('[inert]'));},{},{timeout:15000});
-   if(await bonus.isVisible())await bonus.click();
+   // Upstream guide.js deliberately marks #app inert during the first-time tutorial.
+   const skip=page.locator('#guide-skip');
+   await skip.waitFor({state:'visible',timeout:15000});
+   await skip.click();
+   await page.locator('#guide').waitFor({state:'hidden'});
+   // The title reward is scheduled after the guide closes.
+   await bonus.waitFor({state:'visible',timeout:15000});
+   await bonus.click();
+   await page.locator('#bonus').waitFor({state:'hidden'});
+   const trophy=page.locator('#tg-ok');
+   if(await trophy.isVisible())await trophy.click();
    await page.locator('#open-settings').click({timeout:15000});
    const sound=page.locator('[data-toggle="sound"]');
    if(await sound.getAttribute('aria-pressed')==='true')await sound.click();
