@@ -14,7 +14,7 @@ sourceLabel: "初編の原文を読む"
 originPost: {"url":"https://x.com/columbus20/status/1994202520256659719","summary":"現代の人文系の読書リストに、福沢諭吉の『学問のすすめ』を加えた投稿。古典を思想だけでなく、当時の出版物として読み直す。","branches":[{"title":"初めは「全」だった","note":"慶應義塾大学の初編資料では、初期の表紙に「全」とあり、後から初編という呼び方が付いた経緯を読める。","url":"https://dcollections.lib.keio.ac.jp/en/fukuzawa/a15/42","action":"初編のデジタル資料を見る"},{"title":"売れたので続編、偽版まで","note":"国立国会図書館の展示解説では、木版による増刷、17編への拡大、偽版の流通を出版史として紹介している。","url":"https://www.ndl.go.jp/kaleido/entry/4/1.html","action":"明治の出版事情を読む"},{"title":"最初の一文より先へ","note":"初編では学問を日常の実用と結びつけ、算盤や天秤を例に挙げる。現在の貧富を個人の学問だけで説明できるという立場は、そのまま受け取らず歴史的に読む。","url":"https://www.aozora.gr.jp/cards/000296/files/47061_29420.html","action":"初編の原文を読む"}]}
 media: {"type":"quote","text":"もっぱら勤むべきは人間普通日用に近き実学なり。","credit":"福沢諭吉・小幡篤次郎『学問のすすめ』初編（青空文庫）","source":"https://www.aozora.gr.jp/cards/000296/files/47061_29420.html","rights":"著作権保護期間満了の原著"}
 sources: [{"title":"青空文庫『学問のすすめ』","url":"https://www.aozora.gr.jp/cards/000296/files/47061_29420.html"},{"title":"慶應義塾大学デジタルコレクション 初編","url":"https://dcollections.lib.keio.ac.jp/en/fukuzawa/a15/42"},{"title":"国立国会図書館 本の万華鏡 ベストセラー前史","url":"https://www.ndl.go.jp/kaleido/entry/4/1.html"}]
-verification: "青空文庫の初編冒頭から実学・自由の段落、慶應の版本解説、NDL出版史展示を確認。全17編の通読と実物原本の目視は未実施。初期版本の刊行順は資料解説に従う。"
+verification: "青空文庫の初編冒頭から実学・自由の段落、慶應の版本解説、NDL出版史展示を確認。全17編の通読と実物原本の目視は未実施。初期版本の刊行順は資料解説に従う。 本番CI 46402232137でPC・スマホの公開X実描画を確認（2026-11-30）。添付内容の細部や原作体験とは別。"
 tags: ["読書","出版","思想","歴史"]
 edition: 47
 date: "2026-11-30"

@@ -373,5 +373,15 @@
     "from": "comenius-animal-alphabet",
     "to": "lyrebird-backyard",
     "note": "文字で鳥の声を表した教材から、複数の鳥をまねるコトドリの実録音へ。"
+  },
+  {
+    "from": "nemo-walking-bed",
+    "to": "fantasmagorie-cohl",
+    "note": "1908年の紙面で伸びるベッドから、同じ年に線が次々と形を変える無声映画へ。"
+  },
+  {
+    "from": "brownie-photo-ad",
+    "to": "cats-before-internet",
+    "note": "家庭用カメラを売った時代から、古い連続写真で動物の瞬間を残した別の資料へ。"
   }
 ]

@@ -11,7 +11,7 @@ language: "日本語"
 access: "公開記事（店舗訪問は有料）"
 sourceLabel: "地下空間の写真と建築記録"
 originPost: {"url":"https://x.com/somichi/status/1733882519970623772","summary":"新宿の名曲喫茶らんぶる。小さな入口からは想像できない地下の広さについての投稿。","branches":[{"title":"地下にさらに半地下がある","note":"建築好きのやま菜さんの2022年の訪問記。階段、1.5層分の空間、窓風の壁面、赤いソファを写真とともに追える。","url":"https://yamakenlab.com/archives/event-lambre.html","action":"建築写真を見る"},{"title":"1975年、新宿には喫茶店が約300軒","note":"当時の業界誌と住宅地図を照合した山田窓さんの地図。2020年に現存を確認した23軒も記され、閉店した店の面影まで追える。","url":"https://dailyportalz.jp/kiji/kissaten300-in-1975","action":"当時の地図と写真を見る"},{"title":"今度は長居するための喫茶店へ","note":"読書のための店フヅクエ。店の広さとは別の方向から、居心地をつくる仕組みを眺める。","url":"https://fuzkue.com/ourstory","action":"読書の店の成り立ちを読む"}]}
-verification: "元投稿は保存済み本文の範囲を確認。現時点のX描画・画像未確認。建築訪問記・1975年地図記事の本文を確認。現在の営業状況は未調査。写真は原典で閲覧。"
+verification: "元投稿本文の範囲を確認。添付画像の細部は未確認。建築訪問記・1975年地図記事の本文を確認。現在の営業状況は未調査。写真は原典で閲覧。 本番CI 46402232137でPC・スマホの公開X実描画を確認（2026-11-30）。添付内容の細部や原作体験とは別。"
 sources: [{"title":"トーキョー建築トリップ：らんぶる","url":"https://yamakenlab.com/archives/event-lambre.html"},{"title":"1975年頃の新宿喫茶店マップ","url":"https://dailyportalz.jp/kiji/kissaten300-in-1975"},{"title":"本の読める場所を求めて","url":"https://fuzkue.com/ourstory"}]
 edition: 41
 date: "2026-11-30"
