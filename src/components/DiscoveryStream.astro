@@ -107,7 +107,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    root.addEventListener('curio:play',()=>setPaused(true));
    root.addEventListener('play',e=>{if(e.target instanceof HTMLMediaElement)setPaused(true);},true);
    prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
-   root.addEventListener('curio:feedback',()=>{if(!chooseSlides().length)show(0,[]);else if(!slides.length)show(0,orderedQueue());});
+   root.addEventListener('curio:feedback',()=>{const eligible=chooseSlides();if(!eligible.length)show(0,[]);else if(!slides.length)show(0,orderedQueue());});
    window.addEventListener('storage',e=>{if(e.key===readerKey&&(!slides.length||!chooseSlides().length))show(0,orderedQueue());});
    stage.addEventListener('pointerdown',()=>{interacting=true;renderControls();});
    const release=()=>{if(interacting){interacting=false;last=performance.now();renderControls();}};

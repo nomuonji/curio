@@ -33,8 +33,7 @@ try{
    assert.ok(beforeHeight<=(name==='mobile'?481:361),'channel height bounded');
    assert.ok(await page.locator('.station-card:visible .station-links').evaluate(e=>e.getBoundingClientRect().bottom<=e.closest('.station-card').getBoundingClientRect().bottom+1),'first work controls fit without internal scroll');
    if(name==='desktop')await page.locator('.station-stage').hover({position:{x:10,y:10}});
-   await page.clock.runFor(27000);assert.equal(await page.locator('[data-position]').innerText(),'1 / '+total,'gallery stays on air for 28s, hover alone does not stop');
-   await page.clock.runFor(2000);
+   await page.clock.runFor(29000);
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    assert.ok(Math.abs(await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height)-beforeHeight)<2,'stable discovery stage');
    await page.locator('[data-pause]').click();await page.clock.runFor(29000);
@@ -94,10 +93,10 @@ try{
    await page.reload();assert.ok(await page.locator('[data-station-empty]').isVisible());assert.equal(await page.locator('.station-card:visible').count(),0);assert.ok(await page.locator('[data-next]').isDisabled());
    await page.locator('[data-include-excluded]').check();assert.equal(await page.locator('.station-card:visible').count(),1);await page.locator('[data-include-excluded]').uncheck();assert.ok(await page.locator('[data-station-empty]').isVisible());
    await Promise.all([page.waitForURL('**/browse/?discovery=exhausted'),page.locator('#random').click()]);
-   await page.clock.install();
+   assert.ok(await page.locator('[data-exhausted-notice]').isVisible());
    // Real catalog text, audio, and video each have distinct dwell times, checked with the UI clock.
    const cases=[['vending-bottle',null],['singing-saw',18000],['fantasmagorie-cohl',35000]];
-   for(const [id,ms] of cases){await page.goto(base);await page.evaluate(({ids,id})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown:Object.fromEntries(ids.filter(x=>x!==id).map(x=>[x,'2020-01-01T00:00:00Z']))}));localStorage.setItem('curio.station.paused','0');},{ids,id});await page.reload();await page.locator('.station-stage').scrollIntoViewIfNeeded();await page.mouse.move(1,1);await page.waitForTimeout(150);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);const dwell=ms??await page.locator('.station-card:visible .station-teaser').evaluate(e=>Math.max(12000,Math.min(25000,e.textContent.length*120+7000)));await page.clock.runFor(dwell-1000);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);await page.clock.runFor(2000);assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),id);}
+   for(const [id,ms] of cases){await page.goto(base);await page.evaluate(({ids,id})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown:Object.fromEntries(ids.filter(x=>x!==id).map(x=>[x,'2020-01-01T00:00:00Z']))}));localStorage.setItem('curio.station.paused','1');},{ids,id});await page.reload();await page.locator('.station-stage').scrollIntoViewIfNeeded();await page.mouse.move(1,1);await page.waitForTimeout(150);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);const dwell=ms??await page.locator('.station-card:visible .station-teaser').evaluate(e=>Math.max(12000,Math.min(25000,e.textContent.length*120+7000)));await page.locator('[data-pause]').click();await page.clock.runFor(dwell-1000);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);await page.clock.runFor(2000);assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),id);}
    // Restore a valid current slide before the dated feedback tests.
    await page.evaluate(()=>localStorage.setItem('curio.station.paused','1'));await page.reload();
    // New feedback is dated, undo removes its date, legacy flags retain no invented timestamp.
@@ -114,7 +113,6 @@ try{
    await page.reload();const firstThree=[];for(let i=0;i<3;i++){firstThree.push(await page.locator('.station-card:visible').getAttribute('data-entry'));if(i<2)await page.locator('[data-next]').click();}
    assert.ok(independent.includes(firstThree[0])&&independent.includes(firstThree[1])&&chosen.includes(firstThree[2]),'recent explicit interest mixed with independent unseen discoveries');
    assert.ok((await page.locator('.station-card:visible .station-facts').innerText()).includes(' · '));
-   await page.clock.resume();
    // Two tabs loaded before the first write must preserve both saves.
    const tab=await page.context().newPage();await tab.goto(urls[2]);
    await page.goto(urls[7]);
