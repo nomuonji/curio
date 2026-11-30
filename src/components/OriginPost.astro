@@ -1,11 +1,12 @@
 ---
-const {post}=Astro.props;
+const {post,eager=false}=Astro.props;
 const id=post.url.split('/').at(-1);
 ---
 <section class="trail-post" data-origin-post>
  <span class="trail-label">起点の投稿</span>
  <p class="trail-summary">{post.summary}</p>
+ <div class="trail-embed-mount" data-embed-url={'/post-embed.html#'+id} data-embed-state="pending">{eager&&<iframe title="Xの元投稿" src={'/post-embed.html#'+id} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="height:220px"></iframe>}</div>
  <a class="trail-original" href={post.url} target="_blank" rel="noopener noreferrer">Xで元投稿を開く ↗</a>
- <div class="trail-embed-mount"><iframe title="Xの元投稿" src={'/post-embed.html#'+id} loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="height:220px"></iframe></div>
+ <button type="button" data-embed-retry hidden>埋め込みを再試行</button>
 </section>
 <script>import '../scripts/post-trails';</script>

@@ -9,9 +9,9 @@ const entries=home?all.slice(0,3):all;
 {entries.length>0&&<section class="post-trails" data-post-trails>
  <h1>投稿から、寄り道。</h1>
  <p class="trail-intro">ひとつの投稿から、その先の面白いものへ。</p>
- <div data-trail-list>{entries.map(e=><article class="trail-card" data-trail-entry={e.id}>
+ <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id}>
  <h3 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h3>
- <OriginPost post={e.data.originPost}/>
+ <OriginPost post={e.data.originPost} eager={i===0}/>
  <TrailBranches post={e.data.originPost}/>
  <a class="trail-manage" href={entryUrl(e.id)}>記事と出典を読む ↗</a>
  </article>)}</div>
