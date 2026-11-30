@@ -1,0 +1,36 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media mapgen-preview" data-mapgen-preview>
+ <p>Oceanで海、Mountainで山、Valleyで谷を描いてみる。大きな丸は太いブラシ。</p>
+ <button type="button" class="mapgen-button" data-mapgen-open>公式の地形メーカーをここで開く</button>
+ <div class="mapgen-body" hidden data-mapgen-body>
+  <button type="button" class="mapgen-button" data-mapgen-close>地図を閉じる</button>
+  <div class="mapgen-frame" data-mapgen-frame></div>
+  <p>表示されない場合は、<a href={source} target="_blank" rel="noopener noreferrer">作者のサイトで開く</a>。</p>
+ </div>
+ <figcaption>{credit} · <a href={source} target="_blank" rel="noopener noreferrer">原作・詳しい操作 ↗</a> · クリック後に外部サイトを読み込みます。Curioによる再現ではありません。</figcaption>
+</figure>
+<style>
+.mapgen-preview{background:#e8efe1;padding:12px;border-radius:10px;color:#26392b;font:14px/1.6 system-ui,sans-serif;min-width:0}.mapgen-preview p{margin:0 0 8px}.mapgen-button{font:inherit;font-weight:700;border:1px solid #64806b;background:#fffdf7;border-radius:8px;padding:9px 12px;min-height:44px;color:#26392b}.mapgen-body{margin-top:8px}.mapgen-body[hidden]{display:none}.mapgen-frame{margin:8px 0;width:100%;min-width:0}.mapgen-frame :global(iframe){display:block;width:100%;height:570px;border:0;background:#fff;border-radius:7px}@media(max-width:640px){.mapgen-frame :global(iframe){height:600px}}
+</style>
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('[data-mapgen-preview]')){
+ const open=root.querySelector<HTMLButtonElement>('[data-mapgen-open]')!,close=root.querySelector<HTMLButtonElement>('[data-mapgen-close]')!,body=root.querySelector<HTMLElement>('[data-mapgen-body]')!,host=root.querySelector<HTMLElement>('[data-mapgen-frame]')!;
+ const clear=()=>{host.replaceChildren();body.hidden=true;open.hidden=false;};
+ open.addEventListener('click',()=>{
+  if(host.querySelector('iframe'))return;
+  const frame=document.createElement('iframe');
+  frame.title='Mapgen4 公式地形メーカー';
+  frame.src='https://www.redblobgames.com/maps/mapgen4/embed.html';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+  frame.referrerPolicy='no-referrer';
+  frame.setAttribute('allow','geolocation none; camera none; microphone none');
+  body.hidden=false;open.hidden=true;host.append(frame);
+  root.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));
+  close.focus({preventScroll:true});
+ });
+ close.addEventListener('click',()=>{clear();open.focus({preventScroll:true});});
+ root.closest('.trail-card')?.addEventListener('curio:stop',clear);
+}
+</script>

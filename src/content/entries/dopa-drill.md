@@ -18,7 +18,7 @@ sourceLabel: "ドパドリルを開く"
 demo: {"url":"https://dopa-drill.tanosix.com/","label":"ドパドリルで遊ぶ"}
 originPost: {"url":"https://x.com/grmchn4ai/status/2106708734127018086","summary":"作者がドパドリルの制作過程と、作品を複数の形式に展開した経緯を記録した記事を紹介。","branches":[{"title":"演出を体験する","note":"問題に正解すると演出が増幅していく。作者は設定から自動プレイできると案内している。音量に注意。","url":"https://dopa-drill.tanosix.com/","action":"ゲームを開く"},{"title":"ゲームから紙の攻略本まで","note":"プロトタイプ、報酬演出、PV、攻略本、3Dモデルへと展開した作者自身の記録。学習効果を実証した研究ではない。","url":"https://note.com/grmchn4ai/n/n9cba1aafdd36","action":"実際の制作過程を見る"},{"title":"ゲームの中身","note":"公開リポジトリで構成や実装を読める。作者の作品をそのまま再配布するのではなく公式サイトで遊ぶ。","url":"https://github.com/grmchn/dopa-drill","action":"ソースコードを見る"}]}
 sources: [{"title":"gear machine: ドパドリル","url":"https://dopa-drill.tanosix.com/"},{"title":"作者の制作記録","url":"https://note.com/grmchn4ai/n/n9cba1aafdd36"},{"title":"公式ソースコード","url":"https://github.com/grmchn/dopa-drill"}]
-verification: "元投稿の保存本文とリンク、作者の制作記事、公式ゲーム画面の取得テキスト、公開リポジトリを照合。公式X実描画を候補46411217460・本番46411674870のPC/スマホで確認。ゲームの連続操作・音声の聴感・学習効果は未検証。画像や音の転載なし。"
+verification: "元投稿の保存本文とリンク、作者の制作記事、公式ゲーム画面の取得テキスト、公開リポジトリを照合。公式X実描画を候補46411217460・本番46411674870のPC/スマホで確認。公式自動プレイをPC/スマホで実操作し各正答1・ドパ1を確認（46415797243、音無効）。連続プレイ全編・音声の聴感・学習効果は未検証。画像や音の転載なし。"
 tags: ["ゲーム","遊び","個人制作","デザイン"]
 ---
 

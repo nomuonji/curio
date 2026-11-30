@@ -82,7 +82,7 @@ if(root){
  const unloadEmbed=(mount:HTMLElement)=>{clearTimeout(timers.get(mount));timers.delete(mount);mount.querySelector('iframe')?.remove();mount.dataset.embedState='pending';const s=mount.querySelector<HTMLElement>('.trail-embed-status');if(s){s.hidden=false;s.textContent='Xの投稿を読み込んでいます…';}const retry=mount.parentElement?.querySelector<HTMLButtonElement>('[data-embed-retry]');if(retry)retry.hidden=true;};
  const duration=()=>{
   const card=queue[index];const type=card?.dataset.trailMedia||'text';const text=card?.querySelector('.trail-teaser')?.textContent?.length||0;
-  const bounds:Record<string,[number,number]>={text:[16000,32000],quote:[16000,28000],gallery:[24000,45000],mechanism:[26000,50000],avatar:[24000,45000],rhythm:[24000,45000],monkey:[24000,45000],pattern:[26000,50000],fireflies:[26000,50000],audio:[26000,55000],youtube:[26000,55000],film:[26000,55000]};
+  const bounds:Record<string,[number,number]>={text:[16000,32000],quote:[16000,28000],gallery:[24000,45000],mechanism:[26000,50000],avatar:[24000,45000],rhythm:[24000,45000],monkey:[24000,45000],mapgen4:[26000,55000],pattern:[26000,50000],fireflies:[26000,50000],audio:[26000,55000],youtube:[26000,55000],film:[26000,55000]};
   const [min,max]=bounds[type]??bounds.text;return Math.min(max,min+text*75);
  };
  const record=()=>{const card=queue[index];if(!card||document.hidden)return;const h=card.querySelector('.trail-post')?.getBoundingClientRect();if(h&&h.top<innerHeight&&h.bottom>0)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id:card.dataset.trailEntry}}));};

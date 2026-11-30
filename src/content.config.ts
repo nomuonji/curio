@@ -2,6 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS only');
 const media = z.discriminatedUnion('type',[
+ z.object({type:z.literal('mapgen4'),source:z.literal('https://www.redblobgames.com/maps/mapgen4/'),credit:z.string().min(1)}),
  z.object({type:z.literal('monkey'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('avatar'),source:z.literal('https://humation.app/avatar'),credit:z.string().min(1)}),
  z.object({type:z.literal('rhythm'),source:z.literal('https://strudel.cc/workshop/getting-started/'),credit:z.string().min(1)}),
@@ -12,7 +13,7 @@ const media = z.discriminatedUnion('type',[
  z.object({type:z.literal('fireflies'),source:z.literal('https://ncase.me/fireflies/'),credit:z.string().min(1),rights:z.string(),rightsUrl:https}),
  z.object({type:z.literal('mechanism'),model:z.literal('lead-rotation'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('pattern'),source:https,credit:z.string().min(1)}),
- z.object({type:z.literal('quote'),text:z.string().min(1).max(300),credit:z.string(),source:https,rights:z.string()})
+ z.object({type:z.literal('quote'),text:z.string().min(1).max(300),credit:z.string(),source:https,rights:z.string(),question:z.string().max(220).optional(),answer:z.string().max(350).optional()})
 ]);
 const entries = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/entries' }),
