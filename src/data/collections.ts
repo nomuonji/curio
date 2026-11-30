@@ -7,5 +7,7 @@ export const collections=[
  {id:'ordinary-adventures',title:'わざわざ普通のことをする。',note:'網戸交換とビジネスホテル。日常の狭い一点を見に行く。',entries:['amido-timeattack','toyoko-first','himeji-signs']},
  {id:'voices-and-sounds',title:'音がデータになる。',note:'録音された風景、鼻歌、言葉。それぞれ違う入口。',entries:['kikoeru-map','create-score','nobetsu','citizen-dj']},
  {id:'old-playthings',title:'遊ぶために作ったもの。',note:'昔の玩具と機械で描いた模様。',entries:['unai-toys','lathe-patterns','hebocon-2026']},
- {id:'street-memory',title:'街を記録して残す。',note:'昔の喫茶店地図から、今の街の音へ。',entries:['shinjuku-coffee-1975','kikoeru-map','toyoko-first']}
+ {id:'street-memory',title:'街を記録して残す。',note:'昔の喫茶店地図から、今の街の音へ。',entries:['shinjuku-coffee-1975','kikoeru-map','toyoko-first']},
+ {id:'unnecessary-devices',title:'作る必要がなかったもの。',note:'カフカをARに、欠席を鏡に。',entries:['kafka-camera','absent-mirror','stick-guitar']},
+ {id:'small-shapes',title:'小さな形に詰め込む。',note:'木彫り、旋盤、256個の点。素材も時代も違う。',entries:['netsuke-rats','lathe-patterns','tixy-dots']}
 ];

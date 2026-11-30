@@ -23,3 +23,7 @@
 - [書格](https://www.shuge.org/) — 中国語圏の古典絵画・図録。資料単位で権利確認し、曖昧ならリンクのみ。
 - [山田窓の新宿喫茶店調査](https://dailyportalz.jp/kiji/kissaten300-in-1975) — 古い地図や業界誌を辿る個人調査。
 - [PDRのうなゐの友](https://publicdomainreview.org/collection/unai-no-tomo/) — 実図版を確認し、白紙目録候補から切替。
+
+- [藤原麻里菜・作品一覧](https://dailyportalz.jp/writer/kijilist/42) — 作者から別作品の完成品を辿る。
+- [The Met Collection](https://www.metmuseum.org/art/collection) — 個別作品ページとPD表示を確認。画像を目視してから採用。
+- [tixy.land](https://tixy.land/) — 小規模インタラクティブ作品、原作者を辿る。

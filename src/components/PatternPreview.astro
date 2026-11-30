@@ -1,0 +1,18 @@
+---
+const {credit,source}=Astro.props;
+const dots=Array.from({length:256},(_,i)=>({x:i%16,y:Math.floor(i/16)}));
+---
+<figure class="source-media source-pattern" data-pattern>
+ <svg viewBox="0 0 160 160" role="img" aria-label="16×16の点でできた波模様">{dots.map(({x,y})=><circle cx={5+x*10} cy={5+y*10} r={1+3*Math.abs(Math.sin((x+y)/3))} fill="#26251f"/>)}</svg>
+ <div class="pattern-controls"><button type="button" data-pattern-mode="wave" aria-pressed="true">波</button><button type="button" data-pattern-mode="rings" aria-pressed="false">波紋</button><button type="button" data-pattern-mode="grid" aria-pressed="false">格子</button></div>
+ <figcaption>{credit} <a href={source} target="_blank" rel="noopener noreferrer">元の作品 ↗</a></figcaption>
+</figure>
+<script>
+ document.addEventListener('click',e=>{
+  if(!(e.target instanceof Element))return;
+  const b=e.target.closest<HTMLButtonElement>('[data-pattern-mode]');const root=b?.closest<HTMLElement>('[data-pattern]');if(!b||!root)return;
+  const mode=b.dataset.patternMode;
+  root.querySelectorAll('circle').forEach((c,i)=>{const x=i%16,y=Math.floor(i/16);const z=mode==='rings'?Math.sin(Math.hypot(x-7.5,y-7.5)*1.4):mode==='grid'?Math.sin(x*.8)*Math.cos(y*.8):Math.sin((x+y)/3);c.setAttribute('r',String(1+3*Math.abs(z)));c.setAttribute('fill',z<0?'#a85565':'#26251f');});
+  root.querySelectorAll<HTMLButtonElement>('[data-pattern-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ });
+</script>
