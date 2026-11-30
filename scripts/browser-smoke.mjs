@@ -301,6 +301,7 @@ try{
   await tc.route('https://www.redblobgames.com/maps/mapgen4/embed.html',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Mapgen transport fixture</p>'}));
   await p.goto(base+'/p/paint-a-watershed/');const mapgen=p.locator('.article [data-mapgen-preview]');assert.equal(await mapgen.locator('iframe').count(),0);await mapgen.locator('[data-mapgen-open]').click();await mapgen.frameLocator('iframe').getByText('Mapgen transport fixture').waitFor();assert.equal(await mapgen.locator('iframe').getAttribute('sandbox'),'allow-scripts allow-same-origin');await mapgen.locator('[data-mapgen-close]').click();assert.equal(await mapgen.locator('iframe').count(),0);
   await p.goto(base);await p.evaluate(ids=>{localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.filter(x=>x!=='paint-a-watershed'&&x!=='checker-shadow-illusion').map(x=>[x,['known']]))}));localStorage.setItem('curio.trail.mode','stream');},trails.map(t=>t.id));await p.reload();const activeMap=p.locator('.trail-card:visible [data-mapgen-preview]');await activeMap.locator('[data-mapgen-open]').click();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.locator('[data-trail-next]').click();assert.equal(await p.locator('[data-mapgen-preview] iframe').count(),0);
+  await p.goto(base+'/p/search-berrypicking/');assert.match(await p.locator('.article .source-quote blockquote').innerText(),/query itself/);
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
 
@@ -356,7 +357,15 @@ try{
    const gallerySeconds=await readSeconds();assert.ok(gallerySeconds>textSeconds,'image gallery gets more time than this short text article');
    while(await current()!==monkeyId){assert.ok(!(await p.locator('[data-trail-prev]').isDisabled()));await p.locator('[data-trail-prev]').click();}
    await active().locator('[data-monkey-run]').click();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.evaluate(()=>{document.activeElement.blur();scrollTo({top:0,behavior:'instant'});});await p.clock.runFor(60000);assert.equal(await current(),monkeyId,'playing a local work explicitly pauses delivery');
-   console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true}));
+   // Optional mood changes the eligible set, never the published order; exclusions still apply.
+   await p.evaluate(()=>{localStorage.removeItem('curio.reader.v1');localStorage.setItem('curio.trail.paused','1');});await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
+   const mood=p.locator('[data-trail-mood]'),toggle=p.locator('[data-trail-mood-toggle]');
+   await toggle.click();await mood.selectOption('watch');const watch=trails.filter(t=>['gallery','youtube','film','audio'].includes(t.media?.type));assert.ok(watch.length>1);
+   for(let i=0;i<watch.length;i++){assert.equal(await current(),watch[i].id);if(i<watch.length-1)await p.locator('[data-trail-next]').click();}
+   await mood.selectOption('fun');const fun=await p.locator('[data-trail-entry][data-trail-fun=yes]').evaluateAll(cards=>cards.map(c=>c.getAttribute('data-trail-entry')));assert.ok(fun.length>0);assert.equal(await current(),fun[0]);
+   await p.evaluate(ids=>localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.map(id=>[id,['known']]))})),fun);await mood.selectOption('all');await mood.selectOption('fun');assert.ok(await p.locator('[data-trail-empty]').isVisible());await p.locator('[data-trail-clear-mood]').click();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),trails.find(t=>!fun.includes(t.id)).id);
+   await p.evaluate(()=>localStorage.removeItem('curio.reader.v1'));await p.reload();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),newest.id);
+   console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true,moodFilter:true}));
   }finally{await rc.close();}
  }
 }finally{await browser?.close();server.kill();}
