@@ -101,7 +101,7 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 .discovery-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .station{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:900;color:#5c5549}
 .station-dot{width:9px;height:9px;border-radius:50%;background:#e67451;border:1px solid #201d19}
-.discovery h2{font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:4px 0 0;font-weight:900}
+.discovery h1{font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:4px 0 0;font-weight:900}
 .station-controls{display:flex;gap:6px;align-items:center;flex-shrink:0}.station-position{font-size:12px;font-variant-numeric:tabular-nums;color:#625a4e;padding-right:4px}
 .station-controls button{min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:#fffaf0;border-radius:24px;font-weight:900;font-size:13px;padding:5px 12px}.station-controls button:hover{background:var(--yellow)}.station-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .station-stage{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -116,7 +116,7 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 .station-read:hover{background:white;text-decoration:underline}
 .station-bottom{display:flex;gap:14px;align-items:center;margin-top:11px}.station-track{flex:1;height:5px;border-radius:4px;background:#e2d8c7;overflow:hidden}.station-track span{display:block;background:#9a6949;height:100%;width:0}.station-bottom p{margin:0;font-size:11px;color:#625a4e;white-space:nowrap}
 @media(max-width:640px){
- .discovery{margin:3px 0 26px;padding:10px}.discovery-top{flex-wrap:wrap;gap:8px}.discovery h2{font-size:24px}.station-controls{width:100%;justify-content:flex-end}.station-position{margin-right:auto}.station-card{grid-template-columns:minmax(0,1fr) 84px;padding:13px;gap:8px;min-height:290px;align-items:start}.station-card h3{font-size:22px;margin:9px 0}.station-card .art{align-self:center;max-height:140px}.station-deck{font-size:13px}.station-teaser{font-size:13px;line-height:1.7}.station-read{font-size:13px;min-height:44px}.station-bottom{gap:7px}.station-bottom p{font-size:10px}
+ .discovery{margin:3px 0 26px;padding:10px}.discovery-top{flex-wrap:wrap;gap:8px}.discovery h1{font-size:24px}.station-controls{width:100%;justify-content:flex-end}.station-position{margin-right:auto}.station-card{grid-template-columns:minmax(0,1fr) 84px;padding:13px;gap:8px;min-height:290px;align-items:start}.station-card h3{font-size:22px;margin:9px 0}.station-card .art{align-self:center;max-height:140px}.station-deck{font-size:13px}.station-teaser{font-size:13px;line-height:1.7}.station-read{font-size:13px;min-height:44px}.station-bottom{gap:7px}.station-bottom p{font-size:10px}
 }
 
 /* Source-first curation: the object is the content, not the introduction. */
@@ -191,6 +191,8 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 
 /* Put the current work before secondary filtering controls on narrow screens. */
 .station-moods{margin:10px 0 0}.station-moods select{max-width:100%}.station-moods a{margin-left:auto}
-@media(max-width:640px){.discovery-top{gap:4px;margin-bottom:8px}.discovery h2{font-size:21px;margin:2px 0}.station-card{padding:10px}.station-card .source-gallery{padding:5px}.station-card .source-gallery figcaption{font-size:9px}.station-moods{gap:8px}.station-moods select{padding:6px}.station-include{min-height:34px}.station-controls{gap:5px}.station-card .gallery-image{max-height:122px}}
+@media(max-width:640px){.discovery-top{gap:4px;margin-bottom:8px}.discovery h1{font-size:21px;margin:2px 0}.station-card{padding:10px}.station-card .source-gallery{padding:5px}.station-card .source-gallery figcaption{font-size:9px}.station-moods{gap:8px}.station-moods select{padding:6px}.station-include{min-height:34px}.station-controls{gap:5px}.station-card .gallery-image{max-height:122px}}
 
 .station-source-secondary{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:600 12px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.article-source{flex-wrap:wrap}
+
+.home-shortcuts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}.home-shortcuts .random{font-size:14px;padding:8px 16px}.discovery{margin-bottom:12px}

@@ -14,7 +14,8 @@ try{
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-   assert.equal(await page.locator('h1').innerText(),'なんか気になる。');
+   assert.equal(await page.locator('h1').innerText(),'寄り道便。');
+   const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y<200,'first work begins above 200px');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
    const total=await page.locator('.station-card').count();assert.ok(total>=2);assert.ok(await page.locator('.pick').count()>=2);
    const urls=await page.locator('.station-card h3 a').evaluateAll(els=>els.map(e=>e.href));
    assert.notEqual(await page.locator('.home-feed .pick').first().getAttribute('data-pick'),await page.locator('.station-card:visible').getAttribute('data-entry'),'magazine and channel should not open with the same work');
