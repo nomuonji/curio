@@ -78,14 +78,18 @@ try{
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
    // External playback is verified only for explicitly requested editorial audits.
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
-     for(const [id,duration] of [['singing-iceberg',281],['lyrebird-backyard',210],['singing-saw',14]]){
+     const mediaFailures=[];
+     page.on('response',r=>{if(r.request().resourceType()==='media')console.log('media HTTP '+r.status()+' '+r.url());});
+     page.on('requestfailed',r=>{if(r.resourceType()==='media')console.log('media failure '+r.failure()?.errorText+' '+r.url());});
+     for(const [id,duration] of [['singing-iceberg',281],['lyrebird-backyard',210],['singing-saw',14]]){try{
        await page.goto(base+'/p/'+id+'/');const audio=page.locator('.article .source-audio audio').first();assert.ok(await audio.count(),id+' audio missing');
        const rights=page.locator('.article .source-audio figcaption a[href^="https://creativecommons.org/"]').first();assert.ok(await rights.count(),id+' license link missing');
-       const actual=await audio.evaluate(async a=>{a.muted=true;await a.play();return a.duration;});
+       const actual=await audio.evaluate(async a=>{a.muted=true;await Promise.race([a.play(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('media start timeout')),20000))]);return a.duration;});
        assert.ok(Math.abs(actual-duration)<3,id+' actual duration '+actual);
        await page.waitForFunction(()=>document.querySelector('.article .source-audio audio')?.currentTime>0.25,{},{timeout:20000});
        await audio.evaluate(a=>a.pause());console.log('external audio decoded and played: '+id+' ('+actual+'s)');
-     }
+     }catch(e){mediaFailures.push(id+': '+e.message);console.log('external audio failed: '+id+' '+e.message);}}
+     assert.deepEqual(mediaFailures,[],'external audio playback');
    }
    assert.deepEqual(errors,[]);
    await page.close();

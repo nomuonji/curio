@@ -12,7 +12,7 @@ creator: "Crētus"
 access: "無料"
 originalDate: "2016-04-15"
 verification: "録音者本人の説明、録音日時、音声ファイル、CC BY-SA 4.0を確認。聴感評価・個々の鳥声の同定は未実施。"
-media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/5/5e/Superb_lyrebird_mimicking_Australian_native_birds.ogg","credit":"Crētus / Wikimedia Commons","rights":"CC BY-SA 4.0（改変なし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg","duration":210}
+media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/Superb_lyrebird_mimicking_Australian_native_birds.ogg/Superb_lyrebird_mimicking_Australian_native_birds.ogg.mp3","credit":"Crētus / Wikimedia Commons","rights":"CC BY-SA 4.0（CommonsのMP3変換版・当サイトでの編集なし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg","duration":210}
 sources: [{"title":"Superb lyrebird mimicking Australian native birds","url":"https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg"}]
 date: "2026-11-30"
 checked: "2026-11-30"
