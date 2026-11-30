@@ -1,0 +1,30 @@
+# Curio — reader and editorial architecture (2026-11-30)
+
+## Purpose and boundaries
+A personal discovery medium, not a database dashboard. Reader navigation exposes intentions, not internal systems. Preserve the static Astro build, the existing canonical My Portal saved corpus, publication rules, private feedback boundary and manual-only production. No new scheduled task, access grant, cost or external synchronization.
+
+| Reader intent | Route | Responsibility |
+|---|---|---|
+| See what is new | / | One post-led stream, latest edition first; original X post and concrete expansion; no competing archive stream |
+| Explore old discoveries | /archive/ | Rediscovery station, magazine, themes and random |
+| Find something specific | /browse/ | Shared catalog search and filters |
+| Keep or revisit | /saved/, /history/ | Device-local state; optional explicit export |
+| Read or inspect a source | /p/:id/, /from-posts/ | Same canonical published entry, source and branches |
+
+Keep primary navigation small. Secondary intents are links, not another autoplay module. Preserve keyboard focus, reduced motion, media playback behavior and real source links. Do not expose inventory scores, classification or personal history on public pages.
+
+## Production responsibilities and handoff
+1. Intake: My Portal is canonical for saved posts; private Context is the cross-session checkpoint. Local export is optional, not required. Distinguish likes/bookmarks, missing content and cursor coverage.
+2. Interest interpretation: versioned evidence and hypotheses separate from raw posts and explicit feedback. Uncertain signal is not a preference.
+3. Discovery: record route, candidate, verification scope and disposition privately. Compare two routes; do not publish weak stock to hit counts.
+4. Editing: compare original material and final entry independently, with source/rights/real viewing boundaries. Selected public materials alone become Markdown.
+5. Delivery: existing schema, catalog, publication ledger, CI and deployment. Public feed and archive are views of the same content collection.
+6. Learning: local reader state controls browsing; owner-provided export only for editorial use. Compare actual next-batch choices, not merely tags or counts. Keep method revisions in existing logs.
+
+Run `npm run build && npm run editorial -- plan` to prepare an optional private snapshot of available local artifacts and public inventory. This is a preparation aid, not an automatic taste model, scheduler, or proof of source coverage. For connector-only inputs use the existing private Context and run log as the durable handoff. Missing local data is not missing canonical data. No private file is published.
+
+## Acceptance
+- Home does not mount the archive player or magazine; archive has no second post feed.
+- Each route stays reachable by ordinary links, desktop/mobile, and existing state and catalog tests remain meaningful.
+- Preserve old articles, source URLs, latest order, explicit feedback and no-schedule policy.
+- Separately validate a real manual cycle from canonical input through independent editorial review to publication; owner feedback to next selection is not complete until demonstrated. Do not mark these open tracker items DONE based on navigation changes.
