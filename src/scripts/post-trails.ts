@@ -75,7 +75,7 @@ if(root){
  let interacting=false,focused=false,inside=false;
  try{const stored=localStorage.getItem('curio.trail.mode');if(stored&&root.dataset.trailHome==='yes')sequential=stored==='stream';if(localStorage.getItem('curio.trail.paused')==='1')paused=true;}catch{}
  const reset=()=>{elapsed=0;last=performance.now();};
- const stopMedia=(card:HTMLElement)=>{card.querySelectorAll('audio,video').forEach(m=>(m as HTMLMediaElement).pause());};
+ const stopMedia=(card:HTMLElement)=>{card.querySelectorAll('audio,video').forEach(m=>(m as HTMLMediaElement).pause());for(const frame of card.querySelectorAll<HTMLElement>('[data-video]')){if(!frame.querySelector('iframe'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';frame.replaceChildren(b);}};
  const unloadEmbed=(mount:HTMLElement)=>{clearTimeout(timers.get(mount));timers.delete(mount);mount.querySelector('iframe')?.remove();mount.dataset.embedState='pending';const s=mount.querySelector<HTMLElement>('.trail-embed-status');if(s){s.hidden=false;s.textContent='Xの投稿を読み込んでいます…';}const retry=mount.parentElement?.querySelector<HTMLButtonElement>('[data-embed-retry]');if(retry)retry.hidden=true;};
  const duration=()=>Math.max(35000,Math.min(90000,(queue[index]?.textContent?.length||0)*85+12000));
  const record=()=>{const card=queue[index];if(!card||document.hidden)return;const h=card.querySelector('.trail-post')?.getBoundingClientRect();if(h&&h.top<innerHeight&&h.bottom>0)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id:card.dataset.trailEntry}}));};
@@ -107,7 +107,7 @@ if(root){
  controls.hidden=false;
  // Hidden cards never trigger a third-party load; visible cards load via the existing observer.
  update(false);
- include.addEventListener('change',()=>update());
+ include.addEventListener('change',()=>update(false));
  next.addEventListener('click',()=>step(1));prev.addEventListener('click',()=>step(-1));
  pause.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('curio.trail.paused',paused?'1':'0');}catch{}reset();render();});
  mode.addEventListener('click',()=>{sequential=!sequential;try{localStorage.setItem('curio.trail.mode',sequential?'stream':'list');}catch{}update();});
