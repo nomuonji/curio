@@ -21,8 +21,9 @@ const d=entry.data;
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/browse/">記事一覧</a><span aria-hidden="true">/</span><a href={shelfUrl(d.kind)}>{d.kind}</a></nav>
  <article class="article" data-current-entry={entry.id}><header class:list={['article-head',tone(d.art,d.color)]}><div><a class="pill" href={shelfUrl(d.kind)}>{d.kind} ↗</a><h1>{d.title}</h1><p>{d.description}</p><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0,10)}</time></div></header>
  {d.draft && <aside class="draft-note">まだ調査・編集前の試作メモです。</aside>}
- {d.originPost&&<><OriginPost post={d.originPost} eager={true}/><TrailBranches post={d.originPost}/></>}
- {d.media&&<SourceMedia entry={entry}/>}
+ {d.originPost&&<OriginPost post={d.originPost} eager={true} jumpTo={d.media?'article-original-work':undefined} jumpLabel="実物へ"/>}
+ {d.media&&<div id="article-original-work"><SourceMedia entry={entry}/></div>}
+ {d.originPost&&<TrailBranches post={d.originPost}/>}
  {d.sources[0]&&<div class="article-source"><span>{d.format??'外部情報'} · {new URL(d.sources[0].url).hostname}</span>{d.demo&&<a class="station-read" data-demo-link href={d.demo.url} target="_blank" rel="noopener noreferrer">{d.demo.label} ↗</a>}{(!d.demo||d.demo.url!==d.sources[0].url)&&<a class:list={[d.demo?'station-source-secondary':'station-read']} href={d.sources[0].url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}</div>}
  {(d.creator||d.access||d.language||d.originalDate)&&<p class="pick-facts article-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</p>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>

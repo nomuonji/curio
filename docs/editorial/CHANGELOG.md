@@ -88,3 +88,5 @@ PR #239のX saved posts CI合格・mainマージ済み。本番デプロイは�
 
 ## 第70〜74段階（2026-11-30）
 食文化、パロディゲーム、カント一問、ドストエフスキーの小説と書簡、3D景色を追加。101件・30起点の候補。実プレイや試飲を確認したとは記載しない。候補検査待ち。
+
+- Stage 77: use actual licensed Freud study photographs, official opt-in Mapgen4 iframe, answer disclosure for Kant, original media ahead of related links on detail pages; reconcile Dopa and queue verification. No new published entry or recurrence. Candidate validation pending.
