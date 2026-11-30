@@ -192,3 +192,5 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 /* Put the current work before secondary filtering controls on narrow screens. */
 .station-moods{margin:10px 0 0}.station-moods select{max-width:100%}.station-moods a{margin-left:auto}
 @media(max-width:640px){.discovery-top{gap:4px;margin-bottom:8px}.discovery h2{font-size:21px;margin:2px 0}.station-card{padding:10px}.station-card .source-gallery{padding:5px}.station-card .source-gallery figcaption{font-size:9px}.station-moods{gap:8px}.station-moods select{padding:6px}.station-include{min-height:34px}.station-controls{gap:5px}.station-card .gallery-image{max-height:122px}}
+
+.station-source-secondary{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:600 12px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.article-source{flex-wrap:wrap}
