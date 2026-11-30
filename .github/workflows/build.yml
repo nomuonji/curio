@@ -32,6 +32,14 @@ jobs:
       - name: Enforce manual external link audit result
         if: always() && steps.external-links.outcome == 'failure'
         run: exit 1
+      - name: One-time public audio acquisition
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-saw]')
+        run: |
+          curl --fail --location --max-time 25 --max-filesize 300000 --user-agent 'Curio editorial (public archive copy; https://github.com/nomuonji/curio)' 'https://upload.wikimedia.org/wikipedia/commons/4/44/Zaagfragment.ogg' -o /tmp/curio-saw.ogg
+          test "$(wc -c </tmp/curio-saw.ogg)" = 225000
+          test "$(head -c4 /tmp/curio-saw.ogg)" = OggS
+          sha256sum /tmp/curio-saw.ogg
+          base64 -w 120 /tmp/curio-saw.ogg | sed 's/^/CURIO_PUBLIC_AUDIO /'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

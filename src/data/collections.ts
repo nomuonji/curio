@@ -14,5 +14,6 @@ export const collections=[
  {id:'pre-digital-motion',title:'電気がなくても絵は動く。',note:'光学円盤と旋盤の線から、現代の数式遊びへ。',entries:['phenakistoscope','lathe-patterns','tixy-dots']},
  {id:'obsessive-observation',title:'そこまで見てしまった人たち。',note:'動く見本、濁点、菓子缶。',entries:['vending-bottle','dakuten-graphics','yokumoku-second-life']},
  {id:'pointless-labour',title:'仕事を増やすために作ったゲーム。',note:'皿洗いの先送りと、ランダムに文学を書く仕事。',entries:['neverwash','infinite-monkeys-game','million-monkeys-data']},
- {id:'unlikely-singers',title:'歌うはずのなかったもの。',note:'氷山の振動、鳥のものまね、楽器になったのこぎり。',entries:['singing-iceberg','lyrebird-backyard','singing-saw']}
+ {id:'unlikely-singers',title:'歌うはずのなかったもの。',note:'氷山の振動、鳥のものまね、楽器になったのこぎり。',entries:['singing-iceberg','lyrebird-backyard','singing-saw']},
+ {id:'mechanical-manners',title:'わざわざ機械でやる。',note:'帽子で挨拶する機械、弦を仕込んだ棒、昔の音を聞く道具。',entries:['auto-salute-hat','stick-guitar','terada-phonograph']}
 ];

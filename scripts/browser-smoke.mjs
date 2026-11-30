@@ -77,6 +77,15 @@ try{
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   // Verify real one- and two-image layouts, including narrow viewports.
+   for(const [id,count] of [['terada-phonograph',1],['auto-salute-hat',2]]){
+    await page.goto(base+'/p/'+id+'/');
+    const gallery=page.locator('.article .gallery-images').first();
+    assert.equal(await gallery.locator('.gallery-image').count(),count);
+    const ratio=await gallery.evaluate(el=>el.firstElementChild.getBoundingClientRect().width/el.getBoundingClientRect().width);
+    assert.ok(count===1?ratio>.95:ratio>.44&&ratio<.56,id+' actual image width ratio '+ratio);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   }
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
    await page.route('**/Zaagfragment.ogg',route=>route.abort('failed'));
    await page.goto(base+'/p/singing-saw/');
