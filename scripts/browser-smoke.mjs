@@ -16,6 +16,10 @@ try{
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'寄り道便。');
    const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y<200,'first work begins above 200px');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
+   if(name==='mobile'){
+    const placement=await page.locator('.station-card:visible').evaluate(card=>{const media=card.querySelector('.source-media'),copy=card.querySelector('.station-copy');const c=card.getBoundingClientRect(),m=media.getBoundingClientRect(),t=copy.getBoundingClientRect();return {cardTop:c.top,mediaTop:m.top,mediaBottom:m.bottom,copyTop:t.top};});
+    assert.ok(placement.mediaTop>=placement.cardTop-1&&placement.mediaBottom<=placement.copyTop+1,'mobile gallery fully starts within channel and does not overlap copy: '+JSON.stringify(placement));console.log('mobile station geometry '+JSON.stringify(placement));
+   }
    const total=await page.locator('.station-card').count();assert.ok(total>=2);assert.ok(await page.locator('.pick').count()>=2);
    const urls=await page.locator('.station-card h3 a').evaluateAll(els=>els.map(e=>e.href));
    assert.notEqual(await page.locator('.home-feed .pick').first().getAttribute('data-pick'),await page.locator('.station-card:visible').getAttribute('data-entry'),'magazine and channel should not open with the same work');

@@ -213,3 +213,11 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
  .article .gallery-images:not([data-image-count="1"]):not([data-image-count="2"]){grid-template-columns:1fr;gap:10px}
  .article .gallery-images:not([data-image-count="1"]):not([data-image-count="2"]) .gallery-image{max-height:440px}
 }
+
+/* A bounded mobile channel must scroll, not compress overlapping grid rows. */
+@media(max-width:640px){
+ .stable-stage>.station-card{grid-auto-rows:max-content;align-items:start;align-content:start}
+ .station-card .source-gallery .gallery-image{max-height:105px}
+ .station-card h3{margin:6px 0}.station-card .station-teaser{margin-bottom:8px}
+ .station-card .station-copy{align-self:start}
+}
