@@ -51,3 +51,5 @@
 - 青空文庫『風博士』の部屋の具体描写を原文で読めるよう改稿。USGS地名データベースからNASA/JPLのPIA17655・Commonsの切り出し画像へ遡り、着色レーダー画像を採用。権利不明の資料は転載しない。
 
 - 第28段階: [寺田寅彦『物売りの声』](https://www.aozora.gr.jp/cards/000042/files/2514_9317.html) — 作者一覧から明治の行商人の具体的な声・服装・広告を読む。[歯ブラシ展ギャラリー](https://museumofeverydaylife.org/exhibitions-collections/previous-exhibitions/toothbrush-from-twig-to-bristle-in-all-its-expedient-beauty/photo-gallery-of-the-toothbrush-exhibition) — 独立博物館の展覧会一覧から個別展示物のキャプションへ。写真転載は保留。似たゲームだけを連続採用する案は見送り。
+
+- 第30段階: 『物売りの声』から現代の街の商売音へ。[The Sounds of CDMX](https://pudding.cool/2022/09/cdmx/)を原記事で確認。同メディアの[作者作品一覧](https://pudding.cool/author/russell-samora/)から11月新作[lo-pi radio](https://pudding.cool/projects/lopi/)へ。Flipbookは全編未視聴・不適切な投稿画像の注意があり保留、玉ねぎの切断解析は具体性があるが同媒体の採用過多を避け保留。別経路でMetの魚屋北渓・渡辺省亭の個別作品とPD画像を目視し比較採用。権利不明の音・画面は転載しない。

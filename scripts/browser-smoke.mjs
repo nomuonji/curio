@@ -150,6 +150,10 @@ try{
      const dimensions=await images.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));
      assert.ok(dimensions.every(([w,h])=>w>=600&&h>=800),'patent drawings must be legible, not low-resolution thumbnails');console.log('hat scan dimensions '+JSON.stringify(dimensions));
    }
+   await page.goto(base+'/p/goldfish-two-views/');const goldfish=page.locator('.article .gallery-image img');assert.equal(await goldfish.count(),2);
+   if(process.env.CURIO_MEDIA_CHECK==='1'){await goldfish.evaluateAll(async imgs=>{imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});const sizes=await goldfish.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));assert.ok(sizes.every(([w,h])=>w>=500&&h>=600),'goldfish original image sizes');console.log('goldfish original image dimensions '+JSON.stringify(sizes));}
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   for(const [id,demo] of [['lo-pi-radio','https://pudding.cool/projects/lopi/'],['cdmx-street-sounds','https://pudding.cool/2022/09/cdmx/']]){await page.goto(base+'/p/'+id+'/');assert.equal(await page.locator('.article [data-demo-link]').first().getAttribute('href'),demo);}
    // Native film: no network until requested, and a failed provider leaves the source reachable.
    await page.goto(base+'/p/fantasmagorie-cohl/');
    const film=page.locator('.article .source-film');const video=film.locator('video');
