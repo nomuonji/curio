@@ -14,15 +14,16 @@ if(cmd==='inventory'){
  const min=Number(args[1]||30);assert.ok(Number.isInteger(min)&&min>0);console.log(JSON.stringify({published:rows.length,target:min,shortfall:Math.max(0,min-rows.length),byKind:counts,byHost:hosts,byMedia:formats,largestHostShare:Math.max(0,...Object.values(hosts))/Math.max(1,rows.length),withMedia:media,missingVerification},null,2));
 }else if(cmd==='intake'){
  if(!args.length)throw Error('Provide explicit owner-authorized saved export page(s)');
- const merged=new Map();let rejected=0;const pages=[];
- for(const file of args){const data=await read(file);assert.equal(data.dataset,'saved','Only owner-selected saved corpus');assert.ok(Array.isArray(data.items));pages.push({returned:data.items.length,nextCursor:data.nextCursor??null,exhausted:data.exhausted===true});
+ const prior=await loadPrivate('saved.json',null);if(prior){assert.equal(prior.schemaVersion,1);assert.equal(prior.dataset,'saved');assert.ok(Array.isArray(prior.items)&&Array.isArray(prior.pages));}
+ const merged=new Map((prior?.items??[]).map(row=>[String(row.postId),row]));let rejected=prior?.rejected??0;const pages=[...(prior?.pages??[])];
+ for(const file of args){const data=await read(file);assert.equal(data.dataset,'saved','Only owner-selected saved corpus');assert.ok(Array.isArray(data.items));const receipt={returned:data.items.length,nextCursor:data.nextCursor??null,exhausted:data.exhausted===true};pages.push(receipt);
   for(const row of data.items){const sources=row.sources??{};if(!/^\d{1,24}$/.test(String(row.postId))||sources.timeline||!(sources.likes===true||sources.bookmarks===true)){rejected++;continue;}
    const id=String(row.postId),old=merged.get(id),text=typeof row.text==='string'?row.text:'',truncated=row.truncated===true;
    const next={postId:id,url:row.url??null,handle:row.handle??null,text,truncated,textStatus:row.textStatus??null,postedAt:row.postedAt??null,savedAt:row.savedAt??null,sources:{likes:!!(sources.likes||old?.sources.likes),bookmarks:!!(sources.bookmarks||old?.sources.bookmarks)},context:row.context??{},media:row.media??[],provenance:row.provenance??null};
    if(old&&((!old.truncated&&next.truncated)||(old.truncated===next.truncated&&old.text.length>next.text.length)))merged.set(id,{...old,sources:next.sources});else merged.set(id,next);
   }
  }
- await write('saved.json',{schemaVersion:1,dataset:'saved',importedAt:new Date().toISOString(),pages,coverage:'supplied pages only; complete range not inferred',items:[...merged.values()],rejected});console.log(JSON.stringify({accepted:merged.size,rejected,coverage:'supplied pages only',output:'.private/curio/saved.json'}));
+ await write('saved.json',{schemaVersion:1,dataset:'saved',importedAt:new Date().toISOString(),pages,coverage:'accumulated supplied pages only; complete range not inferred',items:[...merged.values()],rejected});console.log(JSON.stringify({accepted:merged.size,rejected,coverage:'accumulated supplied pages only',output:'.private/curio/saved.json'}));
 }else if(cmd==='annotate'){
  const saved=await loadPrivate('saved.json',null);assert.ok(saved,'Run intake first');assert.ok(args[0],'Provide reviewed annotation JSON');
  const incoming=await read(args[0]);assert.ok(Array.isArray(incoming));const ids=new Set(saved.items.map(x=>x.postId));const old=await loadPrivate('annotations.json',[]);const map=new Map(old.map(x=>[x.postId+':'+x.version,x]));const unique=new Set();

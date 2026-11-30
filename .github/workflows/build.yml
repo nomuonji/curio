@@ -13,6 +13,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run verify:catalog
+      - run: node scripts/test-intake.mjs
       - run: npm run editorial -- inventory
       - name: Manual requested external link audit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')
