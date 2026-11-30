@@ -35,7 +35,7 @@ try{
    await page.locator('[data-next]').click();assert.equal(await page.locator('[data-position]').innerText(),'3 / '+total);
    await page.locator('[data-prev]').click();assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');assert.notEqual(await page.locator('[data-position]').innerText(),'1 / '+total);await page.locator('#station-mood').selectOption('笑いたい');assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('#station-mood').selectOption('すべて');
-   const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('summary').click();await saved.locator('[data-feedback=known]').click();assert.equal(await saved.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=known]').getAttribute('aria-pressed'),'true');await page.goto(base);
+   const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('[data-feedback-panel] summary').click();await saved.locator('[data-feedback=known]').click();assert.equal(await saved.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=known]').getAttribute('aria-pressed'),'true');await page.goto(base);
    await page.evaluate(()=>localStorage.removeItem('curio.station.paused'));
    await page.clock.resume();
    const article=await page.goto(urls[0]);assert.equal(article.status(),200);
@@ -49,10 +49,10 @@ try{
    await page.screenshot({path:'screenshots/'+name+'-shelf.png',fullPage:true});
    await page.goto(base);
    await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();
-   assert.ok(await page.locator('.browse-item:visible').count()>=total);
-   await page.locator('#query').fill('Jingpo');assert.equal(await page.locator('.browse-item:visible').count(),1);
+   assert.ok(await page.locator('.browse-item:visible').count()>=total);assert.equal(await page.locator('#browse-results .source-media').count(),0);
+   await page.locator('#query').fill('Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    assert.match(await page.locator('#result-count').innerText(),/1件/);
-   await page.reload();assert.equal(await page.locator('#query').inputValue(),'Jingpo');assert.equal(await page.locator('.browse-item:visible').count(),1);
+   await page.reload();assert.equal(await page.locator('#query').inputValue(),'Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    await page.locator('#query').fill('not-a-real-query-000');assert.ok(await page.locator('#no-results').isVisible());
    await page.locator('#reset-filters').click();assert.ok(await page.locator('.browse-item:visible').count()>=total);
    await page.locator('#category').selectOption('変なもの');assert.ok(await page.locator('.browse-item:visible').count()>=1);

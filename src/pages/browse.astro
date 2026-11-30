@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PickCard from '../components/PickCard.astro';
-import { getEntries, shelfUrl } from '../lib/entries';
+import { getEntries, entryUrl, shelfUrl } from '../lib/entries';
 const entries=(await getEntries()).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
 const kinds=[...new Set(entries.map(e=>e.data.kind))];
 ---
@@ -14,7 +13,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   <div class="search-category"><label for="category">カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
- <div class="picks browse-grid" id="browse-results">{entries.map(entry=><div class="browse-item" data-kind={entry.data.kind} data-search={[entry.data.title,entry.data.description,entry.data.kind,...entry.data.tags,entry.data.teaser,entry.body??''].join(' ')}><PickCard entry={entry}/></div>)}</div>
+ <div class="archive-list" id="browse-results">{entries.map(entry=><article class="browse-item" data-kind={entry.data.kind} data-id={entry.id}><div class="pick-meta"><span class="pill">{entry.data.kind}</span><span>{entry.data.format}</span></div><h3><a class="pick-detail" href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p>{entry.data.description}</p><div class="archive-actions"><a class="pick-open" href={entry.data.sources[0]?.url??entryUrl(entry.id)} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a><button type="button" class="save-pick" data-save={entry.id} hidden aria-pressed="false">☆ 保存</button></div></article>)}</div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
 </Base>
 <script>
@@ -24,13 +23,16 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
  const count=document.querySelector<HTMLElement>('#result-count');
  const empty=document.querySelector<HTMLElement>('#no-results');
  const items=[...document.querySelectorAll<HTMLElement>('.browse-item')];
+ const catalog=new Map<string,string>();
+ for(const item of items)catalog.set(item.dataset.id!,item.textContent??'');
+ let catalogReady=false;
  const normalize=(s:string)=>s.normalize('NFKC').toLocaleLowerCase('ja').trim();
  if(form&&query&&category&&count&&empty){
   form.hidden=false;
   const filter=()=>{
    const terms=normalize(query.value).split(/\s+/).filter(Boolean);
    let n=0;
-   for(const item of items){const visible=(!category.value||item.dataset.kind===category.value)&&terms.every(t=>normalize(item.dataset.search??'').includes(t));item.hidden=!visible;if(visible)n++;}
+   for(const item of items){const visible=(!category.value||item.dataset.kind===category.value)&&terms.every(t=>normalize(catalog.get(item.dataset.id!)??'').includes(t));item.hidden=!visible;if(visible)n++;}
    count.textContent=n+'件の記事';empty.hidden=n!==0;
   };
   const readUrl=()=>{const p=new URLSearchParams(location.search);query.value=p.get('q')??'';category.value=p.get('kind')??'';filter();};
@@ -42,5 +44,6 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   document.getElementById('reset-filters')?.addEventListener('click',reset);
   window.addEventListener('pageshow',readUrl);
   readUrl();
+  fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{for(const e of data.items)catalog.set(e.id,[e.title,e.description,e.teaser,e.kind,e.format,...e.tags,e.creator,...e.sources.map(s=>s.title)].filter(Boolean).join(' '));catalogReady=true;filter();}).catch(()=>{if(!catalogReady)count.textContent+=' · 簡易検索';});
  }
 </script>
