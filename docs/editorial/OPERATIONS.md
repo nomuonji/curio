@@ -40,3 +40,5 @@ My Portal `curio-editorial-supply` はpaused rev2、読み戻し済み。定期�
 Optional local inputs: run `npm run editorial -- plan` after the build to identify unprocessed origins and explicit-feedback label overlap. Do not equate ready-for-editorial-review with approval. After independent editorial review, `npm run editorial -- review-run <private-run.json>` records actual source and comparison evidence, next experiment and any verified catalog match. See ARCHITECTURE.md for the schema. For chat/MCP-only operation retain the equivalent evidence in the private My Portal Context. The CLI does not contact external sources or publish.
 
 Batch 2: use the private queue to inspect blockers and choose actual tasks; review-run requires candidate evidence from two distinct routes, not merely two route labels. Do not assume any source has been viewed or judge quality from the queue. Write equivalent private Context evidence for connector-only runs. No automatic scheduling or public export.
+
+チャット/MCPのみで作業する場合は非公開 `curio-editorial-workflow` Context の構造化候補・採否・次回実験を開始前に読み、作業後に更新。実物未確認・別担当未審査・本人評価未提供を別々の未達として残す。既存関心研究Context、X saved正本、公開台帳との役割を混同しない。

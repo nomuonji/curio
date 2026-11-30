@@ -15,3 +15,5 @@
 構造・画面の責務は docs/ARCHITECTURE.md を参照。手動制作前に正本の非公開Contextを確認し、ローカル入力がある場合のみ editorial -- plan を補助利用する。公開画面に仕入れ・評価の内部情報を出さない。
 
 構造改善時は docs/STRUCTURAL_TRACKER.md の開始・証拠・残件を各バッチで更新し、CIだけで本人体験や探索精度をPASSにしない。
+
+手動制作時は非公開Context `curio-editorial-workflow` の候補・保留・次回実験を読み、`curio-interest-research` の意味分析とX saved正本を照合。チャット経路でローカルCLIが使えない場合は同じ受渡し項目をContextに保存する。公開台帳に個人的な履歴をコピーしない。
