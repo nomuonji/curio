@@ -310,14 +310,14 @@ try{
    const status=()=>p.locator('[data-trail-status]').innerText();
    const firstId=newest.originPost.url.split('/').at(-1);
    await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture(new URL(r.request().url()).searchParams.get('id')===firstId?12000:0,160)}));
-   await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='loading');
+   await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='loading');
    await p.clock.runFor(4000);assert.equal(await current(),newest.id);assert.equal(await status(),'元投稿を読み込み中');
-   await p.clock.runFor(9000);await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='rendered');
+   await p.clock.runFor(9000);await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');
    await p.clock.runFor(1000);assert.equal(await current(),newest.id,'slow load must not consume the viewing interval');
    const countdown=await status();assert.match(countdown,/^約[0-9]+秒で次へ$/);assert.ok(Number(countdown.match(/[0-9]+/)[0])>=13,'reader retains time after loading');
    // Focused links and scroll-away reading prevent automatic replacement.
    await active().locator('.trail-original').focus();await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.equal(await current(),newest.id,'focused link stays in place');
-   await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:visible .trail-post').getBoundingClientRect();scrollBy(0,h.bottom+30);});
+   await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:not([hidden]) .trail-post').getBoundingClientRect();scrollBy(0,h.bottom+30);});
    await p.clock.runFor(60000);assert.equal(await current(),newest.id,'scroll-away reading stays in place');
    await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.notEqual(await current(),newest.id,'automatic advance resumes at the reading start');
    // All published origins remain reachable in publication order; hidden embeds are removed.
@@ -341,7 +341,7 @@ try{
    assert.ok(older);selected.push(older.id);
    await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
    await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture()}));await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
-   const readSeconds=async()=>{await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='rendered');await p.clock.runFor(500);const s=await status();assert.match(s,/^約[0-9]+秒で次へ$/);return Number(s.match(/[0-9]+/)[0]);};
+   const readSeconds=async()=>{await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');await p.clock.runFor(500);const s=await status();assert.match(s,/^約[0-9]+秒で次へ$/);return Number(s.match(/[0-9]+/)[0]);};
    assert.equal(await current(),'cloud-pass-ride');const textSeconds=await readSeconds();
    await p.locator('[data-trail-next]').click();
    // Monkey is newer than checker; select whichever follows publication order.
