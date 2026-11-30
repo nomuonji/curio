@@ -3,6 +3,7 @@ import FireflyPreview from './FireflyPreview.astro';
 import PatternPreview from './PatternPreview.astro';
 import LeadRotationPreview from './LeadRotationPreview.astro';
 import AvatarPreview from './AvatarPreview.astro';
+import MonkeyPreview from './MonkeyPreview.astro';
 import RhythmPreview from './RhythmPreview.astro';
 const {entry,compact=false,defer=false}=Astro.props;
 const m=entry.data.media;
@@ -27,3 +28,5 @@ const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[J
 
 {m?.type==='avatar'&&<AvatarPreview source={m.source} credit={m.credit}/>}
 {m?.type==='rhythm'&&<RhythmPreview source={m.source} credit={m.credit}/>}
+
+{m?.type==='monkey'&&<MonkeyPreview source={m.source} credit={m.credit}/>}

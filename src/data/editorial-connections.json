@@ -398,5 +398,35 @@
     "from": "checker-shadow-illusion",
     "to": "garden-path-english",
     "note": "影の文脈で灰色の意味が変わる錯視から、文末で単語の役割が変わる言葉の錯視へ。"
+  },
+  {
+    "from": "radio-oogiri-diary",
+    "to": "kuki-puns",
+    "note": "回答者の発想の振り返りから、哲学者自身の駄洒落へ。"
+  },
+  {
+    "from": "yotsuya-goat-retirement",
+    "to": "lambre-underground",
+    "note": "東京の駅前に残った草地から、同じ街の地下に広がる喫茶店へ。"
+  },
+  {
+    "from": "monkey-typewriter",
+    "to": "dopa-drill",
+    "note": "文字を打ち続けるゲームと、計算を続けるゲーム。単純な作業の演出を比べる。"
+  },
+  {
+    "from": "freud-desk-souvenirs",
+    "to": "creative-illness-reading",
+    "note": "創作をめぐる精神分析史から、机や古物という実際の生活に近づく。"
+  },
+  {
+    "from": "einstein-tagore-conversation",
+    "to": "checker-shadow-illusion",
+    "note": "外部世界と人間の認識の議論から、知覚の実験へ。"
+  },
+  {
+    "from": "earshot-sound-recipes",
+    "to": "strudel-live-code",
+    "note": "効果音の近似と、規則で音楽を組み立てる方法を比べる。"
   }
 ]
