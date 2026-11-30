@@ -1,6 +1,6 @@
-type State={saved:string[],feedback:Record<string,string[]>,feedbackAt:Record<string,Record<string,string>>,seen:Record<string,string>,shown:Record<string,string>};
+type State={saved:string[],feedback:Record<string,string[]>,feedbackAt:Record<string,Record<string,string>>,seen:Record<string,string>,shown:Record<string,string>,magazineShown:Record<string,string>};
 const key='curio.reader.v1';
-const blank=():State=>({saved:[],feedback:{},feedbackAt:{},seen:{},shown:{}});
+const blank=():State=>({saved:[],feedback:{},feedbackAt:{},seen:{},shown:{},magazineShown:{}});
 let state:State=blank();
 const refresh=()=>{try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state={...blank(),...raw};else if(!raw)state=blank();}catch{}};
 refresh();
@@ -63,4 +63,42 @@ document.addEventListener('curio:shown',e=>{const id=(e as CustomEvent).detail?.
 const currentEntry=document.querySelector<HTMLElement>('[data-current-entry]')?.dataset.currentEntry;if(currentEntry)mark(currentEntry);
 window.addEventListener('pageshow',()=>{refresh();update();});
 window.addEventListener('storage',e=>{if(e.key===key||e.key===null){refresh();update();}});
+
+ // On a new visit, expose unseen works before repeating old magazine cards.
+ // Heading exposure is local and distinct from opening a work or station history.
+ const front=document.querySelector<HTMLElement>('.home-feed'),archive=document.querySelector<HTMLElement>('.archive-feed'),rest=archive?.querySelector<HTMLElement>('.picks');
+ if(front&&archive&&rest){
+  const all=[...front.querySelectorAll<HTMLElement>('[data-pick]'),...rest.querySelectorAll<HTMLElement>('[data-pick]')];
+  const id=(card:HTMLElement)=>card.dataset.pick!;
+  const excluded=(card:HTMLElement)=>(state.feedback[id(card)]||[]).some(v=>v==='known'||v==='topic');
+  const stamp=(card:HTMLElement)=>[state.seen[id(card)]||'',state.shown[id(card)]||'',state.magazineShown[id(card)]||''].sort().at(-1)||'';
+  if(all.some(card=>excluded(card)||stamp(card))){
+   const eligible=all.filter(card=>!excluded(card)).sort((a,b)=>stamp(a).localeCompare(stamp(b)));
+   const fresh=eligible.filter(card=>!stamp(card)),old=eligible.filter(card=>stamp(card));
+   const selected:HTMLElement[]=[];
+   for(const pool of [fresh,old]){
+    const media=pool.filter(card=>card.classList.contains('has-media')),brief=pool.filter(card=>!card.classList.contains('has-media'));
+    while(selected.length<18&&(media.length||brief.length)){
+     if(media.length)selected.push(media.shift()!);
+     for(let i=0;i<2&&brief.length&&selected.length<18;i++)selected.push(brief.shift()!);
+    }
+   }
+   const remainder=all.filter(card=>!selected.includes(card));
+   front.replaceChildren(...selected);rest.replaceChildren(...remainder);archive.hidden=remainder.length===0;
+   const summary=archive.querySelector('summary');if(summary)summary.textContent='ほかの拾いものも見る（'+remainder.length+'件）';
+   const empty=document.querySelector<HTMLElement>('[data-magazine-empty]');if(empty)empty.hidden=selected.length>0;
+  }
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(records=>{
+    if(document.visibilityState!=='visible')return;
+    const visible=records.filter(record=>record.isIntersecting&&record.intersectionRatio>=.5);
+    if(!visible.length)return;
+    refresh();const now=new Date().toISOString();
+    for(const record of visible){const card=record.target.closest<HTMLElement>('[data-pick]');if(card)state.magazineShown[id(card)]=now;observer.unobserve(record.target);}
+    persist();
+   },{threshold:.5});
+   front.querySelectorAll('h3').forEach(heading=>observer.observe(heading));
+  }
+ }
+
 update();
