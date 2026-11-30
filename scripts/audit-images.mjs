@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const catalog=JSON.parse(await readFile('dist/catalog.json','utf8'));
 const assets=new Map();
 for(const e of catalog.items){
- const urls=e.media?.type==='gallery'?e.media.images.map(x=>x.url):e.media?.type==='film'?[e.media.poster]:[];
+ const urls=e.media?.type==='gallery'?e.media.images.flatMap(x=>[x.url,...(x.previewUrl?[x.previewUrl]:[])]):e.media?.type==='film'?[e.media.poster]:[];
  for(const url of urls){const works=assets.get(url)||[];works.push(e.id);assets.set(url,works);}
 }
 const entries=[...assets];const results=[];let next=0;
@@ -43,4 +43,5 @@ const report={checked:entries.length,decoded:ok.length,review:results.length-ok.
 await mkdir('screenshots',{recursive:true});await writeFile('screenshots/source-image-audit.json',JSON.stringify(report,null,2)+'\n');
 console.log('SOURCE_IMAGE_AUDIT '+JSON.stringify({...report,results:undefined}));
 assert.equal(results.length,entries.length);
+const byUrl=new Map(results.map(x=>[x.url,x]));for(const e of catalog.items)if(e.media?.type==='gallery')for(const x of e.media.images)if(x.previewUrl){const a=byUrl.get(x.url),b=byUrl.get(x.previewUrl);assert.ok(a&&!a.error&&b&&!b.error,'both source and preview must decode');assert.ok(b.bytes<a.bytes,'preview must reduce payload');assert.ok(Math.abs(a.width/a.height-b.width/b.height)<.025,'preview must preserve composition');console.log('PREVIEW_SAVINGS '+JSON.stringify({id:e.id,original:a.bytes,preview:b.bytes,saved:a.bytes-b.bytes,dimensions:[b.width,b.height]}));}
 if(ok.length!==entries.length)process.exitCode=1;
