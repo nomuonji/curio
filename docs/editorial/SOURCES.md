@@ -49,3 +49,5 @@
 - [Fantasmagorie (1908)](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) — 原版・作者・PD表示・代表フレームを確認。変換版URLは監査で404、公式原ファイルに変更。ネイティブvideoを初回クリックで起動し、原典への代替導線を保つ。通し視聴を代替したとは扱わない。
 
 - 青空文庫『風博士』の部屋の具体描写を原文で読めるよう改稿。USGS地名データベースからNASA/JPLのPIA17655・Commonsの切り出し画像へ遡り、着色レーダー画像を採用。権利不明の資料は転載しない。
+
+- 第28段階: [寺田寅彦『物売りの声』](https://www.aozora.gr.jp/cards/000042/files/2514_9317.html) — 作者一覧から明治の行商人の具体的な声・服装・広告を読む。[歯ブラシ展ギャラリー](https://museumofeverydaylife.org/exhibitions-collections/previous-exhibitions/toothbrush-from-twig-to-bristle-in-all-its-expedient-beauty/photo-gallery-of-the-toothbrush-exhibition) — 独立博物館の展覧会一覧から個別展示物のキャプションへ。写真転載は保留。似たゲームだけを連続採用する案は見送り。
