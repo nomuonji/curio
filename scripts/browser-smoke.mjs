@@ -309,12 +309,12 @@ try{
    const current=()=>active().getAttribute('data-trail-entry');
    const status=()=>p.locator('[data-trail-status]').innerText();
    const firstId=newest.originPost.url.split('/').at(-1);
-   await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture(new URL(r.request().url()).searchParams.get('id')===firstId?12000:0,160)}));
+   await rc.route(route,r=>r.fulfill({contentType:'text/html',body:new URL(r.request().url()).searchParams.get('id')===firstId?"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>window.finishFixture=()=>{const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);};</script>":fixture()}));
    await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='loading');
    await p.clock.runFor(4000);assert.equal(await current(),newest.id);assert.equal(await status(),'元投稿を読み込み中');
-   await p.clock.runFor(9000);await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');
-   await p.clock.runFor(1000);assert.equal(await current(),newest.id,'slow load must not consume the viewing interval');
-   const countdown=await status();assert.match(countdown,/^約[0-9]+秒で次へ$/);assert.ok(Number(countdown.match(/[0-9]+/)[0])>=13,'reader retains time after loading');
+   await p.clock.runFor(8000);assert.equal(await status(),'元投稿を読み込み中');const sourceFrame=p.frames().find(f=>f.url().includes('platform.twitter.com/embed/Tweet.html'));assert.ok(sourceFrame);await sourceFrame.evaluate(()=>window.finishFixture());await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');
+   await p.clock.runFor(500);assert.equal(await current(),newest.id,'slow load must not consume the viewing interval');
+   const countdown=await status();assert.match(countdown,/^約[0-9]+秒で次へ$/);assert.ok(Number(countdown.match(/[0-9]+/)[0])>=13,'reader retains time after loading: '+countdown);
    // Focused links and scroll-away reading prevent automatic replacement.
    await active().locator('.trail-original').focus();await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.equal(await current(),newest.id,'focused link stays in place');
    await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:not([hidden]) .trail-post').getBoundingClientRect();scrollBy(0,h.bottom+30);});
