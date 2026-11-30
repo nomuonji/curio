@@ -4,6 +4,7 @@ import OriginPost from './OriginPost.astro';
 import TrailBranches from './TrailBranches.astro';
 import SourceMedia from './SourceMedia.astro';
 import PickActions from './PickActions.astro';
+import Feedback from './Feedback.astro';
 import EditorialConnections from './EditorialConnections.astro';
 import edges from '../data/editorial-connections.json';
 const {home=false}=Astro.props;
@@ -29,8 +30,9 @@ const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
  <h2 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h2>
  <p class="trail-teaser">{e.data.teaser}</p>
  {e.data.media&&<SourceMedia entry={e} compact={true}/>}
- <TrailBranches post={e.data.originPost}/>
- <PickActions entry={e}/>
+ <PickActions entry={e} feedback={false}/>
+ <TrailBranches post={e.data.originPost} compact={true}/>
+ <Feedback entry={e}/>
  <a class="trail-manage" href={entryUrl(e.id)}>記事と出典を読む ↗</a>
  {edges.some(x=>x.from===e.id||x.to===e.id)&&<details class="trail-further"><summary>さらに関連作品を見る</summary><EditorialConnections entry={e} entries={all}/></details>}
  </div></article>)}</div>

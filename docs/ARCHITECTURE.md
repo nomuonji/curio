@@ -37,3 +37,5 @@ Run `npm run build && npm run editorial -- plan` to prepare an optional private 
 
 ## Private executable queue (batch 2)
 `makeDiscoveryQueue` is a deterministic projection over supplied saved rows, versioned annotations, catalog, actual candidate history, review receipts and explicit feedback. It excludes published origins and published/rejected/selected source URLs; carries holds forward; separates text, origin and media verification blockers; emits distinct creator/entity/topic tasks and discovered links. Label matches use the original rating timestamp at planning time. Review receipts feed later candidate exclusion and route outcome history. The engine provides a work queue, not automated source reading or editorial taste. Private writes use atomic replacement; My Portal Context remains the connector-only canonical handoff.
+
+Batch 3: search uses the complete catalog with progressive 24-item display, URL-persisted limits and no-JS all-items fallback; category shelves are secondary. In the main stream the work action precedes additional sources and optional feedback. Detail source action is not repeated.

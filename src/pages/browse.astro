@@ -7,15 +7,17 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
 ---
 <Base title="記事一覧 | curio" noindex={entries.length===0||entries.every(e=>e.data.draft)}>
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>記事一覧</span></nav>
- <header class="browse-heading"><h1 class="notepaper">記事一覧。</h1><p>気になるものから、どうぞ。</p></header>
+ <header class="reader-page-heading"><h1>記事一覧</h1><p>タイトルや内容から、気になるものを探す。</p></header>
  <p data-exhausted-notice class="exhausted-notice" hidden>新しい候補はすべて除外済みです。ここでは全作品を選べます。<a href="/archive/">寄り道便に戻る ↗</a></p>
- <div class="chips browse-shelves"><a href="/browse/" aria-current="page">すべて</a>{kinds.map(k=><a href={shelfUrl(k)}>{k}</a>)}</div>
+
  <form class="browse-search" id="search" role="search" hidden>
   <div class="search-field"><label for="query">記事を検索</label><div class="search-input-wrap"><input id="query" name="q" type="search" placeholder="AI、アイス、読書…" autocomplete="off"/><button type="button" id="clear-search" class="search-clear">クリア</button></div></div>
   <div class="search-category"><label for="category">カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
+ <details class="reader-shelf-filter"><summary>カテゴリ別の棚を開く</summary><div class="chips browse-shelves"><a href="/browse/" aria-current="page">すべて</a>{kinds.map(k=><a href={shelfUrl(k)}>{k}</a>)}</div></details>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
  <div class="archive-list reader-card-grid" id="browse-results">{entries.map(entry=><ReaderCard entry={entry} actions={false}/>)}</div>
+ <div class="reader-more"><button type="button" id="more-results" hidden>さらに表示</button></div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
 </Base>
 <script>
@@ -29,20 +31,21 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
  const catalog=new Map<string,string>();
  for(const item of items)catalog.set(item.dataset.id!,item.textContent??'');
  let catalogReady=false;
+ const more=document.querySelector<HTMLButtonElement>('#more-results');const pageSize=24;let limit=pageSize;
  const normalize=(s:string)=>s.normalize('NFKC').toLocaleLowerCase('ja').trim();
  if(form&&query&&category&&count&&empty){
   form.hidden=false;
   const filter=()=>{
    const terms=normalize(query.value).split(/\s+/).filter(Boolean);
    let n=0;
-   for(const item of items){const visible=(!category.value||item.dataset.kind===category.value)&&terms.every(t=>normalize(catalog.get(item.dataset.id!)??'').includes(t));item.hidden=!visible;if(visible)n++;}
-   count.textContent=n+'件の記事';empty.hidden=n!==0;
+   for(const item of items){const matches=(!category.value||item.dataset.kind===category.value)&&terms.every(t=>normalize(catalog.get(item.dataset.id!)??'').includes(t));if(matches)n++;item.hidden=!matches||n>limit;}
+   count.textContent=n+'件の記事'+(n>limit?'（'+limit+'件表示中）':'');empty.hidden=n!==0;if(more){more.hidden=n<=limit;more.textContent='さらに表示（残り'+Math.max(0,n-limit)+'件）';}
   };
-  const readUrl=()=>{const p=new URLSearchParams(location.search);query.value=p.get('q')??'';category.value=p.get('kind')??'';filter();};
-  const sync=()=>{filter();const url=new URL(location.href);if(query.value.trim())url.searchParams.set('q',query.value.trim());else url.searchParams.delete('q');if(category.value)url.searchParams.set('kind',category.value);else url.searchParams.delete('kind');history.replaceState(null,'',url);};
+  const readUrl=()=>{const p=new URLSearchParams(location.search);query.value=p.get('q')??'';category.value=p.get('kind')??'';const pages=Number(p.get('page')??1);limit=pageSize*Math.max(1,Math.min(Math.ceil(items.length/pageSize),Number.isInteger(pages)?pages:1));filter();};
+  const sync=(resetLimit=true)=>{if(resetLimit)limit=pageSize;filter();const url=new URL(location.href);if(query.value.trim())url.searchParams.set('q',query.value.trim());else url.searchParams.delete('q');if(category.value)url.searchParams.set('kind',category.value);else url.searchParams.delete('kind');if(limit>pageSize)url.searchParams.set('page',String(limit/pageSize));else url.searchParams.delete('page');history.replaceState(null,'',url);};
   const reset=()=>{query.value='';category.value='';sync();query.focus();};
   form.addEventListener('submit',e=>{e.preventDefault();sync();});
-  query.addEventListener('input',sync);category.addEventListener('change',sync);
+  query.addEventListener('input',()=>sync());category.addEventListener('change',()=>sync());more?.addEventListener('click',()=>{limit+=pageSize;sync(false);});
   document.getElementById('clear-search')?.addEventListener('click',()=>{query.value='';sync();query.focus();});
   document.getElementById('reset-filters')?.addEventListener('click',reset);
   window.addEventListener('pageshow',readUrl);

@@ -28,7 +28,7 @@ const d=entry.data;
  {(d.creator||d.access||d.language||d.originalDate)&&<p class="pick-facts article-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</p>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>
  <EditorialConnections entry={entry} entries={all}/>
- <PickActions entry={entry}/>{d.verification&&<details class="verification"><summary>確認範囲・更新日</summary><p>{d.verification}（{d.checked}）</p></details>}
+ <PickActions entry={entry} primary={false}/>{d.verification&&<details class="verification"><summary>確認範囲・更新日</summary><p>{d.verification}（{d.checked}）</p></details>}
  <nav class="article-navigation" aria-label="次に読む">
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
  {next && <a class="article-step" href={entryUrl(next.id)}><span>次の記事 →</span><strong>{next.data.title}</strong></a>}

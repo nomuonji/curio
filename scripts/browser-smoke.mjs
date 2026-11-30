@@ -88,16 +88,16 @@ try{
    await page.screenshot({path:'screenshots/'+name+'-shelf.png',fullPage:true});
    await page.goto(base+'/archive/');
    await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();
-   assert.ok(await page.locator('.browse-item:visible').count()>=total);assert.equal(await page.locator('#browse-results .source-media').count(),0);
-   await page.locator('#query').fill('Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
+   assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));assert.equal(await page.locator('#browse-results .source-media').count(),0);await page.locator('#more-results').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));await page.reload();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));
+   await page.locator('#query').fill('Jingpo');assert.ok(await page.locator('#more-results').isHidden());await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    assert.match(await page.locator('#result-count').innerText(),/1件/);
    await page.reload();assert.equal(await page.locator('#query').inputValue(),'Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    await page.locator('#query').fill('not-a-real-query-000');assert.ok(await page.locator('#no-results').isVisible());
-   await page.locator('#reset-filters').click();assert.ok(await page.locator('.browse-item:visible').count()>=total);
+   await page.locator('#reset-filters').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));
    await page.locator('#category').selectOption('変なもの');assert.ok(await page.locator('.browse-item:visible').count()>=1);
    await page.locator('.browse-item:visible .pick-detail').first().click();assert.ok(await page.locator('.article h1').isVisible());
    await page.goBack();assert.equal(await page.locator('#category').inputValue(),'変なもの');assert.ok(await page.locator('.browse-item:visible').count()>=1);
-   await page.locator('#category').selectOption('');assert.ok(await page.locator('.browse-item:visible').count()>=total);
+   await page.locator('#category').selectOption('');assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'browse overflow '+name);
    await page.screenshot({path:'screenshots/'+name+'-browse.png',fullPage:true});
    await page.goto(urls[0]);await page.locator('.article-step').first().click();assert.notEqual(page.url(),urls[0]);const previousUrl=page.url();
@@ -371,5 +371,5 @@ try{
    assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
   }finally{await ctx.close();}
  }
- const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
 }finally{await browser?.close();server.kill();}
