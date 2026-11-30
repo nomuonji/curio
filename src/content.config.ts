@@ -21,6 +21,6 @@ const entries = defineCollection({
     art: z.enum(['book','ice','planet','robot','curtain','laugh','thought','misc']),
     draft: z.boolean().default(true), featured: z.boolean().default(false),
     sources: z.array(z.object({ title: z.string(), url: https })).default([])
-  }).refine(d=>d.draft||Boolean(d.teaser&&d.sources.length&&d.sourceLabel&&d.format&&d.checked),{message:'Published picks require teaser, format, sourceLabel, checked and source URL'})
+  }).refine(d=>d.draft||Boolean(d.teaser&&d.sources.length&&d.sourceLabel&&d.format&&d.checked&&d.creator?.trim()&&d.language?.trim()&&d.access?.trim()),{message:'Published picks require teaser, format, sourceLabel, checked, source URL, creator, language and access'})
 });
 export const collections = { entries };
