@@ -271,6 +271,11 @@ try{
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
   await p.evaluate(()=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{'the-fall-real-world':'2026-11-30T07:00:00Z'},feedback:{'the-fall-real-world':['known']}})));await p.reload();assert.ok(await p.locator('[data-trail-entry=the-fall-real-world]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),'the-fall-real-world');
+  // Network failure is distinct from a successful widget, and the retry must actually load a replacement.
+  await tc.unroute('https://platform.twitter.com/widgets.js');await tc.route('https://platform.twitter.com/widgets.js',route=>route.abort('failed'));
+  await p.goto(base+'/p/the-fall-real-world/');const mount=p.locator('.article [data-embed-url]');await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='failed');assert.ok(await p.locator('.article .trail-original').isVisible());assert.ok(await p.locator('.article [data-embed-retry]').isVisible());
+  await tc.unroute('https://platform.twitter.com/widgets.js');await tc.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
+  await p.locator('.article [data-embed-retry]').click();await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='rendered');assert.ok(await p.locator('.article [data-embed-retry]').isHidden());
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
 }finally{await browser?.close();server.kill();}

@@ -6,10 +6,10 @@ import PickActions from '../../components/PickActions.astro';
 import PickCard from '../../components/PickCard.astro';
 import OriginPost from '../../components/OriginPost.astro';
 import TrailBranches from '../../components/TrailBranches.astro';
-import { getEntries, entryUrl, shelfUrl, tone } from '../../lib/entries';
+import { getEntries, entryUrl, shelfUrl, tone, archiveEntries } from '../../lib/entries';
 export async function getStaticPaths() {
  const all=await getEntries();
- return all.map((entry,i)=>({params:{id:entry.id},props:{entry,previous:all[i-1],next:all[i+1],randomUrls:all.filter(e=>e.id!==entry.id).map(e=>entryUrl(e.id)),related:all.filter(e=>e.id!==entry.id).map(e=>({e,score:e.data.tags.filter(t=>entry.data.tags.includes(t)).length*2+Number(e.data.kind===entry.data.kind)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.e)}}));
+ return all.map((entry,i)=>({params:{id:entry.id},props:{entry,previous:all[i-1],next:all[i+1],randomUrls:archiveEntries(all).filter(e=>e.id!==entry.id).map(e=>entryUrl(e.id)),related:all.filter(e=>e.id!==entry.id).map(e=>({e,score:e.data.tags.filter(t=>entry.data.tags.includes(t)).length*2+Number(e.data.kind===entry.data.kind)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.e)}}));
 }
 const {entry,related,previous,next,randomUrls}=Astro.props;
 const {Content}=await render(entry);
@@ -29,7 +29,7 @@ const d=entry.data;
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
  {next && <a class="article-step" href={entryUrl(next.id)}><span>次の記事 →</span><strong>{next.data.title}</strong></a>}
  </nav>
- <div class="article-actions"><a class="all-entries" href="/browse/">記事一覧へ</a>{randomUrls.length>0 && <a class="random" id="article-random" data-random-urls={JSON.stringify(randomUrls)} href={randomUrls[0]}>別の寄り道 ↗</a>}</div>
+ <div class="article-actions"><a class="all-entries" href="/browse/">記事一覧へ</a>{randomUrls.length>0 && <a class="random" id="article-random" data-random-urls={JSON.stringify(randomUrls)} href={randomUrls[0]}>過去から別の寄り道 ↗</a>}</div>
  </article>
  {related.length>0 && <section class="related"><h2 class="notepaper">もうちょっと寄り道。</h2><div class="picks">{related.map(e=><PickCard entry={e}/>)}</div></section>}
  <a class="back" href="/browse/">← 記事一覧へ</a>
