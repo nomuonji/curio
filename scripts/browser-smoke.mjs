@@ -216,7 +216,7 @@ try{
    assert.deepEqual([...firstFour].sort(),[...unexposed].sort());
    assert.equal(await page.locator('.home-feed [data-pick="'+excluded+'"]').count(),0);
    assert.equal(await page.locator('#new .pick[data-pick]').count(),allMagazine.length);
-   await page.locator('.archive-feed summary').click();assert.ok(await page.locator('.archive-feed [data-pick="'+excluded+'"]').isVisible());
+   await page.locator('.archive-feed > summary').click();assert.ok(await page.locator('.archive-feed [data-pick="'+excluded+'"]').isVisible());
    const firstHeading=page.locator('.home-feed .pick h3').first();await firstHeading.scrollIntoViewIfNeeded();
    await page.waitForFunction(id=>!!JSON.parse(localStorage.getItem('curio.reader.v1')).magazineShown[id],firstFour[0]);
    await page.goto(base+'/browse/');const browseGame=page.locator('.browse-item[data-id="pippin-office"] .pick-open');
