@@ -1,0 +1,82 @@
+[
+  {
+    "from": "kurutoga-inside",
+    "to": "scissors-two-inventions",
+    "note": "普通の道具の中にある、たった一つの不便を解決する特許。"
+  },
+  {
+    "from": "kurutoga-inside",
+    "to": "auto-salute-hat",
+    "note": "筆圧を回転へ変える機構から、会釈を帽子の回転へ変える機構へ。"
+  },
+  {
+    "from": "kurutoga-inside",
+    "to": "safety-pin-morley",
+    "note": "金属の形だけで生活の動作を変えた別の発明。"
+  },
+  {
+    "from": "strudel-live-code",
+    "to": "lo-pi-radio",
+    "note": "コードの規則で音が生まれるなら、円周率を音に変えるとどうなるか。"
+  },
+  {
+    "from": "strudel-live-code",
+    "to": "tixy-dots",
+    "note": "音のパターンから、一行の式が点の動きを生む視覚作品へ。"
+  },
+  {
+    "from": "strudel-live-code",
+    "to": "patatap",
+    "note": "コードを書く演奏とは別に、キーを叩くだけで音と形を鳴らす作品。"
+  },
+  {
+    "from": "lambre-underground",
+    "to": "shinjuku-coffee-1975",
+    "note": "地下喫茶の一軒から、当時の新宿の約300軒を探した地図へ。"
+  },
+  {
+    "from": "lambre-underground",
+    "to": "reading-day",
+    "note": "空間の広さから、長居そのものを設計した読書の店へ。"
+  },
+  {
+    "from": "humation-avatar",
+    "to": "keshin2d",
+    "note": "自作アバターの生成から、表情や口パクを動かす別の制作ツールへ。"
+  },
+  {
+    "from": "humation-avatar",
+    "to": "phenakistoscope",
+    "note": "キャラクターを動かす技術から、19世紀の円盤アニメへ。"
+  },
+  {
+    "from": "the-fall-real-world",
+    "to": "hirayama-day",
+    "note": "実在の場所で作る幻想的な画面から、昼の空に形を描く花火の古い図録へ。"
+  },
+  {
+    "from": "the-fall-real-world",
+    "to": "yokohama-hirayama",
+    "note": "視覚表現を実現する制作技術という観点で、花火師の発明史へ。"
+  },
+  {
+    "from": "creative-illness-reading",
+    "to": "kuki-puns",
+    "note": "創造を説明する思想の話から、哲学者本人が書いた小さな冗談へ。"
+  },
+  {
+    "from": "creative-illness-reading",
+    "to": "ango-daraku",
+    "note": "成功後に付けた説明を疑う視点から、制度の説明と人間の実態を対照する随筆へ。"
+  },
+  {
+    "from": "fukuzawa-one-volume",
+    "to": "reading-day",
+    "note": "本を広める仕組みから、長時間本を読むための場所へ。"
+  },
+  {
+    "from": "fukuzawa-one-volume",
+    "to": "ango-daraku",
+    "note": "明治の学問と独立の議論から、敗戦直後に制度と人の実態を考えた文章へ。"
+  }
+]

@@ -4,8 +4,10 @@ import OriginPost from './OriginPost.astro';
 import TrailBranches from './TrailBranches.astro';
 import SourceMedia from './SourceMedia.astro';
 import PickActions from './PickActions.astro';
+import EditorialConnections from './EditorialConnections.astro';
 const {home=false}=Astro.props;
-const entries=(await getEntries()).filter(e=>!e.data.draft&&e.data.originPost);
+const all=await getEntries();
+const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
 ---
 {entries.length>0&&<section class="post-trails" data-post-trails data-trail-home={home?"yes":"no"}>
  <h1>投稿から、寄り道。</h1>
@@ -25,6 +27,7 @@ const entries=(await getEntries()).filter(e=>!e.data.draft&&e.data.originPost);
  <p class="trail-teaser">{e.data.teaser}</p>
  {e.data.media&&<SourceMedia entry={e}/>}
  <TrailBranches post={e.data.originPost}/>
+ <EditorialConnections entry={e} entries={all}/>
  <PickActions entry={e}/>
  <a class="trail-manage" href={entryUrl(e.id)}>記事と出典を読む ↗</a>
  </article>)}</div>

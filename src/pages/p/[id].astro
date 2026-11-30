@@ -6,12 +6,14 @@ import PickActions from '../../components/PickActions.astro';
 import PickCard from '../../components/PickCard.astro';
 import OriginPost from '../../components/OriginPost.astro';
 import TrailBranches from '../../components/TrailBranches.astro';
+import EditorialConnections from '../../components/EditorialConnections.astro';
 import { getEntries, entryUrl, shelfUrl, tone, archiveEntries } from '../../lib/entries';
 export async function getStaticPaths() {
  const all=await getEntries();
  return all.map((entry,i)=>({params:{id:entry.id},props:{entry,previous:all[i-1],next:all[i+1],randomUrls:archiveEntries(all).filter(e=>e.id!==entry.id).map(e=>entryUrl(e.id)),related:all.filter(e=>e.id!==entry.id).map(e=>({e,score:e.data.tags.filter(t=>entry.data.tags.includes(t)).length*2+Number(e.data.kind===entry.data.kind)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.e)}}));
 }
 const {entry,related,previous,next,randomUrls}=Astro.props;
+const all=await getEntries();
 const {Content}=await render(entry);
 const d=entry.data;
 ---
@@ -24,6 +26,7 @@ const d=entry.data;
  {d.sources[0]&&<div class="article-source"><span>{d.format??'外部情報'} · {new URL(d.sources[0].url).hostname}</span>{d.demo&&<a class="station-read" data-demo-link href={d.demo.url} target="_blank" rel="noopener noreferrer">{d.demo.label} ↗</a>}{(!d.demo||d.demo.url!==d.sources[0].url)&&<a class:list={[d.demo?'station-source-secondary':'station-read']} href={d.sources[0].url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}</div>}
  {(d.creator||d.access||d.language||d.originalDate)&&<p class="pick-facts article-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</p>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>
+ <EditorialConnections entry={entry} entries={all}/>
  <PickActions entry={entry}/>{d.verification&&<p class="pick-facts">確認範囲：{d.verification}（{d.checked}）</p>}
  <nav class="article-navigation" aria-label="次に読む">
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
