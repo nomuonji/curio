@@ -78,11 +78,11 @@ if(root){
  let interacting=false,focused=false;
  try{const stored=localStorage.getItem('curio.trail.mode');if(stored&&root.dataset.trailHome==='yes')sequential=stored==='stream';if(localStorage.getItem('curio.trail.paused')==='1')paused=true;}catch{}
  const reset=()=>{elapsed=0;last=performance.now();};
- const stopMedia=(card:HTMLElement)=>{card.querySelectorAll('audio,video').forEach(m=>(m as HTMLMediaElement).pause());for(const frame of card.querySelectorAll<HTMLElement>('[data-video]')){if(!frame.querySelector('iframe'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';frame.replaceChildren(b);}};
+ const stopMedia=(card:HTMLElement)=>{card.dispatchEvent(new CustomEvent('curio:stop'));card.querySelectorAll('audio,video').forEach(m=>(m as HTMLMediaElement).pause());for(const frame of card.querySelectorAll<HTMLElement>('[data-video]')){if(!frame.querySelector('iframe'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';frame.replaceChildren(b);}};
  const unloadEmbed=(mount:HTMLElement)=>{clearTimeout(timers.get(mount));timers.delete(mount);mount.querySelector('iframe')?.remove();mount.dataset.embedState='pending';const s=mount.querySelector<HTMLElement>('.trail-embed-status');if(s){s.hidden=false;s.textContent='Xの投稿を読み込んでいます…';}const retry=mount.parentElement?.querySelector<HTMLButtonElement>('[data-embed-retry]');if(retry)retry.hidden=true;};
  const duration=()=>{
   const card=queue[index];const type=card?.dataset.trailMedia||'text';const text=card?.querySelector('.trail-teaser')?.textContent?.length||0;
-  const bounds:Record<string,[number,number]>={text:[16000,32000],quote:[16000,28000],gallery:[24000,45000],mechanism:[26000,50000],pattern:[26000,50000],fireflies:[26000,50000],audio:[26000,55000],youtube:[26000,55000],film:[26000,55000]};
+  const bounds:Record<string,[number,number]>={text:[16000,32000],quote:[16000,28000],gallery:[24000,45000],mechanism:[26000,50000],avatar:[24000,45000],rhythm:[24000,45000],pattern:[26000,50000],fireflies:[26000,50000],audio:[26000,55000],youtube:[26000,55000],film:[26000,55000]};
   const [min,max]=bounds[type]??bounds.text;return Math.min(max,min+text*75);
  };
  const record=()=>{const card=queue[index];if(!card||document.hidden)return;const h=card.querySelector('.trail-post')?.getBoundingClientRect();if(h&&h.top<innerHeight&&h.bottom>0)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id:card.dataset.trailEntry}}));};

@@ -1,0 +1,39 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media source-rhythm" data-rhythm-preview data-playing="false">
+ <p>同じ時間を2つの音に分けるか、4つの音に分けるか。</p>
+ <div class="rhythm-options"><button type="button" data-pattern="2" aria-pressed="true">2音</button><button type="button" data-pattern="4" aria-pressed="false">4音</button></div>
+ <code data-rhythm-code>s("bd sd")</code>
+ <div class="rhythm-beats" aria-label="音の順番">{['bd','sd','cp','hh'].map((s,i)=><span data-beat={i} hidden={i>1}>{s}</span>)}</div>
+ <button type="button" data-rhythm-play>▶ 1サイクル鳴らす</button><button type="button" data-rhythm-stop disabled>停止</button>
+ <span class="rhythm-status" data-rhythm-status role="status">押すと音が鳴ります</span>
+ <figcaption>{credit} · <a href={source} target="_blank" rel="noopener noreferrer">Strudel公式教材で本物を演奏する ↗</a><br/>この模型はブラウザで独自に合成した短い音で、Strudel本体や公式サンプル音源ではありません。</figcaption>
+</figure>
+<script>
+ for(const el of document.querySelectorAll<HTMLElement>('[data-rhythm-preview]')){
+  const play=el.querySelector<HTMLButtonElement>('[data-rhythm-play]')!,stopButton=el.querySelector<HTMLButtonElement>('[data-rhythm-stop]')!,status=el.querySelector<HTMLElement>('[data-rhythm-status]')!,code=el.querySelector<HTMLElement>('[data-rhythm-code]')!,beats=[...el.querySelectorAll<HTMLElement>('[data-beat]')];
+  let count=2,context:AudioContext|undefined,timers:number[]=[],generation=0;
+  const stop=()=>{generation++;timers.forEach(clearTimeout);timers=[];const c=context;context=undefined;if(c&&c.state!=='closed')void c.close();el.dataset.playing='false';play.disabled=false;stopButton.disabled=true;beats.forEach(b=>b.classList.remove('beat-active'));status.textContent='停止中';};
+  const draw=()=>{code.textContent=count===2?'s("bd sd")':'s("bd sd cp hh")';beats.forEach((b,i)=>b.hidden=i>=count);for(const b of el.querySelectorAll<HTMLButtonElement>('[data-pattern]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pattern)===count));};
+  for(const b of el.querySelectorAll<HTMLButtonElement>('[data-pattern]'))b.addEventListener('click',()=>{stop();count=Number(b.dataset.pattern);draw();});
+  play.addEventListener('click',async()=>{
+   stop();const token=generation;play.disabled=true;
+   try{
+    const c=new AudioContext();context=c;await c.resume();if(generation!==token||context!==c)return;
+    const start=c.currentTime+.08;el.dataset.playing='true';stopButton.disabled=false;status.textContent='再生中';el.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));
+    for(let i=0;i<count;i++){
+     const t=start+i*1.2/count;const g=c.createGain();g.gain.setValueAtTime(i===0?.18:.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);g.connect(c.destination);
+     if(i===0){const o=c.createOscillator();o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);o.connect(g);o.start(t);o.stop(t+.16);}
+     else{const buf=c.createBuffer(1,Math.round(c.sampleRate*.16),c.sampleRate),a=buf.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=Math.random()*2-1;const n=c.createBufferSource();n.buffer=buf;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=i===3?7000:i===2?2600:900;n.connect(f);f.connect(g);n.start(t);n.stop(t+.16);}
+     timers.push(window.setTimeout(()=>{beats.forEach((b,j)=>b.classList.toggle('beat-active',j===i));},80+i*1200/count));
+    }
+    timers.push(window.setTimeout(()=>{stop();status.textContent='再生完了';},1300));
+   }catch{stop();status.textContent='この環境では音を再生できません。公式教材を開いてください。';}
+  });
+  stopButton.addEventListener('click',stop);
+  el.closest('[data-trail-entry]')?.addEventListener('curio:stop',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('pagehide',stop);
+ }
+</script>
