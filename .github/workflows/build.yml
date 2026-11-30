@@ -25,15 +25,15 @@ jobs:
       - run: node scripts/review-similarity.mjs
       - name: Manual requested external link audit
         id: external-links
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')
+        if: ((github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.title, '[check-links]')))
         continue-on-error: true
         run: npm run check:links
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
         env:
-          CURIO_MEDIA_CHECK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]') && '1' || '0' }}
+          CURIO_MEDIA_CHECK: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.title, '[check-links]'))) && '1' || '0' }}
       - name: Audit actual public X embed rendering (no mock)
-        if: always() && !cancelled() && steps.catalog.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-embeds]')
+        if: always() && !cancelled() && steps.catalog.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-embeds]')) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.title, '[inspect-embeds]')))
         run: node scripts/audit-post-embeds.mjs
       - name: Inspect original works for this requested edit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-works]')
