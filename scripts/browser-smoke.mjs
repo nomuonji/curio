@@ -206,6 +206,21 @@ try{
      }catch(e){mediaFailures.push(id+': '+e.message);console.log('external audio failed: '+id+' '+e.message);}}
      assert.deepEqual(mediaFailures,[],'external audio playback');
    }
+   // A return visit prioritizes genuinely unexposed works, without deleting the archive.
+   await page.goto(base);
+   const allMagazine=await page.locator('#new .pick[data-pick]').evaluateAll(cards=>cards.map(c=>c.dataset.pick));
+   const excluded=allMagazine[0],unexposed=allMagazine.slice(-4);
+   await page.evaluate(({allMagazine,excluded,unexposed})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{[excluded]:['known']},seen:{},shown:{},magazineShown:Object.fromEntries(allMagazine.filter(id=>!unexposed.includes(id)).map(id=>[id,'2020-01-01T00:00:00Z']))}));},{allMagazine,excluded,unexposed});
+   await page.reload();
+   const firstFour=await page.locator('.home-feed .pick').evaluateAll(cards=>cards.slice(0,4).map(c=>c.dataset.pick));
+   assert.deepEqual([...firstFour].sort(),[...unexposed].sort());
+   assert.equal(await page.locator('.home-feed [data-pick="'+excluded+'"]').count(),0);
+   assert.equal(await page.locator('#new .pick[data-pick]').count(),allMagazine.length);
+   await page.locator('.archive-feed > summary').click();assert.ok(await page.locator('.archive-feed [data-pick="'+excluded+'"]').isVisible());
+   const firstHeading=page.locator('.home-feed .pick h3').first();await firstHeading.scrollIntoViewIfNeeded();
+   await page.waitForFunction(id=>!!JSON.parse(localStorage.getItem('curio.reader.v1')).magazineShown[id],firstFour[0]);
+   await page.goto(base+'/browse/');const browseGame=page.locator('.browse-item[data-id="pippin-office"] .pick-open');
+   assert.equal(await browseGame.count(),1);assert.equal(await browseGame.getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('curio.reader.v1'));delete s.seen['pippin-office'];localStorage.setItem('curio.reader.v1',JSON.stringify(s));});await browseGame.evaluate(a=>{a.addEventListener('click',e=>e.preventDefault(),{once:true});a.click();});assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('curio.reader.v1')).seen['pippin-office']));
    assert.deepEqual(errors,[]);
    await context.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
