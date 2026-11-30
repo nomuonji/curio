@@ -428,5 +428,35 @@
     "from": "earshot-sound-recipes",
     "to": "strudel-live-code",
     "note": "効果音の近似と、規則で音楽を組み立てる方法を比べる。"
+  },
+  {
+    "from": "asano-manga-town",
+    "to": "paint-a-watershed",
+    "note": "街の3D資産を作る工程から、地形そのものを描いて計算する作品へ。"
+  },
+  {
+    "from": "paint-a-watershed",
+    "to": "time-shaped-neighborhood",
+    "note": "架空の地形を形作る地図と、現実の道路で歩ける範囲を計算する地図。"
+  },
+  {
+    "from": "murakami-stage-worlds",
+    "to": "the-fall-real-world",
+    "note": "小説の架空の世界を舞台に置く表現から、実在の風景を幻想映画に組み立てる制作へ。"
+  },
+  {
+    "from": "search-berrypicking",
+    "to": "radio-oogiri-diary",
+    "note": "途中で問いが変わる探索と、回答者自身の発想経路をたどる記録。"
+  },
+  {
+    "from": "sartre-missing-friend",
+    "to": "lambre-underground",
+    "note": "不在が気になる喫茶店の思考実験から、実在の地下喫茶へ。"
+  },
+  {
+    "from": "time-shaped-neighborhood",
+    "to": "shinjuku-coffee-1975",
+    "note": "道路の到達圏という現代の地図から、かつての喫茶店を位置で探す地図へ。"
   }
 ]

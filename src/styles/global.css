@@ -266,3 +266,9 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 @media(min-width:1040px){.trail-back,.trail-jump{display:none}}
 
 .avatar-preview{display:grid;grid-template-columns:minmax(96px,160px) 1fr;gap:12px;align-items:center}.avatar-preview img{display:block;width:100%;height:auto;border-radius:12px;background:#f6f5f4}.avatar-controls{display:flex;flex-direction:column;gap:6px;font:13px/1.5 system-ui,sans-serif}.avatar-controls button,.source-rhythm button{font:inherit;padding:7px 10px;background:#fffdf7;border:1px solid #b9a88c;border-radius:7px;color:#3e372e;min-height:36px}.source-rhythm{font:13px/1.6 system-ui,sans-serif}.source-rhythm>p{margin:0 0 8px}.rhythm-options{display:flex;gap:6px;margin:6px 0}.rhythm-options [aria-pressed=true]{background:#e6cf98;font-weight:700}.source-rhythm code{display:block;margin:8px 0;font:14px monospace;color:#514267}.rhythm-beats{display:flex;gap:6px;margin:10px 0}.rhythm-beats span{flex:1;text-align:center;background:#ede5f4;padding:10px 3px;border-radius:6px}.rhythm-beats span[hidden]{display:none}.rhythm-beats .beat-active{background:#74599a;color:white}.rhythm-status{display:block;color:#71685a;margin:7px 0}
+
+/* Reserve the actual first-paint feed controls before hydration. */
+.trail-player[data-trail-ready="no"]{visibility:hidden}
+.trail-player-status{min-height:1.3em;line-height:1.3}
+@media(max-width:640px){.trail-player-status{flex:1 0 100%;min-height:1.3em}.trail-player [data-trail-position]{min-width:3.5em}}
+@media(scripting:none){.trail-player[data-trail-ready="no"]{display:none}}

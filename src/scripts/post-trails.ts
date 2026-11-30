@@ -114,6 +114,7 @@ if(root){
  controls.hidden=false;
  // Hidden cards never trigger a third-party load; visible cards load via the existing observer.
  update(false);
+ controls.dataset.trailReady='yes';
  include.addEventListener('change',()=>update(false));
  next.addEventListener('click',()=>step(1,true));prev.addEventListener('click',()=>step(-1,true));
  pause.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('curio.trail.paused',paused?'1':'0');}catch{}reset();render();});
