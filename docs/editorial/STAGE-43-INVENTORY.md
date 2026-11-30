@@ -28,7 +28,7 @@
 | hebocon-2026 | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | himeji-signs | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | hirayama-day | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
-| humation-avatar | 投稿起点 | originPostと原典あり。ローカル実描画監査成功、本番確認待ち。 |
+| humation-avatar | 投稿起点 | originPostと原典あり。ローカル・本番実描画監査成功（46385938041、46386278762）。 |
 | hundred-beasts-scroll | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | infinite-monkeys-game | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | kafka-camera | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
@@ -37,7 +37,7 @@
 | kikoeru-map | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | konpeito-saikaku | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | kuki-puns | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
-| lambre-underground | 投稿起点 | originPostと原典あり。ローカル実描画監査成功、本番確認待ち。 |
+| lambre-underground | 投稿起点 | originPostと原典あり。ローカル・本番実描画監査成功（46385938041、46386278762）。 |
 | lathe-patterns | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | lo-pi-radio | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | lyrebird-backyard | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
@@ -62,12 +62,12 @@
 | singing-saw | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | souseki-bicycle | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | stick-guitar | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
-| strudel-live-code | 投稿起点 | originPostと原典あり。ローカル実描画監査成功、本番確認待ち。 |
+| strudel-live-code | 投稿起点 | originPostと原典あり。ローカル・本番実描画監査成功（46385938041、46386278762）。 |
 | takeda-karakuri | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | terada-phonograph | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | terada-street-cries | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | terada-tram | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
-| the-fall-real-world | 投稿起点 | originPostと原典あり。ローカル実描画監査成功、本番確認待ち。 |
+| the-fall-real-world | 投稿起点 | originPostと原典あり。ローカル・本番実描画監査成功（46385938041、46386278762）。 |
 | tixy-dots | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | tongari-cutlery | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
 | toothbrush-collection | 旧作品棚 | 既存originPostなし。既存資料維持、起点の再調査・個別品質確認待ち。 |
