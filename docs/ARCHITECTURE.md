@@ -34,3 +34,6 @@ Run `npm run build && npm run editorial -- plan` to prepare an optional private 
 
 ## Reader surfaces
 `ReaderCard` is the lightweight index/library/shelf/related projection of the canonical entry. It intentionally has no external iframe, image or playable media; the detail and main stream remain the real-work surfaces. Explicit links and save/feedback controls remain. Shared reader tokens govern typography, spacing, focus and touch targets.
+
+## Private executable queue (batch 2)
+`makeDiscoveryQueue` is a deterministic projection over supplied saved rows, versioned annotations, catalog, actual candidate history, review receipts and explicit feedback. It excludes published origins and published/rejected/selected source URLs; carries holds forward; separates text, origin and media verification blockers; emits distinct creator/entity/topic tasks and discovered links. Label matches use the original rating timestamp at planning time. Review receipts feed later candidate exclusion and route outcome history. The engine provides a work queue, not automated source reading or editorial taste. Private writes use atomic replacement; My Portal Context remains the connector-only canonical handoff.
