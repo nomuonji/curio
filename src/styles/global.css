@@ -188,3 +188,7 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 .station-include{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.station-include input{accent-color:#8c7256}.station-empty{min-height:160px;padding:24px;background:#f2e8cb;border-radius:12px;color:var(--ink)}.station-empty p{font:14px/1.6 system-ui,sans-serif}.station-controls button:disabled{opacity:.45;cursor:default}.station-stage[hidden],.station-empty[hidden]{display:none!important}
 
 .exhausted-notice{padding:12px;border:1px solid #b9aa94;background:#fbf4e5;border-radius:8px;font:14px/1.6 system-ui,sans-serif}.exhausted-notice a{text-decoration:underline;margin-left:8px}
+
+/* Put the current work before secondary filtering controls on narrow screens. */
+.station-moods{margin:10px 0 0}.station-moods select{max-width:100%}.station-moods a{margin-left:auto}
+@media(max-width:640px){.discovery-top{gap:4px;margin-bottom:8px}.discovery h2{font-size:21px;margin:2px 0}.station-card{padding:10px}.station-card .source-gallery{padding:5px}.station-card .source-gallery figcaption{font-size:9px}.station-moods{gap:8px}.station-moods select{padding:6px}.station-include{min-height:34px}.station-controls{gap:5px}.station-card .gallery-image{max-height:122px}}

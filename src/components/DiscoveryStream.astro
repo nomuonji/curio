@@ -13,7 +13,6 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   <div><span class="station"><span class="station-dot" aria-hidden="true"></span> curio の寄り道便</span><h2 id="discovery-heading">なんか流れてくる。</h2></div>
   <div class="station-controls" hidden data-controls><span data-position class="station-position">1 / {cards.length}</span><button type="button" data-pause aria-pressed="false">一時停止</button><button type="button" data-prev aria-label="前の話題">←</button><button type="button" data-next aria-label="次の話題">→</button></div>
  </div>
- <div class="station-moods" hidden data-controls><label for="station-mood">今の気分</label><select id="station-mood">{moods.map(m=><option value={m}>{m}</option>)}</select><label class="station-include"><input type="checkbox" data-include-excluded/> 除外した話題も見る</label><a href="/history/">流れたもの ↗</a></div>
  <div class="station-empty" data-station-empty hidden><strong>この気分の候補はすべて除外済みです。</strong><p>別の気分を選ぶか、除外した話題も見る設定を使えます。</p></div>
  <div class="station-stage">
  {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} inert={i!==0} aria-hidden={i!==0?"true":undefined} data-slide data-entry={entry.id} data-kind={entry.data.kind} data-tags={JSON.stringify(entry.data.tags)}>
@@ -22,6 +21,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
  </article>)}
  </div>
  <div class="station-bottom" hidden data-controls><div class="station-track" aria-hidden="true"><span data-progress></span></div><p data-status>自動で次の話題が届きます</p></div>
+ <div class="station-moods" hidden data-controls><label for="station-mood">今の気分</label><select id="station-mood">{moods.map(m=><option value={m}>{m}</option>)}</select><label class="station-include"><input type="checkbox" data-include-excluded/> 除外した話題も見る</label><a href="/history/">流れたもの ↗</a></div>
  <noscript><p>次の話題は下の読みもの一覧から読めます。</p></noscript>
 </section>}
 <script>
