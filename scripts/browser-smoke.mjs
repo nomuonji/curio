@@ -16,6 +16,10 @@ try{
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'寄り道便。');
    const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y<200,'first work begins above 200px');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
+   if(name==='mobile'){
+    const placement=await page.locator('.station-card:visible').evaluate(card=>{const media=card.querySelector('.source-media'),copy=card.querySelector('.station-copy');const c=card.getBoundingClientRect(),m=media.getBoundingClientRect(),t=copy.getBoundingClientRect();return {cardTop:c.top,mediaTop:m.top,mediaBottom:m.bottom,copyTop:t.top};});
+    assert.ok(placement.mediaTop>=placement.cardTop-1&&placement.mediaBottom<=placement.copyTop+1,'mobile gallery fully starts within channel and does not overlap copy: '+JSON.stringify(placement));console.log('mobile station geometry '+JSON.stringify(placement));
+   }
    const total=await page.locator('.station-card').count();assert.ok(total>=2);assert.ok(await page.locator('.pick').count()>=2);
    const urls=await page.locator('.station-card h3 a').evaluateAll(els=>els.map(e=>e.href));
    assert.notEqual(await page.locator('.home-feed .pick').first().getAttribute('data-pick'),await page.locator('.station-card:visible').getAttribute('data-entry'),'magazine and channel should not open with the same work');
@@ -64,6 +68,17 @@ try{
    assert.ok(await page.locator('.article h1').isVisible());
    assert.equal(await page.locator('.draft-note').count(),0);assert.ok(await page.locator('.article-source a').isVisible());
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'article overflow '+name);
+   if(process.env.CURIO_MEDIA_CHECK==='1'){
+    const frames=page.locator('.article .gallery-image img');
+    await frames.evaluateAll(async imgs=>{imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
+    const geometry=await frames.evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect(),p=i.parentElement.getBoundingClientRect();return {w:i.naturalWidth,h:i.naturalHeight,frameW:p.width,frameH:p.height,fit:getComputedStyle(i).objectFit,inside:r.left>=p.left-1&&r.top>=p.top-1&&r.right<=p.right+1&&r.bottom<=p.bottom+1};}));
+    assert.equal(geometry.length,3,'the first work includes the complete three cat plates');
+    assert.ok(geometry.every(g=>g.w>0&&g.h>0&&g.inside&&g.fit==='contain'),'original images must not be clipped by their frames '+JSON.stringify(geometry));
+    if(name==='mobile')assert.ok(geometry.every(g=>g.frameW>280),'mobile detail must show each original plate at readable width');
+    const mediaTop=await page.locator('.article .source-media').boundingBox(),sourceTop=await page.locator('.article-source').boundingBox();
+    assert.ok(mediaTop&&sourceTop&&mediaTop.y<sourceTop.y,'actual artwork precedes source metadata');
+    console.log(name+' original gallery geometry '+JSON.stringify(geometry));
+   }
    await page.screenshot({path:'screenshots/'+name+'-article.png',fullPage:true});
    for(const url of [...urls,...shelves,base+'/about/']){const response=await page.request.get(url);assert.equal(response.status(),200,url);}
    await page.goto(shelves[0]);assert.ok(await page.locator('.shelf-title h1').isVisible());
