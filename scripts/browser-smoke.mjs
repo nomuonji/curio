@@ -297,4 +297,59 @@ try{
   await p.goto(base+'/p/monkey-typewriter/');const monkey=p.locator('.article [data-monkey-preview]');await monkey.locator('[data-monkey-run]').click();assert.match(await monkey.locator('[data-monkey-result]').innerText(),/^500回・一致[0-9]+回$/);assert.match(await monkey.locator('[data-monkey-sample]').innerText(),/^[A-Z]{2}$/);await monkey.locator('[data-monkey-target]').selectOption('HAMLET');assert.equal(await monkey.locator('[data-monkey-result]').innerText(),'0回・一致0回');assert.match(await monkey.locator('[data-monkey-odds]').innerText(),/308,915,776/);await monkey.locator('[data-monkey-run]').click();assert.match(await monkey.locator('[data-monkey-sample]').innerText(),/^[A-Z]{6}$/);
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
+
+ // Real queue behavior with deterministic transport fixtures (not evidence of live X availability).
+ for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
+  const rc=await browser.newContext({viewport:{width,height},reducedMotion:'no-preference'});
+  try{
+   const p=await rc.newPage();await p.clock.install();
+   const fixture=(delay=0,h=160)=>"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>setTimeout(()=>{const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:"+h+"}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);},"+delay+");</script>";
+   const route='https://platform.twitter.com/embed/Tweet.html?*';
+   const active=()=>p.locator('.trail-card:visible');
+   const current=()=>active().getAttribute('data-trail-entry');
+   const status=()=>p.locator('[data-trail-status]').innerText();
+   const firstId=newest.originPost.url.split('/').at(-1);
+   await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture(new URL(r.request().url()).searchParams.get('id')===firstId?12000:0,160)}));
+   await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='loading');
+   await p.clock.runFor(4000);assert.equal(await current(),newest.id);assert.equal(await status(),'元投稿を読み込み中');
+   await p.clock.runFor(9000);await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='rendered');
+   await p.clock.runFor(1000);assert.equal(await current(),newest.id,'slow load must not consume the viewing interval');
+   const countdown=await status();assert.match(countdown,/^約[0-9]+秒で次へ$/);assert.ok(Number(countdown.match(/[0-9]+/)[0])>=13,'reader retains time after loading');
+   // Focused links and scroll-away reading prevent automatic replacement.
+   await active().locator('.trail-original').focus();await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.equal(await current(),newest.id,'focused link stays in place');
+   await p.evaluate(()=>{document.activeElement.blur();const h=document.querySelector('.trail-card:visible .trail-post').getBoundingClientRect();scrollBy(0,h.bottom+30);});
+   await p.clock.runFor(60000);assert.equal(await current(),newest.id,'scroll-away reading stays in place');
+   await p.evaluate(()=>scrollTo(0,0));await p.clock.runFor(60000);assert.notEqual(await current(),newest.id,'automatic advance resumes at the reading start');
+   // All published origins remain reachable in publication order; hidden embeds are removed.
+   await p.evaluate(()=>{localStorage.removeItem('curio.reader.v1');localStorage.setItem('curio.trail.paused','1');});
+   await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture(0,Number(new URL(r.request().url()).searchParams.get('id').slice(-1))%2?1100:160)}));
+   await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
+   for(const [i,item] of trails.entries()){
+    assert.equal(await current(),item.id,name+' queue index '+i);
+    assert.equal(await p.locator('.trail-card:visible').count(),1);
+    assert.equal(await p.locator('.trail-card iframe[title="Xの元投稿"]').count(),1,'only the active original is mounted');
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' queue overflow '+item.id);
+    if(i+1<trails.length)await p.locator('[data-trail-next]').click();
+   }
+   assert.ok(await p.locator('[data-trail-next]').isDisabled());assert.equal(await status(),'最後の投稿');
+   await p.locator('[data-trail-prev]').click();assert.equal(await current(),trails.at(-2).id);
+   // Media-specific timing and explicit playback pause with actual gallery and local interactive cards.
+   const selected=['cloud-pass-ride','checker-shadow-illusion','monkey-typewriter'].filter(id=>trails.some(t=>t.id===id));
+   assert.equal(selected.length,3);
+   const galleryId='checker-shadow-illusion',monkeyId='monkey-typewriter';
+   const older=trails.find(t=>!selected.includes(t.id)&&trails.indexOf(t)>trails.findIndex(x=>x.id===galleryId));
+   assert.ok(older);selected.push(older.id);
+   await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
+   await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture()}));await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
+   const readSeconds=async()=>{await p.waitForFunction(()=>document.querySelector('.trail-card:visible [data-embed-url]')?.dataset.embedState==='rendered');await p.clock.runFor(500);const s=await status();assert.match(s,/^約[0-9]+秒で次へ$/);return Number(s.match(/[0-9]+/)[0]);};
+   assert.equal(await current(),'cloud-pass-ride');const textSeconds=await readSeconds();
+   await p.locator('[data-trail-next]').click();
+   // Monkey is newer than checker; select whichever follows publication order.
+   while(await current()!==galleryId){assert.ok(!(await p.locator('[data-trail-next]').isDisabled()));await p.locator('[data-trail-next]').click();}
+   const gallerySeconds=await readSeconds();assert.ok(gallerySeconds>textSeconds,'image gallery gets more time than this short text article');
+   while(await current()!==monkeyId){assert.ok(!(await p.locator('[data-trail-prev]').isDisabled()));await p.locator('[data-trail-prev]').click();}
+   await active().locator('[data-monkey-run]').click();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});await p.clock.runFor(60000);assert.equal(await current(),monkeyId,'playing a local work explicitly pauses delivery');
+   console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true}));
+  }finally{await rc.close();}
+ }
 }finally{await browser?.close();server.kill();}

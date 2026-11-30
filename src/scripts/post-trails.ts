@@ -90,7 +90,7 @@ if(root){
   const active=queue[index];root.dataset.trailLayout=sequential?'stream':'list';
   for(const card of cards){
    const hidden=!queue.includes(card)||(sequential&&card!==active);
-   if(hidden&&!card.hidden){stopMedia(card);if(sequential)card.querySelectorAll<HTMLElement>('[data-embed-url]').forEach(unloadEmbed);}
+   if(hidden&&!card.hidden){stopMedia(card);card.querySelectorAll<HTMLElement>('[data-embed-url]').forEach(unloadEmbed);}
    card.hidden=hidden;card.inert=hidden;
   }
   if(active){const mount=active.querySelector<HTMLElement>('[data-embed-url]');if(mount&&mount.dataset.embedState!=='failed')mountFrame(mount);}
@@ -135,8 +135,12 @@ if(root){
   const readingStart=visible&&header!.top>=-32;
   const frameActive=card?.contains(document.activeElement)&&document.activeElement instanceof HTMLIFrameElement;
   if(sequential&&visible&&card?.dataset.trailEntry!==recorded){recorded=card?.dataset.trailEntry||'';record();}
-  if(sequential&&!paused&&readingStart&&!focused&&!interacting&&!frameActive&&index<queue.length-1){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);}
+  // Network latency must not consume the reader's viewing time. A failed embed still has a readable editorial fallback.
+  const embedState=card?.querySelector<HTMLElement>('[data-embed-url]')?.dataset.embedState;
+  const loading=embedState==='pending'||embedState==='loading';
+  const canAdvance=readingStart&&!focused&&!interacting&&!frameActive&&!loading;
+  if(sequential&&!paused&&canAdvance&&index<queue.length-1){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);}
   last=now;
-  if(sequential&&!paused&&index<queue.length-1)status.textContent=readingStart&&!focused&&!interacting&&!frameActive?'約'+Math.ceil(Math.max(0,duration()-elapsed)/1000)+'秒で次へ':'操作中・画面外では待ちます';
+  if(sequential&&!paused&&index<queue.length-1)status.textContent=loading?'元投稿を読み込み中':canAdvance?'約'+Math.ceil(Math.max(0,duration()-elapsed)/1000)+'秒で次へ':'操作中・画面外では待ちます';
  },250);
 }
