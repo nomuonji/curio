@@ -21,17 +21,18 @@ try{
    await skip.waitFor({state:'visible',timeout:15000});
    await skip.click();
    await frame.locator('#guide').waitFor({state:'hidden'});
-   // The title reward is scheduled after the guide closes.
-   await bonus.waitFor({state:'visible',timeout:15000});
-   await bonus.click();
-   await frame.locator('#bonus').waitFor({state:'hidden'});
+   // The upstream login reward is conditional (storage/date), not a required state.
    const trophy=frame.locator('#tg-ok');
-   // Trophy notification can appear asynchronously after the bonus closes.
    const settings=frame.locator('#open-settings');
-   for(let attempt=0;attempt<4;attempt++){
+   let opened=false;
+   for(let attempt=0;attempt<8;attempt++){
+    if(await bonus.isVisible()){await bonus.click();await frame.locator('#bonus').waitFor({state:'hidden'});}
     if(await trophy.isVisible()){await trophy.click();await frame.locator('#trophy-got').waitFor({state:'hidden'});}
-    try{await settings.click({timeout:4000});break;}catch(error){if(attempt===3||!(await trophy.isVisible()))throw error;}
+    try{await settings.click({timeout:2500});opened=true;break;}catch(error){
+     if(attempt===7){console.log('DOPA_TITLE_STATE '+JSON.stringify(await frame.locator('body').evaluate(el=>({visible:el.innerText.slice(0,700),dialogs:[...el.querySelectorAll('[role="dialog"]')].filter(n=>n.getClientRects().length).map(n=>n.id)}))));throw error;}
+    }
    }
+   assert.ok(opened);
    const sound=frame.locator('[data-toggle="sound"]');
    if(await sound.getAttribute('aria-pressed')==='true')await sound.click();
    await frame.locator('#demo-play').click();
