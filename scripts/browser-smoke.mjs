@@ -124,11 +124,11 @@ try{
    await page.goto(base+'/p/fantasmagorie-cohl/');
    const film=page.locator('.article .source-film');const video=film.locator('video');
    assert.equal(await video.getAttribute('src'),null);
-   await page.route('**/Fantasmagorie_*.360p.mp4',r=>r.abort('failed'));
+   await page.route('**/Fantasmagorie_*.webm',r=>r.abort('failed'));
    await film.locator('[data-play-film]').click();
    await film.locator('.film-fallback').waitFor({state:'visible'});
    assert.ok((await film.locator('.film-fallback a').getAttribute('href')).includes('commons.wikimedia.org'));
-   await page.unroute('**/Fantasmagorie_*.360p.mp4');
+   await page.unroute('**/Fantasmagorie_*.webm');
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
      await page.goto(base+'/p/fantasmagorie-cohl/');
      await page.locator('.article [data-play-film]').click();
