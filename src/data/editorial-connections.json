@@ -383,5 +383,15 @@
     "from": "brownie-photo-ad",
     "to": "cats-before-internet",
     "note": "家庭用カメラを売った時代から、古い連続写真で動物の瞬間を残した別の資料へ。"
+  },
+  {
+    "from": "garden-path-english",
+    "to": "kuki-puns",
+    "note": "読みながら意味が反転する英文から、同音を別の意味へ転換する九鬼の駄洒落へ。"
+  },
+  {
+    "from": "dopa-drill",
+    "to": "patatap",
+    "note": "計算の正解に音と動きを返すゲームから、キー入力そのものを音と形に変える作品へ。"
   }
 ]
