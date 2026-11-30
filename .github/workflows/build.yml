@@ -22,6 +22,8 @@ jobs:
         run: npm run check:links
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+        env:
+          CURIO_MEDIA_CHECK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]') && '1' || '0' }}
       - name: Verify public catalog for this requested edit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live]')
         continue-on-error: true

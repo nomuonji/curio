@@ -76,6 +76,17 @@ try{
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   // External playback is verified only for explicitly requested editorial audits.
+   if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
+     for(const [id,duration] of [['singing-iceberg',281],['lyrebird-backyard',210],['singing-saw',14]]){
+       await page.goto(base+'/p/'+id+'/');const audio=page.locator('.article .source-audio audio').first();assert.ok(await audio.count(),id+' audio missing');
+       const rights=page.locator('.article .source-audio figcaption a[href^="https://creativecommons.org/"]').first();assert.ok(await rights.count(),id+' license link missing');
+       const actual=await audio.evaluate(async a=>{a.muted=true;await a.play();return a.duration;});
+       assert.ok(Math.abs(actual-duration)<3,id+' actual duration '+actual);
+       await page.waitForFunction(()=>document.querySelector('.article .source-audio audio')?.currentTime>0.25,{},{timeout:20000});
+       await audio.evaluate(a=>a.pause());console.log('external audio decoded and played: '+id+' ('+actual+'s)');
+     }
+   }
    assert.deepEqual(errors,[]);
    await page.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
