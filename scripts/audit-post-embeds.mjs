@@ -17,7 +17,7 @@ try{
   try{
    const page=await context.newPage();const requests=[];
    await page.addInitScript(()=>{window.__curioShifts=[];try{new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__curioShifts.push({t:e.startTime,v:e.value});}).observe({type:'layout-shift',buffered:true});}catch{}});
-   page.on('request',r=>{try{const u=new URL(r.url());if(/(^|\\.)(twitter\\.com|x\\.com|twimg\\.com)$/.test(u.hostname))requests.push({url:u.origin+u.pathname});}catch{}});
+   page.on('request',r=>{try{const u=new URL(r.url());if(['twitter.com','x.com','twimg.com'].some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))requests.push({url:u.origin+u.pathname});}catch{}});
    const start=Date.now();await page.goto(target,{waitUntil:'domcontentloaded',timeout:20000});const domMs=Date.now()-start;
    await page.locator('.trail-card:visible [data-embed-state=rendered]').waitFor({timeout:20000});const renderMs=Date.now()-start;
    const frame=page.locator('.trail-card:visible iframe[title="Xの元投稿"]');
