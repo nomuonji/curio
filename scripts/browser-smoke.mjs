@@ -120,6 +120,27 @@ try{
      const dimensions=await images.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));
      assert.ok(dimensions.every(([w,h])=>w>=600&&h>=800),'patent drawings must be legible, not low-resolution thumbnails');console.log('hat scan dimensions '+JSON.stringify(dimensions));
    }
+   // Native film: no network until requested, and a failed provider leaves the source reachable.
+   await page.goto(base+'/p/fantasmagorie-cohl/');
+   const film=page.locator('.article .source-film');const video=film.locator('video');
+   assert.equal(await video.getAttribute('src'),null);
+   await page.route('**/Fantasmagorie_*.webm',r=>r.abort('failed'));
+   await film.locator('[data-play-film]').click();
+   await film.locator('.film-fallback').waitFor({state:'visible'});
+   assert.ok((await film.locator('.film-fallback a').getAttribute('href')).includes('commons.wikimedia.org'));
+   await page.unroute('**/Fantasmagorie_*.webm');
+   if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
+     await page.goto(base+'/p/fantasmagorie-cohl/');
+     await page.locator('.article [data-play-film]').click();
+     const movie=page.locator('.article .source-film video');
+     await movie.evaluate(v=>{v.muted=true;});
+     await page.waitForFunction(()=>{const v=document.querySelector('.article .source-film video');return v.videoWidth>0&&v.currentTime>.2;},{},{timeout:25000});
+     const facts=await movie.evaluate(v=>({duration:v.duration,width:v.videoWidth,height:v.videoHeight}));assert.ok(Math.abs(facts.duration-98.2)<3);console.log('native film decoded '+JSON.stringify(facts));
+     await movie.evaluate(v=>v.pause());await movie.screenshot({path:'screenshots/film-start.png'});
+   }
+   await page.goto(base+'/p/ango-wind/');assert.ok((await page.locator('.article .source-quote blockquote').innerText()).includes('十三時'));
+   await page.goto(base+'/p/planet-names/');assert.equal(await page.locator('.article .gallery-image img').count(),1);
+   if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){const img=page.locator('.article .gallery-image img');await img.evaluate(async i=>{i.loading='eager';await i.decode()});assert.ok(await img.evaluate(i=>i.naturalWidth>=600));}
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
    // Licensed local copy should play without contacting the upstream provider.
    await page.goto(base+'/p/singing-saw/');

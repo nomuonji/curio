@@ -45,3 +45,7 @@
 
 - [Nicky Case作品一覧](https://ncase.me/projects/) → [Fireflies](https://ncase.me/fireflies/) → [作者実装](https://github.com/ncase/fireflies)。CC0を確認し近傍時計更新を小型Canvasへ移植、音源や画像は移植しない。tixyはライセンス不明のため原コード転載なし。
 - [Museum of Everyday Life](https://museumofeverydaylife.org/exhibitions-collections/previous-exhibitions) → 安全ピン展 → Morleyの1920年随筆 → Walter Huntの1849年特許・Commons原図。展覧会写真は権利未確認のため転載しない。
+
+- [Fantasmagorie (1908)](https://commons.wikimedia.org/wiki/File:Fantasmagorie_(1908).webm) — 原版・作者・PD表示・代表フレームを確認。変換版URLは監査で404、公式原ファイルに変更。ネイティブvideoを初回クリックで起動し、原典への代替導線を保つ。通し視聴を代替したとは扱わない。
+
+- 青空文庫『風博士』の部屋の具体描写を原文で読めるよう改稿。USGS地名データベースからNASA/JPLのPIA17655・Commonsの切り出し画像へ遡り、着色レーダー画像を採用。権利不明の資料は転載しない。

@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS only');
 const media = z.discriminatedUnion('type',[
  z.object({type:z.literal('gallery'),images:z.array(z.object({url:https,alt:z.string().min(1),credit:z.string().min(1),rights:z.string().min(1),rightsUrl:https.optional(),source:https})).min(1).max(8)}),
+ z.object({type:z.literal('film'),url:https,poster:https,credit:z.string().min(1),rights:z.string().min(1),rightsUrl:https,source:https,duration:z.number().positive()}),
  z.object({type:z.literal('youtube'),id:z.string().regex(/^[A-Za-z0-9_-]{11}$/),credit:z.string(),source:https}),
  z.object({type:z.literal('audio'),url:https,localUrl:z.string().regex(/^\/media\/[A-Za-z0-9_-]+\.ogg$/).optional(),credit:z.string().min(1),source:https,rights:z.string().min(1),rightsUrl:https.optional(),duration:z.number().positive().optional()}),
  z.object({type:z.literal('fireflies'),source:z.literal('https://ncase.me/fireflies/'),credit:z.string().min(1),rights:z.string(),rightsUrl:https}),
