@@ -16,7 +16,7 @@ const archive=[...visual,...brief];
 ---
 <Base noindex={draftOnly}>
  <section class="hero feed-hero compact-hero" aria-label="curioについて">
-  <div class="hero-copy"><h1><span>なんか気になる。</span></h1><div class="hero-bottom">{entries.length>0&&<a class="random" id="random" href={entryUrl(entries[0].id)}>なんか見る ↗</a>}<a class="browse-link" href="/browse/">全部見る ↗</a></div></div>
+  <div class="hero-copy"><h1><span>なんか気になる。</span></h1><div class="hero-bottom">{entries.length>0&&<a class="random" id="random" data-random-urls={JSON.stringify(entries.map(e=>entryUrl(e.id)))} href={entryUrl(entries[0].id)}>なんか見る ↗</a>}<a class="browse-link" href="/browse/">全部見る ↗</a></div></div>
   <div class="hero-scene"><Art art="cabinet" eager={true}/></div>
  </section>
  <DiscoveryStream entries={entries}/>
@@ -28,6 +28,3 @@ const archive=[...visual,...brief];
  <section class="curated-groups" aria-label="小さな特集"><h2 class="notepaper">ちょっとつながった。</h2><div class="collection-grid">{collections.map(group=>{const picks=group.entries.flatMap(id=>{const e=entries.find(e=>e.id===id);return e?[e]:[]});return picks.length>1&&<article class="collection-card"><h3>{group.title}</h3><p>{group.note}</p><ul>{picks.map(e=><li><a href={entryUrl(e.id)}>{e.data.title} ↗</a></li>)}</ul></article>})}</div></section>
  <section id="shelves" class="shelves"><h2><span>いろいろ置いてある。</span></h2><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>
 </Base>
-<script define:vars={{urls:entries.map(e=>entryUrl(e.id))}}>
- document.getElementById('random')?.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!urls.length)return;event.preventDefault();location.href=urls[Math.floor(Math.random()*urls.length)];});
-</script>

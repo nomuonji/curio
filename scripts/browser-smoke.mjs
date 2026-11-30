@@ -68,6 +68,14 @@ try{
    await page.goto(urls[0]);await page.locator('.article-step').first().click();assert.notEqual(page.url(),urls[0]);const previousUrl=page.url();
    await page.locator('#article-random').click();assert.notEqual(page.url(),previousUrl);
    await page.goto(base+'/p/tixy-dots/');const pattern=page.locator('[data-pattern]').first();const circle=pattern.locator('circle').nth(7);const radius=await circle.getAttribute('r');await pattern.locator('[data-pattern-mode=rings]').click();assert.notEqual(await circle.getAttribute('r'),radius);assert.equal(await pattern.locator('[data-pattern-mode=rings]').getAttribute('aria-pressed'),'true');await page.goto(base+'/history/');assert.ok(await page.locator('[data-history-item]:visible').count()>=1);await page.goto(base);assert.ok(await page.locator('.collection-card').count()>=2);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
+   // Random discovery must prefer unread eligible work, including after direct article visits.
+   await page.goto(base+'/p/tixy-dots/');
+   const directSeen=await page.evaluate(()=>JSON.parse(localStorage.getItem('curio.reader.v1')).seen['tixy-dots']);assert.ok(directSeen);
+   const target=urls.find(u=>!u.endsWith('/tixy-dots/'));assert.ok(target);
+   const targetId=new URL(target).pathname.slice(3,-1);
+   await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
+   await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
+   await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
    assert.deepEqual(errors,[]);
    await page.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
