@@ -184,3 +184,5 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 .film-frame img[hidden]{display:none!important}
 
 .station-facts{font:11px/1.5 system-ui,sans-serif;color:#625a4e;margin:0 0 8px;overflow-wrap:anywhere}.station-feedback{margin:2px 0}.station-feedback summary{padding:3px 0}
+
+.station-include{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.station-include input{accent-color:#8c7256}.station-empty{min-height:160px;padding:24px;background:#f2e8cb;border-radius:12px;color:var(--ink)}.station-empty p{font:14px/1.6 system-ui,sans-serif}.station-controls button:disabled{opacity:.45;cursor:default}.station-stage[hidden],.station-empty[hidden]{display:none!important}

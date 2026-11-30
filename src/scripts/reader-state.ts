@@ -27,15 +27,15 @@ document.addEventListener('click',e=>{
     const eligible=valid.filter(u=>!(state.feedback[id(u)]||[]).some(v=>v==='known'||v==='topic'));
     const unseen=eligible.filter(u=>!state.seen[id(u)]&&!state.shown[id(u)]);
     const unopened=eligible.filter(u=>!state.seen[id(u)]);
-    const pool=unseen.length?unseen:unopened.length?unopened:eligible.length?eligible:valid;
-    if(pool.length){e.preventDefault();location.href=pool[Math.floor(Math.random()*pool.length)];return;}
+    const pool=unseen.length?unseen:unopened.length?unopened:eligible;
+    if(pool.length){e.preventDefault();location.href=pool[Math.floor(Math.random()*pool.length)];return;}else if(valid.length){e.preventDefault();location.href='/browse/?discovery=exhausted';return;}
    }
   }catch{/* preserve ordinary navigation */}
  }
  const save=t.closest<HTMLButtonElement>('[data-save]');
  if(save){const id=save.dataset.save!;state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];if(!persist())alert('端末への保存に失敗しました。');update();return;}
  const feedback=t.closest<HTMLButtonElement>('[data-feedback]');
- if(feedback){const id=feedback.dataset.id!,v=feedback.dataset.feedback!,old=state.feedback[id]||[];const removing=old.includes(v);state.feedback[id]=removing?old.filter(x=>x!==v):[...old,v];const dates=state.feedbackAt[id]??={};if(removing)delete dates[v];else dates[v]=new Date().toISOString();if(!persist())alert('端末への保存に失敗しました。');update();return;}
+ if(feedback){const id=feedback.dataset.id!,v=feedback.dataset.feedback!,old=state.feedback[id]||[];const removing=old.includes(v);state.feedback[id]=removing?old.filter(x=>x!==v):[...old,v];const dates=state.feedbackAt[id]??={};if(removing)delete dates[v];else dates[v]=new Date().toISOString();if(!persist())alert('端末への保存に失敗しました。');update();document.querySelector('[data-discovery]')?.dispatchEvent(new CustomEvent('curio:feedback'));return;}
  const film=t.closest<HTMLButtonElement>('[data-play-film]');
  if(film){const frame=film.closest('.film-frame');const video=frame?.querySelector<HTMLVideoElement>('video[data-film-url]');if(!video||!video.dataset.filmUrl)return;video.src=video.dataset.filmUrl;video.hidden=false;film.hidden=true;video.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));startFilm(video,film);return;}
  const play=t.closest<HTMLButtonElement>('[data-play-video]');
