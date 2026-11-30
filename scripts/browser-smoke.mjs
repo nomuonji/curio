@@ -270,7 +270,9 @@ try{
   const id=link.split('/').at(-1);await first.frameLocator('iframe[title="Xの元投稿"]').getByText('Post fixture',{exact:true}).waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card [data-embed-url]')?.dataset.embedState==='rendered');assert.equal(new URL(await first.locator('iframe[title="Xの元投稿"]').getAttribute('src')).searchParams.get('id'),id);assert.equal(await first.locator('iframe[title="Xの元投稿"]').evaluate(e=>e.style.height),'160px');
   await p.locator('[data-trail-next]').click();assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),trails[1].id);
   await p.locator('[data-trail-prev]').click();assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),newest.id);
-  await p.mouse.move(0,0);await p.clock.runFor(95000);assert.notEqual(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),newest.id);
+  // Merely leaving the pointer on a noninteractive card surface must not stop passive delivery.
+  await p.locator('.trail-card:visible .trail-date').hover();await p.clock.runFor(60000);assert.notEqual(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),newest.id);
+  await p.mouse.move(0,0);
   await p.locator('[data-trail-pause]').click();const pausedId=await p.locator('.trail-card:visible').getAttribute('data-trail-entry');await p.clock.runFor(95000);assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),pausedId);
   await p.locator('[data-trail-mode]').click();assert.equal(await p.locator('.trail-card:visible').count(),trails.length);
   await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
