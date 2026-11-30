@@ -2,7 +2,6 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS only');
 const media = z.discriminatedUnion('type',[
- z.object({type:z.literal('dopa'),source:z.literal('https://dopa-drill.tanosix.com/'),credit:z.string().min(1)}),
  z.object({type:z.literal('mapgen4'),source:z.literal('https://www.redblobgames.com/maps/mapgen4/'),credit:z.string().min(1)}),
  z.object({type:z.literal('monkey'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('avatar'),source:z.literal('https://humation.app/avatar'),credit:z.string().min(1)}),

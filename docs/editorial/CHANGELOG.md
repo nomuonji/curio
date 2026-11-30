@@ -91,4 +91,4 @@ PR #239のX saved posts CI合格・mainマージ済み。本番デプロイは�
 
 - Stage 77: use actual licensed Freud study photographs, official opt-in Mapgen4 iframe, answer disclosure for Kant, original media ahead of related links on detail pages; reconcile Dopa and queue verification. No new published entry or recurrence. Candidate validation pending.
 
-- Stage 80: optional mood/format filter without changing default chronology; official click-to-load Dopa Drill; direct Bates quotation. Prior official video playback remains unverified. Candidate validation pending.
+- Stage 80: optional mood/format filter without changing default chronology; direct Bates quotation. Dopa iframe deferred after two failed real interaction audits; retain original official link. Prior official video playback remains unverified. Candidate validation pending.
