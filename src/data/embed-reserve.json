@@ -1,5 +1,5 @@
 {
-  "measurement": "PC/mobile original detail iframe heights from actual X rendering (stage47 CI 46396610092; stage50 CI 46401244173). Estimates, not fixed content heights.",
+  "measurement": "PC/mobile original detail iframe heights from actual X rendering (stage47 CI 46396610092; stage50 CI 46401244173). Estimates, not fixed content heights. Stage56 CI 46411217460 adds two measurements.",
   "posts": {
     "1994202520256659719": [
       417,
@@ -32,6 +32,14 @@
     "1995730583373197440": [
       1199,
       976
+    ],
+    "2106708734127018086": [
+      713,
+      576
+    ],
+    "2106632416819564552": [
+      726,
+      552
     ]
   }
 }

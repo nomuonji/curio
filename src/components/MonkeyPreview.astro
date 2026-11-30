@@ -1,0 +1,27 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media monkey-preview" data-monkey-preview>
+ <p>26文字のキーをランダムに打つ。決めた長さの文字列を500回試そう。</p>
+ <div class="monkey-controls"><label>目標 <select data-monkey-target aria-label="目標の文字列"><option>GO</option><option>CAT</option><option>HAMLET</option></select></label><button type="button" data-monkey-run>500回試す</button><button type="button" data-monkey-reset>リセット</button></div>
+ <p data-monkey-odds>1試行あたり 1 / 676</p>
+ <output data-monkey-result role="status">0回・一致0回</output>
+ <p class="monkey-sample" data-monkey-sample aria-label="最後の試行">—</p>
+ <figcaption>{credit} · <a href={source} target="_blank" rel="noopener noreferrer">定理の説明 ↗</a><br/>独立した同じ長さのブロックを生成する模型。外部ゲームや実際の猿の行動とは異なります。</figcaption>
+</figure>
+<style>
+.monkey-preview{padding:1rem;background:#f5f0dc;border-radius:12px;overflow-wrap:anywhere}.monkey-controls{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.monkey-controls button,.monkey-controls select{font:inherit;padding:.45rem .7rem;border:1px solid #938468;border-radius:8px;background:#fff;color:#332e23}.monkey-sample{font-family:monospace;letter-spacing:.2em;font-size:1.4rem;margin:.5rem 0}output{font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<script>
+for(const el of document.querySelectorAll<HTMLElement>('[data-monkey-preview]')){
+ const target=el.querySelector<HTMLSelectElement>('[data-monkey-target]')!,result=el.querySelector<HTMLOutputElement>('[data-monkey-result]')!,sample=el.querySelector<HTMLElement>('[data-monkey-sample]')!,odds=el.querySelector<HTMLElement>('[data-monkey-odds]')!;
+ let trials=0,hits=0;
+ const reset=()=>{trials=hits=0;result.textContent='0回・一致0回';sample.textContent='—';odds.textContent='1試行あたり 1 / '+(26**target.value.length).toLocaleString('ja-JP');};
+ target.addEventListener('change',reset);
+ el.querySelector('[data-monkey-reset]')!.addEventListener('click',reset);
+ el.querySelector('[data-monkey-run]')!.addEventListener('click',()=>{
+  let word='';for(let i=0;i<500;i++){word='';for(let n=0;n<target.value.length;n++)word+=String.fromCharCode(65+Math.floor(Math.random()*26));if(word===target.value)hits++;}
+  trials+=500;result.textContent=trials.toLocaleString('ja-JP')+'回・一致'+hits.toLocaleString('ja-JP')+'回';sample.textContent=word;el.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));
+ });
+}
+</script>
