@@ -46,5 +46,39 @@ if(cmd==='inventory'){
  const statuses={};for(const c of Object.values(candidates)){const s=c.history?.at(-1)?.status||'unknown';statuses[s]=(statuses[s]||0)+1;}
  const sourceIds=new Set((saved?.items??[]).map(r=>String(r.postId)));const reviewed=new Set(annotations.filter(a=>sourceIds.has(String(a.postId))).map(a=>String(a.postId)));
  const plan={schemaVersion:1,mode:'manual',preparedAt:new Date().toISOString(),publicInventory:{postLed:postLed.length,archive:archive.length,postLedWithMedia:postLed.filter(r=>r.media).length},privateInputs:{savedSnapshotPresent:!!saved,coverage:saved?.coverage??'not loaded; consult canonical My Portal MCP',suppliedPosts:sourceIds.size,annotatedPosts:reviewed.size,candidateStages:statuses,feedbackImportedAt:feedback?.importedAt??null},nextSteps:['Refresh canonical saved posts and private Context; do not infer full coverage from local snapshots','Review explicit feedback if provided; separate quality, topic and known','Explore at least two routes; record candidate dispositions and verified public source','Compare original material and edited output independently; reject weak candidates','Publish selected Markdown only after existing checks; preserve private data boundary','Record result, rejected alternatives and next experiment in the existing run log']};
+ // Pending origins are factual, not recommendations. Prefer complete text; expose gaps for review.
+ const publishedOrigins=new Set(postLed.map(r=>r.originPost.url.match(/\/status\/(\d+)$/)?.[1]).filter(Boolean));
+ const latest=new Map();for(const a of annotations){const prior=latest.get(String(a.postId));if(!prior||Date.parse(a.annotatedAt)>Date.parse(prior.annotatedAt))latest.set(String(a.postId),a);}
+ const recent=feedback?.recentByTag??{};
+ const pending=(saved?.items??[]).filter(r=>!publishedOrigins.has(String(r.postId))).map(r=>{
+  const a=latest.get(String(r.postId)),labels=[...new Set([...(a?.domains??[]),...(a?.topics??[]),...(a?.entities??[])])];
+  const url=typeof r.url==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,24}$/.test(r.url)&&r.url.endsWith('/'+r.postId)?r.url:null;
+  return {postId:String(r.postId),url,status:!url||r.truncated||!r.text?'source-review':!a?'annotation-needed':'ready-for-editorial-review',annotationVersion:a?.version??null,missingFields:a?.missingFields??[],explicitFeedbackMatches:labels.filter(l=>recent[l]).map(l=>({label:l,signals:recent[l]}))};
+ });
+ plan.pendingOrigins=pending;
+ plan.candidateReview=Object.values(candidates).filter(c=>['candidate','verified','hold'].includes(c.history?.at(-1)?.status)).map(c=>({url:c.url,last:c.history.at(-1)}));
+ plan.learning={feedbackAvailable:!!feedback,recentByTag:recent,interpretation:'Exact label overlap only; no automatic preference inference or suppression. Compare source quality and topic separately.'};
  await write('run-plan.json',plan);console.log(JSON.stringify({output:'.private/curio/run-plan.json',mode:'manual',publicInventory:plan.publicInventory},null,2));
-}else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback | plan');
+ }else if(cmd==='review-run'){
+ // Private handoff of a real manual review. A record cannot establish that its claims are true.
+ const [input,catalogPath='dist/catalog.json']=args;assert.ok(input,'Provide private reviewed run JSON');
+ const r=await read(input),catalog=await read(catalogPath);
+ const nonempty=v=>typeof v==='string'&&v.trim().length>0;
+ assert.equal(r.schemaVersion,1);assert.match(r.id,/^[a-z0-9-]{1,80}$/);assert.ok(nonempty(r.sourceCheckpoint)&&nonempty(r.editor)&&nonempty(r.reviewer)&&r.editor!==r.reviewer,'Separate editor and reviewer required');
+ assert.ok(Array.isArray(r.routes)&&new Set(r.routes.filter(nonempty)).size>=2,'Compare two distinct exploration routes');
+ assert.ok(Array.isArray(r.candidates)&&r.candidates.length>0);
+ const seen=new Set(),ids=new Set(catalog.items.map(e=>e.id)),published=[];
+ for(const c of r.candidates){
+  const url=key(c.url);assert.ok(!seen.has(url),'Duplicate candidate');seen.add(url);
+  assert.ok(r.routes.includes(c.route)&&nonempty(c.sourceEvidence)&&nonempty(c.reviewReason),'Missing source, route or editorial decision');
+  assert.ok(['selected','rejected','hold'].includes(c.decision));
+  if(c.decision==='selected'){
+   assert.ok(nonempty(c.rightsScope)&&nonempty(c.inspectionScope)&&nonempty(c.comparison),'Selected candidate requires rights, inspection and independent comparison');
+   if(c.entryId){assert.ok(ids.has(c.entryId),'Unknown published entry');const entry=catalog.items.find(e=>e.id===c.entryId);assert.ok(entry.originPost&&entry.sources.some(s=>key(s.url)===url),'Published candidate must match a cited source');published.push(c.entryId);}
+  }else assert.ok(!c.entryId,'Rejected or held candidates cannot claim publication');
+ }
+ assert.ok(nonempty(r.feedbackStatus)&&nonempty(r.nextExperiment),'Record feedback availability and next experiment');
+ const records=await loadPrivate('review-runs.json',{});assert.ok(!Object.hasOwn(records,r.id),'Run ID already exists; use new ID for a follow-up');
+ records[r.id]={...r,recordedAt:new Date().toISOString(),catalogMatched:[...new Set(published)]};
+ await write('review-runs.json',records);console.log(JSON.stringify({output:'.private/curio/review-runs.json',candidateCount:r.candidates.length,catalogMatched:published.length}));
+}else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback | plan | review-run');

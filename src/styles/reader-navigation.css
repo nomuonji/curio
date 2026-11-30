@@ -11,3 +11,10 @@
 .trail-card .trail-branches{margin-top:20px}.trail-card .trail-branch{background:#fbf7ee;border:1px solid #e4d9c4}
 @media(max-width:640px){.reader-secondary{grid-template-columns:1fr;gap:7px}.reader-secondary a{padding:10px 13px;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.mast nav{gap:8px;font-size:12px}.mast nav .nav-search{padding:7px;min-width:35px;justify-content:center}.nav-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mast .logo{flex-shrink:0}.trail-player{gap:4px}.trail-player button{min-height:40px;padding-inline:8px}.trail-player-status{font-size:11px}}
 @media(max-width:345px){.mast nav{gap:5px;font-size:11px}.mast .logo{font-size:27px}}
+
+.reader-library-nav{display:flex;gap:6px;margin:14px 0 10px;border-bottom:1px solid #d7c9ae}
+.reader-library-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.reader-library-nav a[aria-current=page]{border-color:#aa8541;background:#fff4d8}
+.reader-library-note{font:14px/1.6 system-ui,sans-serif;color:#665d50}
+.reader-data{margin:28px 0;color:#665d50;border-top:1px solid #d7c9ae;padding-top:10px;font:13px/1.7 system-ui,sans-serif}
+.reader-data summary{cursor:pointer;min-height:40px;display:list-item;align-content:center}
