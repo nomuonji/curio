@@ -16,6 +16,7 @@ media: {"type":"audio","localUrl":"/media/Zaagfragment.ogg","url":"https://uploa
 sources: [{"title":"Zaagfragment.ogg – musical saw recording","url":"https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg"}]
 date: "2026-11-30"
 checked: "2026-11-30"
+language: "楽器音の録音（原典の説明は英語）"
 draft: false
 ---
 

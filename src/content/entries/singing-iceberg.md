@@ -16,6 +16,7 @@ media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/1/1
 sources: [{"title":"PANGAEA – Audio record of a singing iceberg","url":"https://doi.org/10.1594/PANGAEA.339110"},{"title":"Wikimedia Commons – Singing iceberg","url":"https://commons.wikimedia.org/wiki/File:Singing_iceberg.oga"}]
 date: "2026-11-30"
 checked: "2026-11-30"
+language: "観測音の録音（原典の説明は英語）"
 draft: false
 ---
 

@@ -14,6 +14,7 @@ verification: "公開リポジトリの説明確認・動作未試用"
 sources: [{"title":"dualview","url":"https://github.com/gokayfem/dualview"}]
 date: "2026-11-29"
 checked: "2026-11-29"
+access: "公開コード（MIT）・Web版の利用条件は未確認"
 draft: false
 ---
 

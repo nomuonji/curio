@@ -14,6 +14,7 @@ verification: "公式ページの説明確認、操作・試聴未実施"
 sources: [{"title":"Patatap","url":"https://patatap.com/"}]
 date: "2026-11-29"
 checked: "2026-11-29"
+access: "公開ブラウザ作品（実プレイ・有料機能の有無は未確認）"
 draft: false
 ---
 

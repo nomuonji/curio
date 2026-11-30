@@ -7,6 +7,7 @@ color: "green"
 art: "robot"
 format: "技術"
 tags: ["AR","家事","UI"]
+access: "発表資料は無料閲覧・実機利用は対応製品が必要（現行条件未確認）"
 draft: false
 featured: false
 sourceLabel: "実際のAR画面を見る"

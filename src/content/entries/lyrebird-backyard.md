@@ -16,6 +16,7 @@ media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/tra
 sources: [{"title":"Superb lyrebird mimicking Australian native birds","url":"https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg"}]
 date: "2026-11-30"
 checked: "2026-11-30"
+language: "鳥の声の録音（原典の説明は英語）"
 draft: false
 ---
 
