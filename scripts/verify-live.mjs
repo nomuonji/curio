@@ -1,9 +1,44 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdir} from 'node:fs/promises';
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const expected=JSON.parse(await readFile('dist/catalog.json','utf8')).items;
 const url='https://curio-elq.pages.dev/catalog.json';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const localAssets=[...new Set(expected.map(x=>x.media?.localUrl).filter(Boolean))];
+// The same catalog can accompany stale HTML or client scripts: verify the deployed experience itself.
+async function checkPublicHome(){
+ const browser=await chromium.launch({headless:true});
+ try{
+  await mkdir('screenshots',{recursive:true});
+  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
+   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+   try{
+    const page=await context.newPage();
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const response=await page.goto(new URL('/',url).href,{waitUntil:'domcontentloaded',timeout:20000});
+    assert.ok(response?.ok(),'production homepage unavailable');
+    await page.locator('[data-next]').waitFor({state:'visible',timeout:10000});
+    await page.evaluate(()=>document.fonts.ready);
+    const heading=await page.locator('h1').innerText();
+    const stage=await page.locator('.station-stage').boundingBox();
+    const before=await page.locator('.station-card:visible').getAttribute('data-entry');
+    assert.equal(heading,'寄り道便。');
+    assert.ok(stage&&stage.y<200,'production first work starts too low');
+    assert.ok(before&&expected.some(e=>e.id===before),'production first work must exist in built catalog');
+    await page.screenshot({path:'screenshots/live-'+name+'-home.png'});
+    await page.locator('[data-next]').click();
+    const after=await page.locator('.station-card:visible').getAttribute('data-entry');
+    assert.ok(after&&after!==before&&expected.some(e=>e.id===after),'production next-work control failed');
+    await page.locator('.station-card:visible h3 a').click();
+    await page.locator('article[data-current-entry]').waitFor();
+    assert.equal(await page.locator('article[data-current-entry]').getAttribute('data-current-entry'),after);
+    assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({productionBrowser:name,heading,stageTop:stage.y,first:before,next:after,detail:true,match:true}));
+   }finally{await context.close();}
+  }
+ }finally{await browser.close();}
+}
 let ok=false;
 for(let attempt=1;attempt<=3;attempt++){
  try{
@@ -25,6 +60,7 @@ for(let attempt=1;attempt<=3;attempt++){
    if(hash(actual)!==hash(built))throw Error('asset hash mismatch '+asset);
    console.log(JSON.stringify({asset,bytes:actual.length,sha256:hash(actual),match:true}));
   }
+  await checkPublicHome();
   ok=true;break;
  }catch(e){console.log(JSON.stringify({attempt,url,error:e.message,match:false}));if(attempt<3)await new Promise(r=>setTimeout(r,15000));}
 }
