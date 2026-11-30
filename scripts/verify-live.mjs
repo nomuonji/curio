@@ -21,10 +21,11 @@ async function checkPublicHome(){
     await page.locator('[data-next]').waitFor({state:'visible',timeout:10000});
     await page.evaluate(()=>document.fonts.ready);
     const heading=await page.locator('h1').innerText();
+    const trail=page.locator('.trail-card').first();await trail.waitFor();const trailTop=await trail.boundingBox();assert.ok(trailTop&&trailTop.y<240,'production post-led article starts too low');assert.equal(await trail.locator('.trail-branch').count(),3);assert.equal(await page.locator('input[type=file]').count(),0);
     const stage=await page.locator('.station-stage').boundingBox();
     const before=await page.locator('.station-card:visible').getAttribute('data-entry');
-    assert.equal(heading,'寄り道便。');
-    assert.ok(stage&&stage.y<200,'production first work starts too low');
+    assert.equal(heading,'投稿から、寄り道。');
+    assert.ok(stage&&stage.y>trailTop.y,'production station must follow post-led content');
     assert.ok(before&&expected.some(e=>e.id===before),'production first work must exist in built catalog');
     await page.screenshot({path:'screenshots/live-'+name+'-home.png'});
     await page.locator('[data-next]').click();
@@ -34,7 +35,7 @@ async function checkPublicHome(){
     await page.locator('article[data-current-entry]').waitFor();
     assert.equal(await page.locator('article[data-current-entry]').getAttribute('data-current-entry'),after);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({productionBrowser:name,heading,stageTop:stage.y,first:before,next:after,detail:true,match:true}));
+    console.log(JSON.stringify({productionBrowser:name,heading,trailTop:trailTop.y,stageTop:stage.y,first:before,next:after,detail:true,match:true}));
    }finally{await context.close();}
   }
  }finally{await browser.close();}

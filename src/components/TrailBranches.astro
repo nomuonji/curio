@@ -1,0 +1,4 @@
+---
+const {post}=Astro.props;
+---
+<section class="trail-branches"><h4>ここから広がったもの</h4>{post.branches.map((b,i)=><article class="trail-branch"><span class="trail-label">{String(i+1).padStart(2,'0')}</span><h5>{b.title}</h5><p>{b.note}</p><a href={b.url} target="_blank" rel="noopener noreferrer">{b.action} ↗</a></article>)}</section>

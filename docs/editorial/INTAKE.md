@@ -11,5 +11,5 @@
 
 2026-11-30: PR #239の本番反映とx_saved_posts_listの実読取を確認。既存MCPの接続だけで利用でき、追加環境変数不要。ページ取得・予備分析の詳細は非公開My Portal Context（curio-interest-research）に記録。全件取得、意味分類、画像確認は未完了。公開リポジトリには個人的な件数・分類分布・元投稿を記録しない。
 
-## 本人専用の投稿起点表示
-`/from-posts/` で非公開JSON `{schemaVersion:1,trails:[{postUrl,title,summary,branches:[{entryId,reason}]}]}` を読み込む。元投稿のURL・概要・公開済み作品IDと接続理由だけを含める。個人の履歴、保存日時、トークン、全文は不要。データは端末内localStorageのみ、静的ビルド・公開Gitには置かない。公式埋め込みはクリック時にsandbox iframeへ渡し、失敗時は元投稿への導線を維持する。MCPの認証を公開ブラウザへ渡さない。
+## 投稿起点の記事制作（最新版）
+手動インポート方式を廃止。制作担当が x_saved_posts_list から公開投稿を選び、関連資料を調査し、通常の公開Markdown記事として originPost を記入する。公開情報の出典URL・独自概要・調査結果のみを出す。本人との関係・取得履歴・DB全体・評価・秘密情報は非公開。ブラウザはDB認証やローカルファイルを必要としない。

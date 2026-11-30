@@ -1,0 +1,11 @@
+---
+const {post}=Astro.props;
+const id=post.url.split('/').at(-1);
+---
+<section class="trail-post" data-origin-post>
+ <span class="trail-label">起点の投稿</span>
+ <p class="trail-summary">{post.summary}</p>
+ <a class="trail-original" href={post.url} target="_blank" rel="noopener noreferrer">Xで元投稿を開く ↗</a>
+ <div class="trail-embed-mount"><iframe title="Xの元投稿" src={'/post-embed.html#'+id} loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="height:220px"></iframe></div>
+</section>
+<script>import '../scripts/post-trails';</script>

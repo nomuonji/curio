@@ -17,6 +17,7 @@ const entries = defineCollection({
     teaser: z.string().max(240).optional(),
     format: z.string().optional(), sourceLabel: z.string().optional(),
     tags: z.array(z.string()).default([]), checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    originPost: z.object({url:z.string().regex(/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,24}$/),summary:z.string().min(1).max(300),branches:z.array(z.object({title:z.string().min(1),note:z.string().min(1).max(350),url:https,action:z.string().min(1)})).min(2).max(5)}).optional(),
     media: media.optional(), creator: z.string().optional(), language: z.string().optional(), access: z.string().optional(), originalDate: z.string().optional(), verification: z.string().optional(), priority: z.number().int().default(0), demo: z.object({url:https,label:z.string()}).optional(),
     color: z.enum(['yellow','pink','blue','green','purple','paper']),
     art: z.enum(['book','ice','planet','robot','curtain','laugh','thought','misc']),

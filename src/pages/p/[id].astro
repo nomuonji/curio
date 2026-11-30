@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import SourceMedia from '../../components/SourceMedia.astro';
 import PickActions from '../../components/PickActions.astro';
 import PickCard from '../../components/PickCard.astro';
+import OriginPost from '../../components/OriginPost.astro';
+import TrailBranches from '../../components/TrailBranches.astro';
 import { getEntries, entryUrl, shelfUrl, tone } from '../../lib/entries';
 export async function getStaticPaths() {
  const all=await getEntries();
@@ -17,6 +19,7 @@ const d=entry.data;
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/browse/">記事一覧</a><span aria-hidden="true">/</span><a href={shelfUrl(d.kind)}>{d.kind}</a></nav>
  <article class="article" data-current-entry={entry.id}><header class:list={['article-head',tone(d.art,d.color)]}><div><a class="pill" href={shelfUrl(d.kind)}>{d.kind} ↗</a><h1>{d.title}</h1><p>{d.description}</p><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0,10)}</time></div></header>
  {d.draft && <aside class="draft-note">まだ調査・編集前の試作メモです。</aside>}
+ {d.originPost&&<><OriginPost post={d.originPost}/><TrailBranches post={d.originPost}/></>}
  {d.media&&<SourceMedia entry={entry}/>}
  {d.sources[0]&&<div class="article-source"><span>{d.format??'外部情報'} · {new URL(d.sources[0].url).hostname}</span>{d.demo&&<a class="station-read" data-demo-link href={d.demo.url} target="_blank" rel="noopener noreferrer">{d.demo.label} ↗</a>}{(!d.demo||d.demo.url!==d.sources[0].url)&&<a class:list={[d.demo?'station-source-secondary':'station-read']} href={d.sources[0].url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}</div>}
  {(d.creator||d.access||d.language||d.originalDate)&&<p class="pick-facts article-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</p>}
