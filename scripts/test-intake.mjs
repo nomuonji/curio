@@ -22,5 +22,9 @@ try{
  await writeFile(join(work,'catalog.json'),JSON.stringify({items:[{id:'a',sources:[{url:'https://example.com/a'}],tags:['音']},{id:'b',sources:[{url:'https://example.com/b'}],tags:['音']}]}));
  run('feedback','feedback.json','catalog.json');const ratings=JSON.parse(await readFile(join(work,'.private/curio/feedback-import.json'),'utf8'));
  assert.deepEqual(ratings.dated,{recent:1,older:1,unknown:1});assert.equal(ratings.recentByTag['音'].more,1);assert.equal(ratings.recentByTag['音'].quality,0);assert.equal(ratings.byHost['example.com'].topic,1);
- console.log('Sequential private intake and dated feedback aggregation preserve provenance.');
+ run('plan','catalog.json');const plan=JSON.parse(await readFile(join(work,'.private/curio/run-plan.json'),'utf8'));assert.equal(plan.pendingOrigins.length,3);assert.ok(plan.pendingOrigins.every(p=>p.status==='source-review'));assert.equal(plan.learning.recentByTag['音'].more,1);
+ const review={schemaVersion:1,id:'test-run',sourceCheckpoint:'fixture only',editor:'editor-a',reviewer:'reviewer-b',routes:['author','archive'],candidates:[{url:'https://example.com/a',route:'author',sourceEvidence:'fixture',reviewReason:'fixture not published',decision:'hold'}],feedbackStatus:'fixture',nextExperiment:'compare another route'};
+ await writeFile(join(work,'review.json'),JSON.stringify(review));run('review-run','review.json','catalog.json');const records=JSON.parse(await readFile(join(work,'.private/curio/review-runs.json'),'utf8'));assert.equal(records['test-run'].candidates[0].decision,'hold');assert.deepEqual(records['test-run'].catalogMatched,[]);
+ await writeFile(join(work,'invalid-review.json'),JSON.stringify({...review,id:'invalid-run',reviewer:review.editor}));assert.throws(()=>run('review-run','invalid-review.json','catalog.json'));
+ console.log('Private intake, feedback, preparation and review handoff preserve provenance.');
 }finally{await rm(work,{recursive:true,force:true});}

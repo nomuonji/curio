@@ -35,3 +35,6 @@ My Portal `curio-editorial-supply` はpaused rev2、読み戻し済み。定期�
 第49段階: 正規DB未取得・公開起点未確認の場合は候補探索または既存作品の原典確認に留め、新規主フィードへの掲載を行わない。旧作品の処理・確認深度は `STAGE-47-ARCHIVE-REVIEW.md` を更新する。編集経路は個人的な保存履歴と区別する。
 
 同一リポジトリのPRタイトルに `[check-links]` / `[inspect-embeds]` を明示した場合も、既存監査を実施できる。通常PRと定期起動は変更しない。
+
+## Private review handoff
+Optional local inputs: run `npm run editorial -- plan` after the build to identify unprocessed origins and explicit-feedback label overlap. Do not equate ready-for-editorial-review with approval. After independent editorial review, `npm run editorial -- review-run <private-run.json>` records actual source and comparison evidence, next experiment and any verified catalog match. See ARCHITECTURE.md for the schema. For chat/MCP-only operation retain the equivalent evidence in the private My Portal Context. The CLI does not contact external sources or publish.
