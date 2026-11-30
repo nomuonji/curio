@@ -41,6 +41,9 @@ jobs:
       - name: Inspect original interactive and audio experiences
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-demos]')
         run: node scripts/audit-original-experiences.mjs
+      - name: Inspect original Dopa Drill demo
+        if: ((github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-dopa]')) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.title, '[inspect-dopa]')))
+        run: node scripts/audit-dopa.mjs
       - name: Inspect all published source image payloads for this requested edit
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-images]')
         run: node scripts/audit-images.mjs

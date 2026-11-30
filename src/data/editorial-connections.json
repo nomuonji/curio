@@ -393,5 +393,10 @@
     "from": "dopa-drill",
     "to": "patatap",
     "note": "計算の正解に音と動きを返すゲームから、キー入力そのものを音と形に変える作品へ。"
+  },
+  {
+    "from": "checker-shadow-illusion",
+    "to": "garden-path-english",
+    "note": "影の文脈で灰色の意味が変わる錯視から、文末で単語の役割が変わる言葉の錯視へ。"
   }
 ]
