@@ -8,7 +8,7 @@ const estimated=reserve.posts[id]??[320,320];
  <span class="trail-label">起点の投稿</span>
  <p class="trail-summary">{post.summary}</p>
  {jumpTo&&<a class="trail-jump" href={'#'+jumpTo}>関連コンテンツへ ↓</a>}
- <div data-reserve-desktop={estimated[0]} data-reserve-mobile={estimated[1]} class="trail-embed-mount" data-embed-url={id} data-embed-eager={eager?'yes':'no'} data-embed-state="pending"><p class="trail-embed-status" role="status">Xの投稿を読み込んでいます…</p></div>
+ <div style={`--reserve-desktop:${estimated[0]+16}px;--reserve-mobile:${estimated[1]+16}px`} data-reserve-desktop={estimated[0]} data-reserve-mobile={estimated[1]} class="trail-embed-mount" data-embed-url={id} data-embed-eager={eager?'yes':'no'} data-embed-state="pending"><p class="trail-embed-status" role="status">Xの投稿を読み込んでいます…</p></div>
  <a class="trail-original" href={post.url} target="_blank" rel="noopener noreferrer">Xで元投稿を開く ↗</a>
  <button type="button" data-embed-retry hidden>埋め込みを再試行</button>
 </section>
