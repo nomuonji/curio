@@ -13,8 +13,10 @@ try{
    assert.ok(response?.ok(),'original game unavailable');
    const bonus=page.locator('#bonus-ok');
    await page.locator('#open-settings').waitFor({timeout:15000});
+   // The login bonus appears asynchronously; wait for either the dialog or an actionable settings button.
+   await page.waitForFunction(()=>{const bonus=document.querySelector('#bonus-ok');const settings=document.querySelector('#open-settings');return (bonus&&bonus.getClientRects().length&&!bonus.closest('[inert]'))||(settings&&!settings.closest('[inert]'));},{},{timeout:15000});
    if(await bonus.isVisible())await bonus.click();
-   await page.locator('#open-settings').click();
+   await page.locator('#open-settings').click({timeout:15000});
    const sound=page.locator('[data-toggle="sound"]');
    if(await sound.getAttribute('aria-pressed')==='true')await sound.click();
    await page.locator('#demo-play').click();
