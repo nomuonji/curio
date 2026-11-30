@@ -12,10 +12,11 @@ try{
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
    const context=await browser.newContext({viewport:{width,height}});const page=await context.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await context.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
    await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-   assert.equal(await page.locator('h1').innerText(),'寄り道便。');
-   const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y<200,'first work begins above 200px');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
+   assert.equal(await page.locator('h1').innerText(),'投稿から、寄り道。');
+   const firstTrail=await page.locator('.trail-card').first().boundingBox();assert.ok(firstTrail&&firstTrail.y<240,'first post-led article begins near top');const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y>firstTrail.y,'station follows editorial feed');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
    if(name==='mobile'){
     const placement=await page.locator('.station-card:visible').evaluate(card=>{const media=card.querySelector('.source-media'),copy=card.querySelector('.station-copy');const c=card.getBoundingClientRect(),m=media.getBoundingClientRect(),t=copy.getBoundingClientRect();return {cardTop:c.top,mediaTop:m.top,mediaBottom:m.bottom,copyTop:t.top};});
     assert.ok(placement.mediaTop>=placement.cardTop-1&&placement.mediaBottom<=placement.copyTop+1,'mobile gallery fully starts within channel and does not overlap copy: '+JSON.stringify(placement));console.log('mobile station geometry '+JSON.stringify(placement));
@@ -29,7 +30,7 @@ try{
    await page.evaluate(async()=>{const imgs=[...document.images].filter(i=>!i.hasAttribute('data-external-image'));imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
    assert.equal(await page.locator('img:not([data-external-image])').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
-   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=unai-toys] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=lathe-patterns] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=phenakistoscope] .gallery-image img').count(),3);assert.equal(await page.locator('.home-feed .pick').count(),18);assert.equal(await page.locator('.home-feed .pick').nth(1).getAttribute('class').then(s=>s.includes('text-pick')),true);assert.equal(await page.locator('.station-card[data-entry=netsuke-rats] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);if(name==='mobile'){const bounds=await page.locator('.station-stage').boundingBox();assert.ok(bounds.y<310,'first work must start above 310px on mobile');const filter=await page.locator('.station-moods').boundingBox();assert.ok(filter.y>=bounds.y+bounds.height,'secondary controls follow current work');}await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=unai-toys] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=lathe-patterns] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=phenakistoscope] .gallery-image img').count(),3);assert.equal(await page.locator('.home-feed .pick').count(),18);assert.equal(await page.locator('.home-feed .pick').nth(1).getAttribute('class').then(s=>s.includes('text-pick')),true);assert.equal(await page.locator('.station-card[data-entry=netsuke-rats] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('.station-card iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);if(name==='mobile'){const bounds=await page.locator('.station-stage').boundingBox();assert.ok(bounds.y>firstTrail.y,'station follows editorial feed on mobile');const filter=await page.locator('.station-moods').boundingBox();assert.ok(filter.y>=bounds.y+bounds.height,'secondary controls follow current work');}await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
    if(process.env.CURIO_MEDIA_CHECK==='1'){const firstGallery=page.locator('.home-feed [data-pick=auto-salute-hat] .gallery-image img');await firstGallery.first().scrollIntoViewIfNeeded();await firstGallery.evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));});assert.ok(await firstGallery.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)),'scrolled real gallery images decoded');await page.screenshot({path:'screenshots/'+name+'-scrolled-gallery.png'});await page.evaluate(()=>scrollTo(0,0));}
    // The real game must be the first actionable destination, not its explanatory page.
    const game=page.locator('.station-card[data-entry=pippin-office]');assert.equal(await game.locator('.station-links a').first().getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.equal(await game.locator('.station-source-secondary').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/info/');
@@ -257,20 +258,18 @@ try{
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
  }
 
- // Synthetic post only: exercise private import and the isolated embed integration without owner data or external X calls.
+
+ // A clean browser must see published editorial content, without importing or storing a personal dataset.
  const tc=await browser.newContext({viewport:{width:390,height:844}});
  try{
-  const p=await tc.newPage();let calls=0;
-  await tc.route('https://platform.twitter.com/widgets.js',async route=>{calls++;await route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Fixture '+id;host.append(el);return el;}}};"});});
-  await p.goto(base+'/from-posts/');
-  const fixture={schemaVersion:1,trails:[{postUrl:'https://x.com/example/status/123456789',title:'Test trail',summary:'Fixture summary',branches:[{entryId:'cats-1911',reason:'Fixture relationship'}]}]};
-  await p.locator('[data-trail-import]').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
-  await p.locator('.trail-card').waitFor();assert.equal(await p.locator('.trail-branch article a').getAttribute('href'),'/p/cats-1911/');assert.equal(calls,0);
-  await p.goto(base+'/');await p.locator('.trail-card').waitFor();assert.ok(await p.locator('[data-post-trails]').isVisible());assert.equal(calls,0);
-  await p.locator('.trail-embed').click();await p.frameLocator('.trail-embed-mount iframe').locator('#post').getByText('Fixture 123456789').waitFor();assert.equal(calls,1);assert.equal(await p.locator('.trail-embed-mount iframe').getAttribute('sandbox'),'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-  await p.locator('.trail-embed').click();assert.equal(await p.locator('.trail-embed-mount iframe').count(),0);
-  await p.goto(base+'/from-posts/');await p.locator('[data-trail-clear]').click();assert.equal(await p.locator('.trail-card').count(),0);
-  await p.goto(base+'/');assert.equal(await p.locator('[data-post-trails]').isVisible(),false);
-  console.log('private post trails import, home priority, isolated mocked embed, clear passed');
+  await tc.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
+  const p=await tc.newPage();await p.goto(base);const cards=p.locator('.trail-card');assert.ok(await cards.count()>=3);
+  assert.equal(await p.locator('input[type=file]').count(),0);
+  const first=cards.first();assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
+  const id=link.split('/').at(-1);await first.frameLocator('iframe').locator('#post').getByText('Post fixture '+id).waitFor();
+  await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
+  await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
+  console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
 }finally{await browser?.close();server.kill();}

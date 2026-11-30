@@ -10,7 +10,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
 ---
 {cards.length>0 && <section class="discovery" aria-labelledby="discovery-heading" data-discovery>
  <div class="discovery-top">
-  <h1 id="discovery-heading">寄り道便。</h1>
+  <h2 id="discovery-heading">寄り道便。</h2>
   <div class="station-controls" hidden data-controls><span data-position class="station-position">1 / {cards.length}</span><button type="button" data-pause aria-pressed="false">一時停止</button><button type="button" data-prev aria-label="前の話題">←</button><button type="button" data-next aria-label="次の話題">→</button></div>
  </div>
  <div class="station-empty" data-station-empty hidden><strong>この気分の候補はすべて除外済みです。</strong><p>別の気分を選ぶか、除外した話題も見る設定を使えます。</p></div>
