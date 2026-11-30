@@ -14,13 +14,16 @@ creator: "Sam OBrien／P.K.サンジュン"
 language: "英語・日本語"
 access: "公開記事／材料は別途"
 originalDate: "2026年4月（投稿・試飲記事）"
-verification: "公開記事内の元投稿リンクと本文を照合。Atlas Obscuraの由来説と日本の試飲記事を確認。村上春樹の該当原文・味・元投稿添付は未確認。"
+verification: "公開記事内の元投稿リンクと本文を照合。Atlas Obscuraの由来説と日本の試飲記事を確認。村上春樹の該当原文・味・元投稿添付は未確認。 別撮影者の2025年公開写真2点を目視しCC BY-SA 4.0を確認。投稿者の試飲写真ではない。"
+media: {"type":"gallery","images":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Peanuts_and_Coke_front.jpg/500px-Peanuts_and_Coke_front.jpg","alt":"横から見たコーラの容器。液面にピーナッツが浮かぶ。","credit":"Spy Crab (not Spycrab, lol) / Wikimedia Commons","rights":"CC BY-SA 4.0（縮小版・切り抜きなし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Peanuts_and_Coke_front.jpg","dimensions":[500,889]},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Peanuts_and_Coke_top.jpg/500px-Peanuts_and_Coke_top.jpg","alt":"上から見たコーラ。液面にピーナッツと泡が見える。","credit":"Spy Crab (not Spycrab, lol) / Wikimedia Commons","rights":"CC BY-SA 4.0（縮小版・切り抜きなし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Peanuts_and_Coke_top.jpg","dimensions":[500,496]}]}
 tags: ["食","日常","米国","文化"]
 originPost: {"url":"https://x.com/nekoyamamanager/status/2039647342408900868","summary":"村上春樹のエッセイで知ったと記憶するコーラとピーナッツの組合せを試した投稿。","branches":[{"title":"南部のおやつ","note":"Atlas Obscuraは、汚れた手で豆に触れずに飲食する労働者の習慣だったという説を紹介。起源の確定ではない。","url":"https://www.atlasobscura.com/foods/coke-and-peanuts","action":"食文化の記録を見る"},{"title":"日本で実際に試した記事","note":"コーラ単独と塩味の豆入りを比較した写真付き試飲記録。時間が経つと豆が湿る点にも言及。","url":"https://rocketnews24.com/2026/04/06/2730741/","action":"試飲記録を見る"}]}
-sources: [{"title":"南部のおやつ","url":"https://www.atlasobscura.com/foods/coke-and-peanuts"},{"title":"日本で実際に試した記事","url":"https://rocketnews24.com/2026/04/06/2730741/"}]
+sources: [{"title":"南部のおやつ","url":"https://www.atlasobscura.com/foods/coke-and-peanuts"},{"title":"日本で実際に試した記事","url":"https://rocketnews24.com/2026/04/06/2730741/"},{"title":"コーラとピーナッツ・側面（2025年）","url":"https://commons.wikimedia.org/wiki/File:Peanuts_and_Coke_front.jpg"},{"title":"コーラとピーナッツ・上面（2025年）","url":"https://commons.wikimedia.org/wiki/File:Peanuts_and_Coke_top.jpg"}]
 sourceLabel: "食文化の記録を見る"
 ---
 
 まずコーラを少し飲んで空間を作り、塩味のローストピーナッツを入れる。泡が出るので少しずつ。ピーナッツアレルギーがある場合は試さない。
 
 投稿者の記憶に残っていた一文が、何十年か後に実際のおやつになったというのが面白い。米国南部の食文化記事と日本の試飲記録を読み比べられる。由来説と味の好みは別物。
+
+写真は別の撮影者による実例。横から見ると豆が浮き、上から見ると泡と豆が集まっている。食感や味は写真だけでは判定できない。
