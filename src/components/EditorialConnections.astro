@@ -7,6 +7,6 @@ const links=edges.filter(x=>x.from===entry.id||x.to===entry.id).map(x=>({edge:x,
 ---
 {links.length>0&&<aside class="editorial-connections" data-editorial-connections>
  <h4>{entry.data.originPost?'さらに、こんな作品も':'この作品から別の寄り道'}</h4>
- <p class="connection-caption">編集上の関連作品。元投稿の出典とは別です。</p>
+ <p class="connection-caption">内容や制作方法を手がかりに選んだ関連作品です。元投稿の出典ではありません。</p>
  {links.map(({edge,target,forward})=><a class="editorial-connection" data-related-id={target.id} href={entryUrl(target.id)}><strong>{target.data.title}</strong><span>{forward?edge.note:'関連する視点：'+edge.note}</span></a>)}
  </aside>}

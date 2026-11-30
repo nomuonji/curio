@@ -78,5 +78,290 @@
     "from": "fukuzawa-one-volume",
     "to": "ango-daraku",
     "note": "明治の学問と独立の議論から、敗戦直後に制度と人の実態を考えた文章へ。"
+  },
+  {
+    "from": "scissors-two-inventions",
+    "to": "tongari-cutlery",
+    "note": "指を入れる輪の改良と、お菓子の穴にぴったり合わせた専用工具。"
+  },
+  {
+    "from": "scissors-two-inventions",
+    "to": "stick-guitar",
+    "note": "手で持つ道具の形を変える工作から、杖の細さに弦を収める試作へ。"
+  },
+  {
+    "from": "auto-salute-hat",
+    "to": "takeda-karakuri",
+    "note": "人の動きを機械に変換する装置から、江戸のからくり興行の舞台へ。"
+  },
+  {
+    "from": "auto-salute-hat",
+    "to": "hebocon-2026",
+    "note": "役に立つか分からない機械を図面で眺めたあと、性能の低さを競うロボットへ。"
+  },
+  {
+    "from": "safety-pin-morley",
+    "to": "toothbrush-collection",
+    "note": "ありふれた生活用品を展示する同じ博物館で、歯ブラシの造形を観察する。"
+  },
+  {
+    "from": "safety-pin-morley",
+    "to": "yokumoku-second-life",
+    "note": "身近な物の用途は一つではない。菓子の空き缶が各家庭で何になるか。"
+  },
+  {
+    "from": "tongari-cutlery",
+    "to": "amido-timeattack",
+    "note": "寸法を測って道具を作る作業と、未経験者が網戸を張り替える作業の記録。"
+  },
+  {
+    "from": "tongari-cutlery",
+    "to": "vending-bottle",
+    "note": "円錐の寸法を調べる工作から、自販機の瓶の動きを寸法表で調べる観察へ。"
+  },
+  {
+    "from": "yokumoku-second-life",
+    "to": "tsukumogami-scroll",
+    "note": "使い終わった容器の第二の用途から、捨てられた古道具が動き出す絵巻へ。"
+  },
+  {
+    "from": "tsukumogami-scroll",
+    "to": "unai-toys",
+    "note": "古道具の擬人化から、動物や人の造形を小さくした明治の玩具図鑑へ。"
+  },
+  {
+    "from": "unai-toys",
+    "to": "netsuke-rats",
+    "note": "玩具の小さな造形と、数センチの根付に収められたネズミの動き。"
+  },
+  {
+    "from": "netsuke-rats",
+    "to": "hundred-beasts-scroll",
+    "note": "数センチの彫刻で表現した動物から、長い画巻に並ぶ動物へ。"
+  },
+  {
+    "from": "hundred-beasts-scroll",
+    "to": "goldfish-two-views",
+    "note": "動物を描く画面の構成を、瓶に入った金魚と余白を泳ぐ金魚でも比べる。"
+  },
+  {
+    "from": "tixy-dots",
+    "to": "lathe-patterns",
+    "note": "一行の式が作る幾何学模様と、旋盤の機械運動が削り出した19世紀の模様。"
+  },
+  {
+    "from": "tixy-dots",
+    "to": "fireflies-case",
+    "note": "個々の点の動きが全体の模様を作る作品から、近隣の光に反応する蛍の模型へ。"
+  },
+  {
+    "from": "patatap",
+    "to": "seeing-music",
+    "note": "図形で音を鳴らす作品と、実際の音を画面の図形へ変える作品。"
+  },
+  {
+    "from": "seeing-music",
+    "to": "create-score",
+    "note": "音を目に見える形にするだけでなく、鼻歌を編集可能なMIDIへ変換する。"
+  },
+  {
+    "from": "create-score",
+    "to": "nobetsu",
+    "note": "鼻歌の音程を抽出する道具から、長く話した声を日本語の文章へ変換する道具へ。"
+  },
+  {
+    "from": "patatap",
+    "to": "citizen-dj",
+    "note": "キーで音を組み立てる遊びから、公開録音資料をリミックスする制作へ。"
+  },
+  {
+    "from": "citizen-dj",
+    "to": "terada-phonograph",
+    "note": "録音の再利用から、露店で蓄音機を聞くこと自体が体験だった時代へ。"
+  },
+  {
+    "from": "terada-phonograph",
+    "to": "terada-street-cries",
+    "note": "蓄音機を聞けなかった寅彦が、街の物売りの声を録音して残したいと考えた随筆。"
+  },
+  {
+    "from": "terada-street-cries",
+    "to": "cdmx-street-sounds",
+    "note": "物売りの声を文字で残した随筆と、メキシコシティの商人の音を録音で残す作品。"
+  },
+  {
+    "from": "cdmx-street-sounds",
+    "to": "kikoeru-map",
+    "note": "一つの街の商人の声から、各地の録音を地図で探す作品へ。"
+  },
+  {
+    "from": "kikoeru-map",
+    "to": "radio-garden",
+    "note": "現地録音を地図で探す体験から、世界のラジオを地球儀で選ぶ体験へ。"
+  },
+  {
+    "from": "kikoeru-map",
+    "to": "window-swap",
+    "note": "知らない場所を音で訪ねたあと、他人の家の窓から映像で眺める。"
+  },
+  {
+    "from": "citizen-dj",
+    "to": "singing-saw",
+    "note": "音の素材探しから、切る道具を楽器にした短い公開録音へ。"
+  },
+  {
+    "from": "singing-saw",
+    "to": "singing-iceberg",
+    "note": "人が道具を振動させた音から、自然の氷山の振動を記録した音へ。"
+  },
+  {
+    "from": "singing-iceberg",
+    "to": "lyrebird-backyard",
+    "note": "自然の振動を記録した音から、ほかの鳥の声をまねる鳥の録音へ。"
+  },
+  {
+    "from": "lyrebird-backyard",
+    "to": "cat-impatient",
+    "note": "野鳥の声を記録した音から、散歩を待つ家猫の短い声へ。"
+  },
+  {
+    "from": "shinjuku-coffee-1975",
+    "to": "terada-tram",
+    "note": "新宿の過去の店舗地図と、神保町の路面電車の間隔を測った記録。都市の日常を資料からたどる。"
+  },
+  {
+    "from": "shinjuku-coffee-1975",
+    "to": "toyoko-first",
+    "note": "古い街の店舗を探した記録から、写真がなかったホテル一号店を訪れた個人の調査へ。"
+  },
+  {
+    "from": "toyoko-first",
+    "to": "himeji-signs",
+    "note": "店の写真を残すための訪問から、街の看板を観察して集める小さな調査へ。"
+  },
+  {
+    "from": "reading-day",
+    "to": "kanoko-sushi",
+    "note": "本を読むために店に通う人と、鮨の味だけでは説明できない理由で鮨屋に通う小説の人物。"
+  },
+  {
+    "from": "phenakistoscope",
+    "to": "fantasmagorie-cohl",
+    "note": "円盤の連続図が動く光学玩具から、一本の線が次々変身する1908年の映画へ。"
+  },
+  {
+    "from": "phenakistoscope",
+    "to": "cats-before-internet",
+    "note": "円盤の絵の連続から、実際に走る猫を24コマに分解した連続写真へ。"
+  },
+  {
+    "from": "cats-before-internet",
+    "to": "cats-1911",
+    "note": "古い猫の連続写真と、猫に衣装やセリフを与えた児童向け読本。"
+  },
+  {
+    "from": "keshin2d",
+    "to": "ascii-vision",
+    "note": "カメラを使ってキャラを動かす技術から、カメラ映像を文字へ変換する道具へ。"
+  },
+  {
+    "from": "ascii-vision",
+    "to": "cleantrace",
+    "note": "映像を文字に置き換える表示から、現実の床を掃除した範囲で色分けするARへ。"
+  },
+  {
+    "from": "ascii-vision",
+    "to": "dualview",
+    "note": "生成された画面を眺める道具から、二つの映像を並べて違いを調べる道具へ。"
+  },
+  {
+    "from": "dualview",
+    "to": "editing-tool",
+    "note": "修正前後を並べる比較から、動画制作の変更履歴・復元を管理する道具へ。"
+  },
+  {
+    "from": "humation-avatar",
+    "to": "absent-mirror",
+    "note": "画面に自分の分身を置くアバターから、集合写真の欠席者欄に自分の顔を映す鏡へ。"
+  },
+  {
+    "from": "absent-mirror",
+    "to": "kafka-camera",
+    "note": "変な鏡で顔の見え方を変える工作と、カフカの主人公に変身するAR。同じ作者の別作品。"
+  },
+  {
+    "from": "kafka-camera",
+    "to": "other-things",
+    "note": "ARで文学を遊びに変える作品から、過去のWeb表現を体験するインターネットの展示へ。"
+  },
+  {
+    "from": "hirayama-day",
+    "to": "fireworks-catalogue",
+    "note": "昼花火の図録と、同じ時代の輸出用カタログに描かれた具体的な形。"
+  },
+  {
+    "from": "the-fall-real-world",
+    "to": "deep-sea",
+    "note": "現実の場所の幻想的な映像と、深海で実際に撮影された不思議な形の生物。"
+  },
+  {
+    "from": "deep-sea",
+    "to": "planet-names",
+    "note": "地球の深海の写真から、土星の衛星の湖を探査機が捉えた画像へ。"
+  },
+  {
+    "from": "kuki-puns",
+    "to": "reed-clam-letter",
+    "note": "名前とクッキーの音を重ねる駄洒落から、英単語の一部を貝の絵に置き換えた手紙へ。"
+  },
+  {
+    "from": "reed-clam-letter",
+    "to": "dakuten-graphics",
+    "note": "文字の一部を絵に置き換える工夫から、濁点や半濁点を商品に合わせて描くデザインへ。"
+  },
+  {
+    "from": "kuki-puns",
+    "to": "manzai",
+    "note": "短い駄洒落を書いた哲学者の随筆から、舞台で演じられる現代の会話の笑いへ。"
+  },
+  {
+    "from": "ango-daraku",
+    "to": "ango-wind",
+    "note": "同じ作家が人間の実態を論じた文章と、時計が十三時を打つ不条理な短編。"
+  },
+  {
+    "from": "ango-wind",
+    "to": "yumeno-mushrooms",
+    "note": "時計や椅子が人間のように振る舞う話から、きのこが会議で演説する寓話へ。"
+  },
+  {
+    "from": "kuki-puns",
+    "to": "souseki-bicycle",
+    "note": "哲学者自身の冗談から、見栄を張った自転車初心者としての漱石の自虐的な随筆へ。"
+  },
+  {
+    "from": "fukuzawa-one-volume",
+    "to": "konpeito-saikaku",
+    "note": "日常の実学を重視する明治の文章から、金平糖の製法をきっかけに江戸文学を読んだ物理学者へ。"
+  },
+  {
+    "from": "konpeito-saikaku",
+    "to": "infinite-monkeys-game",
+    "note": "科学と文学を横断する随筆から、ランダムな文字でシェイクスピアを作る確率のゲームへ。"
+  },
+  {
+    "from": "infinite-monkeys-game",
+    "to": "million-monkeys-data",
+    "note": "文字単位の成功を積み上げるゲームと、九文字の一致を計算で探した実験。"
+  },
+  {
+    "from": "infinite-monkeys-game",
+    "to": "pippin-office",
+    "note": "意味のある文章を機械的な作業で作るゲームから、仕事という作業そのものを演じるゲームへ。"
+  },
+  {
+    "from": "pippin-office",
+    "to": "neverwash",
+    "note": "仕事をするふりのゲームから、洗い物を片付けずに積み続ける日常動作のゲームへ。"
   }
 ]
