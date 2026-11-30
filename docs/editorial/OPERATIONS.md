@@ -33,3 +33,5 @@ My Portal `curio-editorial-supply` はpaused rev2、読み戻し済み。定期�
 第46段階: `node scripts/verify-publication-order.mjs` で公開カタログと初回掲載台帳を照合する。既存CIでは比較元コミットから台帳を読み、既存項目の変更・削除と古いeditionの追加を拒否する。新規制作時は台帳を同一PRで追記。再確認日は `checked` のみ更新。過去棚の手動探索順は独立。
 
 第49段階: 正規DB未取得・公開起点未確認の場合は候補探索または既存作品の原典確認に留め、新規主フィードへの掲載を行わない。旧作品の処理・確認深度は `STAGE-47-ARCHIVE-REVIEW.md` を更新する。編集経路は個人的な保存履歴と区別する。
+
+同一リポジトリのPRタイトルに `[check-links]` / `[inspect-embeds]` を明示した場合も、既存監査を実施できる。通常PRと定期起動は変更しない。
