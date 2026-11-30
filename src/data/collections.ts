@@ -9,5 +9,7 @@ export const collections=[
  {id:'old-playthings',title:'遊ぶために作ったもの。',note:'昔の玩具と機械で描いた模様。',entries:['unai-toys','lathe-patterns','hebocon-2026']},
  {id:'street-memory',title:'街を記録して残す。',note:'昔の喫茶店地図から、今の街の音へ。',entries:['shinjuku-coffee-1975','kikoeru-map','toyoko-first']},
  {id:'unnecessary-devices',title:'作る必要がなかったもの。',note:'カフカをARに、欠席を鏡に。',entries:['kafka-camera','absent-mirror','stick-guitar']},
- {id:'small-shapes',title:'小さな形に詰め込む。',note:'木彫り、旋盤、256個の点。素材も時代も違う。',entries:['netsuke-rats','lathe-patterns','tixy-dots']}
+ {id:'small-shapes',title:'小さな形に詰め込む。',note:'木彫り、旋盤、256個の点。素材も時代も違う。',entries:['netsuke-rats','lathe-patterns','tixy-dots']},
+ {id:'ordinary-objects',title:'お菓子の周りで起きたこと。',note:'食べる道具、食べ終わった缶、砂糖の形。',entries:['tongari-cutlery','yokumoku-second-life','konpeito-saikaku']},
+ {id:'pre-digital-motion',title:'電気がなくても絵は動く。',note:'光学円盤と旋盤の線から、現代の数式遊びへ。',entries:['phenakistoscope','lathe-patterns','tixy-dots']}
 ];

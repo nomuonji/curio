@@ -9,9 +9,9 @@ const loadPrivate=async(name,fallback)=>{try{return await read(resolve(dir,name)
 const [cmd,...args]=process.argv.slice(2);
 if(cmd==='inventory'){
  const catalog=await read(args[0]||'dist/catalog.json');
- const rows=catalog.items;const counts={};const hosts={};let missingVerification=0,media=0;
- for(const row of rows){counts[row.kind]=(counts[row.kind]||0)+1;const h=new URL(row.sources[0].url).hostname;hosts[h]=(hosts[h]||0)+1;if(!row.verification)missingVerification++;if(row.media)media++}
- const min=Number(args[1]||30);assert.ok(Number.isInteger(min)&&min>0);console.log(JSON.stringify({published:rows.length,target:min,shortfall:Math.max(0,min-rows.length),byKind:counts,byHost:hosts,withMedia:media,missingVerification},null,2));
+ const rows=catalog.items;const counts={};const hosts={};const formats={};let missingVerification=0,media=0;
+ for(const row of rows){counts[row.kind]=(counts[row.kind]||0)+1;const h=new URL(row.sources[0].url).hostname;hosts[h]=(hosts[h]||0)+1;if(!row.verification)missingVerification++;if(row.media)media++;const format=row.media?.type??'text';formats[format]=(formats[format]||0)+1;}
+ const min=Number(args[1]||30);assert.ok(Number.isInteger(min)&&min>0);console.log(JSON.stringify({published:rows.length,target:min,shortfall:Math.max(0,min-rows.length),byKind:counts,byHost:hosts,byMedia:formats,largestHostShare:Math.max(0,...Object.values(hosts))/Math.max(1,rows.length),withMedia:media,missingVerification},null,2));
 }else if(cmd==='intake'){
  if(!args.length)throw Error('Provide explicit owner-authorized saved export page(s)');
  const merged=new Map();let rejected=0;const pages=[];
