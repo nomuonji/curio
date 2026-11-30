@@ -265,11 +265,12 @@ try{
   await tc.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
   const p=await tc.newPage();await p.goto(base);const cards=p.locator('.trail-card');assert.ok(await cards.count()>=3);
   assert.equal(await p.locator('input[type=file]').count(),0);
-  const first=cards.first();assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
+  const first=cards.first();assert.equal(await first.getAttribute('data-trail-entry'),'the-fall-real-world');assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
   const id=link.split('/').at(-1);await first.frameLocator('iframe').locator('#post').getByText('Post fixture '+id).waitFor();
-  await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
+  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),'the-fall-real-world');assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
+  await p.evaluate(()=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{'the-fall-real-world':'2026-11-30T07:00:00Z'},feedback:{'the-fall-real-world':['known']}})));await p.reload();assert.ok(await p.locator('[data-trail-entry=the-fall-real-world]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),'the-fall-real-world');
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
 }finally{await browser?.close();server.kill();}

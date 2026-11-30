@@ -7,3 +7,5 @@
 編集の実作業は docs/editorial/OPERATIONS.md と INTAKE.md を参照。元データ未取得のときはその旨を明示し、利用できる公開資料から独立して仕入れを進める。新しいアクセス権限を勝手に有効化しない。
 
 公開用ビルド後は npm run verify:catalog と npm run editorial -- inventory を実行する。私的な分類結果や評価は .private/curio/ に置き、公開カタログに混ぜない。
+
+新規制作は公開投稿→関連原典の実体験を共通単位とし、公開日・editionを優先。旧記事は過去の作品棚で維持し、架空の起点を付与しない。
