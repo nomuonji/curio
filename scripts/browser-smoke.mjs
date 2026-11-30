@@ -87,13 +87,22 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    }
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
-   await page.route('**/Zaagfragment.ogg',route=>route.abort('failed'));
+   // Licensed local copy should play without contacting the upstream provider.
+   await page.goto(base+'/p/singing-saw/');
+   const localAudio=page.locator('.article .source-audio audio').first();
+   assert.equal(await localAudio.getAttribute('src'),'/media/Zaagfragment.ogg');
+   const durationLocal=await localAudio.evaluate(async a=>{a.muted=true;await a.play();return a.duration;});
+   assert.ok(Math.abs(durationLocal-14)<1);
+   await page.waitForFunction(()=>document.querySelector('.article .source-audio audio')?.currentTime>0.25,{},{timeout:10000});
+   await localAudio.evaluate(a=>a.pause());
+   console.log(name+' local original audio played: '+durationLocal);
+   await page.route('**/media/Zaagfragment.ogg',route=>route.abort('failed'));
    await page.goto(base+'/p/singing-saw/');
    const failedAudio=page.locator('.article .source-audio audio').first();
    await failedAudio.evaluate(a=>a.play().catch(()=>{}));
    const fallback=page.locator('.article .audio-fallback');await fallback.waitFor({state:'visible'});
    assert.ok((await fallback.locator('a').getAttribute('href')).includes('commons.wikimedia.org/wiki/File:'));
-   await page.unroute('**/Zaagfragment.ogg');
+   await page.unroute('**/media/Zaagfragment.ogg');
    // External playback is verified only for explicitly requested editorial audits.
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
      const mediaFailures=[];
