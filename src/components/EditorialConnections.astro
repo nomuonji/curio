@@ -1,0 +1,12 @@
+---
+import edges from '../data/editorial-connections.json';
+import {entryUrl} from '../lib/entries';
+const {entry,entries}=Astro.props;
+const byId=new Map(entries.map(e=>[e.id,e]));
+const links=edges.filter(x=>x.from===entry.id||x.to===entry.id).map(x=>({edge:x,target:byId.get(x.from===entry.id?x.to:x.from),forward:x.from===entry.id})).filter(x=>x.target);
+---
+{links.length>0&&<aside class="editorial-connections" data-editorial-connections>
+ <h4>{entry.data.originPost?'さらに、こんな作品も':'この作品から別の寄り道'}</h4>
+ <p class="connection-caption">内容や制作方法を手がかりに選んだ関連作品です。元投稿の出典ではありません。</p>
+ {links.map(({edge,target,forward})=><a class="editorial-connection" data-related-id={target.id} href={entryUrl(target.id)}><strong>{target.data.title}</strong><span>{forward?edge.note:'関連する視点：'+edge.note}</span></a>)}
+ </aside>}
