@@ -30,6 +30,8 @@ try{
    await page.mouse.move(1,1);
    await page.waitForTimeout(150);
    const beforeHeight=await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height);
+   assert.ok(beforeHeight<=(name==='mobile'?481:361),'channel height bounded');
+   assert.ok(await page.locator('.station-card:visible .station-links').evaluate(e=>e.getBoundingClientRect().bottom<=e.closest('.station-card').getBoundingClientRect().bottom+1),'first work controls fit without internal scroll');
    await page.clock.runFor(29000);
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    assert.ok(Math.abs(await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height)-beforeHeight)<2,'stable discovery stage');
@@ -111,6 +113,12 @@ try{
     const ratio=await gallery.evaluate(el=>el.firstElementChild.getBoundingClientRect().width/el.getBoundingClientRect().width);
     assert.ok(count===1?ratio>.95:ratio>.44&&ratio<.56,id+' actual image width ratio '+ratio);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   }
+   if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
+     await page.goto(base+'/p/auto-salute-hat/');const images=page.locator('.article .gallery-image img');
+     await images.evaluateAll(async imgs=>{imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
+     const dimensions=await images.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));
+     assert.ok(dimensions.every(([w,h])=>w>=600&&h>=800),'patent drawings must be legible, not low-resolution thumbnails');console.log('hat scan dimensions '+JSON.stringify(dimensions));
    }
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
    // Licensed local copy should play without contacting the upstream provider.
