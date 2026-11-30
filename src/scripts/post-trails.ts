@@ -96,7 +96,7 @@ if(root){
  };
  const update=(keep=true)=>{
   const old=keep?queue[index]:undefined,state=reader(),stamp=(c:HTMLElement)=>state.seen?.[c.dataset.trailEntry!]||state.shown?.[c.dataset.trailEntry!]||'';
-  cards.sort((a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||Number(b.dataset.edition)-Number(a.dataset.edition)||Number(!!stamp(a))-Number(!!stamp(b)));
+  cards.sort((a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||Number(b.dataset.edition)-Number(a.dataset.edition)||Number(!!stamp(a))-Number(!!stamp(b))||a.dataset.trailEntry!.localeCompare(b.dataset.trailEntry!));
   queue=cards.filter(c=>include.checked||!(state.feedback?.[c.dataset.trailEntry!]||[]).some((v:string)=>v==='known'||v==='topic'));
   index=Math.max(0,queue.indexOf(old!));
   if(!sequential)cards.forEach((card,i)=>{if(list.children[i]!==card)list.insertBefore(card,list.children[i]??null);});
