@@ -48,7 +48,9 @@ if(cmd==='inventory'){
  const sourceIds=new Set((saved?.items??[]).map(r=>String(r.postId)));const reviewed=new Set(annotations.filter(a=>sourceIds.has(String(a.postId))).map(a=>String(a.postId)));
  const plan={schemaVersion:1,mode:'manual',preparedAt:new Date().toISOString(),publicInventory:{postLed:postLed.length,archive:archive.length,postLedWithMedia:postLed.filter(r=>r.media).length},privateInputs:{savedSnapshotPresent:!!saved,coverage:saved?.coverage??'not loaded; consult canonical My Portal MCP',suppliedPosts:sourceIds.size,annotatedPosts:reviewed.size,candidateStages:statuses,feedbackImportedAt:feedback?.importedAt??null},nextSteps:['Refresh canonical saved posts and private Context; do not infer full coverage from local snapshots','Review explicit feedback if provided; separate quality, topic and known','Explore at least two routes; record candidate dispositions and verified public source','Compare original material and edited output independently; reject weak candidates','Publish selected Markdown only after existing checks; preserve private data boundary','Record result, rejected alternatives and next experiment in the existing run log']};
  const reviews=await loadPrivate('review-runs.json',{});
- const queue=makeDiscoveryQueue({saved:saved?.items??[],annotations,catalog:rows,candidates,reviews,feedback});
+ const context=args[1]?await read(args[1]):null;
+ const queue=makeDiscoveryQueue({saved:saved?.items??[],annotations,catalog:rows,candidates,reviews,feedback,context});
+ plan.privateInputs.dataQuality=queue.dataQuality;plan.privateInputs.contextRevision=queue.contextRevision;
  plan.pendingOrigins=queue.origins.map(o=>({...o,status:o.state}));
  plan.candidateReview=queue.candidates;
  plan.learning={...queue.learning,recentByTag:feedback?.recentByTag??{}};
