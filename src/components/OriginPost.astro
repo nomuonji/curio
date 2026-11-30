@@ -5,7 +5,7 @@ const id=post.url.split('/').at(-1);
 <section class="trail-post" data-origin-post>
  <span class="trail-label">起点の投稿</span>
  <p class="trail-summary">{post.summary}</p>
- <div class="trail-embed-mount" data-embed-url={'/post-embed.html#'+id} data-embed-state="pending">{eager&&<iframe title="Xの元投稿" src={'/post-embed.html#'+id} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="height:220px"></iframe>}</div>
+ <div class="trail-embed-mount" data-embed-url={id} data-embed-eager={eager?'yes':'no'} data-embed-state="pending"><p class="trail-embed-status" role="status">Xの投稿を読み込んでいます…</p></div>
  <a class="trail-original" href={post.url} target="_blank" rel="noopener noreferrer">Xで元投稿を開く ↗</a>
  <button type="button" data-embed-retry hidden>埋め込みを再試行</button>
 </section>
