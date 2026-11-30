@@ -23,8 +23,12 @@ try{
    await bonus.click();
    await page.locator('#bonus').waitFor({state:'hidden'});
    const trophy=page.locator('#tg-ok');
-   if(await trophy.isVisible())await trophy.click();
-   await page.locator('#open-settings').click({timeout:15000});
+   // Trophy notification can appear asynchronously after the bonus closes.
+   const settings=page.locator('#open-settings');
+   for(let attempt=0;attempt<4;attempt++){
+    if(await trophy.isVisible()){await trophy.click();await page.locator('#trophy-got').waitFor({state:'hidden'});}
+    try{await settings.click({timeout:4000});break;}catch(error){if(attempt===3||!(await trophy.isVisible()))throw error;}
+   }
    const sound=page.locator('[data-toggle="sound"]');
    if(await sound.getAttribute('aria-pressed')==='true')await sound.click();
    await page.locator('#demo-play').click();
