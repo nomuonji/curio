@@ -52,6 +52,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    slides=queue;index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    allSlides.forEach(s=>{const hide=s!==slides[index];s.hidden=hide;s.inert=hide;if(hide)s.setAttribute('aria-hidden','true');else s.removeAttribute('aria-hidden');});
+   if(slides[index])slides[index].scrollTop=0;
    slides[index]?.querySelectorAll<HTMLImageElement>('img[data-deferred-src]').forEach(img=>{img.src=img.dataset.deferredSrc!;delete img.dataset.deferredSrc;});
    position.textContent=(index+1)+' / '+slides.length;
    progress.style.width='0%';record();
@@ -75,6 +76,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    mood.addEventListener('change',()=>show(0,orderedQueue()));
    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();record();renderControls();},{threshold:[0,.3]});
    observer.observe(stage);
+   stage.addEventListener('scroll',()=>{last=performance.now();elapsed=0;},true);
    const loop=(now:number)=>{
     if(!paused&&onScreen&&!document.hidden&&!inside&&!focused){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);progress.style.width=Math.min(100,elapsed/duration()*100)+'%';}
     last=now;
