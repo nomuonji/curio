@@ -6,11 +6,12 @@ const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const stamp=s=>Date.parse(s??'');
 const TYPES={more:'expand-topic',like:'compare-related',known:'find-unfamiliar-angle',quality:'find-better-original',topic:'try-different-topic'};
 const INSTRUCTIONS={'expand-topic':'同じ題材で異なる作者または媒体の実物を探索する。','compare-related':'共通する魅力を持つ別の実物を比較する。','find-unfamiliar-angle':'既知の対象の繰り返しではなく、未知の作者・時代・仕組みを探索する。','find-better-original':'題材は維持し、解像度・内容・権利・閲覧性の良い原典に変更する。','try-different-topic':'別の題材を比較する。元の題材全体を恒久除外しない。','resolve-conflict':'同じ題材の異なる魅力と素材品質を比較する。好みを確定しない。'};
-function datedSignals(feedback,id,now){
- return [...new Set(feedback?.feedback?.[id]??[])].filter(s=>Object.hasOwn(TYPES,s)).map(signal=>({signal,at:feedback.feedbackAt?.[id]?.[signal]})).filter(s=>Number.isFinite(stamp(s.at))&&stamp(s.at)<=now&&stamp(s.at)>=now-30*86400000).sort((a,b)=>a.signal.localeCompare(b.signal));
+function datedSignals(feedback,id,now,windowDays=30){
+ const values=feedback?.feedback?.[id];if(!Array.isArray(values))return [];
+ return [...new Set(values)].filter(s=>Object.hasOwn(TYPES,s)).map(signal=>({signal,at:feedback.feedbackAt?.[id]?.[signal]})).filter(s=>Number.isFinite(stamp(s.at))&&stamp(s.at)<=now&&stamp(s.at)>=now-windowDays*86400000).sort((a,b)=>a.signal.localeCompare(b.signal));
 }
 export function learningActions({catalog,feedback,prior={},now=Date.now()}){
- const actions=[];
+ const actions=[];const baselineEdition=Math.max(0,...catalog.map(e=>e.edition??0));
  for(const item of catalog){
   const evidence=datedSignals(feedback,item.id,now);if(!evidence.length)continue;
   const set=new Set(evidence.map(e=>e.signal));
@@ -19,7 +20,7 @@ export function learningActions({catalog,feedback,prior={},now=Date.now()}){
   for(const kind of kinds){
    const signals=conflict?evidence:evidence.filter(e=>TYPES[e.signal]===kind);
    const id=digest({entryId:item.id,kind,signals}).slice(0,24);
-   actions.push({id,entryId:item.id,baselineEdition:item.edition??0,kind,evidence:signals,topics:[...new Set(item.tags??[])],source:safeSourceKey(item.sources?.[0]?.url),instruction:INSTRUCTIONS[kind],createdAt:prior[id]?.createdAt??new Date(now).toISOString()});
+   actions.push(prior[id]??{id,entryId:item.id,baselineEdition,kind,evidence:signals,topics:[...new Set(item.tags??[])],source:safeSourceKey(item.sources?.[0]?.url),instruction:INSTRUCTIONS[kind],createdAt:new Date(now).toISOString()});
   }
  }
  return actions;
@@ -29,7 +30,7 @@ export function evaluateFollowup(action,target,feedback,now=Date.now()){
  assert.ok(target.originPost&&Number.isInteger(target.edition)&&target.edition>action.baselineEdition,'Follow-up requires newer published origin-led entry');
  assert.ok(safeSourceKey(target.sources?.[0]?.url)&&safeSourceKey(target.sources[0].url)!==action.source,'Do not repeat the same primary source');
  const cutoff=Math.max(stamp(action.createdAt),stamp(target.date));
- const outcomes=datedSignals(feedback,target.id,now).filter(e=>Number.isFinite(cutoff)&&stamp(e.at)>=cutoff);
+ const outcomes=datedSignals(feedback,target.id,now,Infinity).filter(e=>Number.isFinite(cutoff)&&stamp(e.at)>=cutoff);
  return {actionId:action.id,targetId:target.id,state:outcomes.length?'observed':'awaiting-feedback',outcomes,note:'Observation is not a causal effect or independent quality approval.'};
 }
 export function buildReviewPacket(entry,markdown){

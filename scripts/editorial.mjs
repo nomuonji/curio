@@ -107,7 +107,8 @@ if(cmd==='inventory'){
  const [actionId,targetId,rationale,catalogPath='dist/catalog.json']=args;assert.ok(rationale?.trim(),'Explain how the action changed actual exploration');
  const actions=await loadPrivate('learning-actions.json',{}),action=actions[actionId];assert.ok(action,'Unknown recorded learning action');
  const catalog=await read(catalogPath),target=catalog.items.find(e=>e.id===targetId);assert.ok(target,'Published follow-up required');
- const result=evaluateFollowup(action,target,await loadPrivate('feedback-import.json',null));
+ const feedback=await loadPrivate('feedback-import.json',null);assert.ok(learningActions({catalog:catalog.items,feedback,prior:actions}).some(a=>a.id===actionId),'Source rating withdrawn or no longer recent; replan before linking');
+ const result=evaluateFollowup(action,target,feedback);
  const links=await loadPrivate('learning-followups.json',{}),id=actionId+':'+targetId;assert.ok(!Object.hasOwn(links,id),'Follow-up already linked');
  links[id]={actionId,targetId,rationale,recordedAt:new Date().toISOString()};await write('learning-followups.json',links);console.log(JSON.stringify(result));
 }else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback | plan | review-run | review-packet | review-result | learn-link');
