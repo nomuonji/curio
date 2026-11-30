@@ -140,9 +140,12 @@ try{
    assert.equal(await video.getAttribute('src'),null);
    await page.route('**/Fantasmagorie_*.webm',r=>r.abort('failed'));
    await film.locator('[data-play-film]').click();
-   await film.locator('.film-fallback').waitFor({state:'visible'});
+   await film.locator('.film-fallback').waitFor({state:'visible'});assert.equal(await video.getAttribute('src'),null);assert.ok(await film.locator('[data-play-film]').isVisible());
    assert.ok((await film.locator('.film-fallback a').getAttribute('href')).includes('commons.wikimedia.org'));
    await page.unroute('**/Fantasmagorie_*.webm');
+   // A stalled connection (no error response) must also restore the retry control.
+   let releaseFilm;const holdFilm=new Promise(resolve=>{releaseFilm=resolve});await page.route('**/Fantasmagorie_*.webm',async r=>{await holdFilm;await r.abort().catch(()=>{});});
+   await film.locator('[data-play-film]').click();await page.clock.fastForward(16000);await film.locator('.film-fallback').waitFor({state:'visible'});assert.ok(await film.locator('[data-play-film]').isVisible());releaseFilm();await page.unroute('**/Fantasmagorie_*.webm');
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
      await page.goto(base+'/p/fantasmagorie-cohl/');
      await page.locator('.article [data-play-film]').click();

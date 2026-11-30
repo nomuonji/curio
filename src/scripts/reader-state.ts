@@ -37,16 +37,20 @@ document.addEventListener('click',e=>{
  const feedback=t.closest<HTMLButtonElement>('[data-feedback]');
  if(feedback){const id=feedback.dataset.id!,v=feedback.dataset.feedback!,old=state.feedback[id]||[];const removing=old.includes(v);state.feedback[id]=removing?old.filter(x=>x!==v):[...old,v];const dates=state.feedbackAt[id]??={};if(removing)delete dates[v];else dates[v]=new Date().toISOString();if(!persist())alert('端末への保存に失敗しました。');update();return;}
  const film=t.closest<HTMLButtonElement>('[data-play-film]');
- if(film){const frame=film.closest('.film-frame');const video=frame?.querySelector<HTMLVideoElement>('video[data-film-url]');if(!video||!video.dataset.filmUrl)return;video.src=video.dataset.filmUrl;video.hidden=false;film.hidden=true;video.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));video.play().catch(()=>{if(video.error)video.parentElement?.parentElement?.querySelector<HTMLElement>('.film-fallback')?.removeAttribute('hidden');});return;}
+ if(film){const frame=film.closest('.film-frame');const video=frame?.querySelector<HTMLVideoElement>('video[data-film-url]');if(!video||!video.dataset.filmUrl)return;video.src=video.dataset.filmUrl;video.hidden=false;film.hidden=true;video.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));startFilm(video,film);return;}
  const play=t.closest<HTMLButtonElement>('[data-play-video]');
  if(play){const frame=play.closest<HTMLElement>('[data-video]');const id=frame?.dataset.video;if(!frame||!id||!/^[A-Za-z0-9_-]{11}$/.test(id))return;const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';iframe.title=play.getAttribute('aria-label')||'YouTube';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;frame.replaceChildren(iframe);frame.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));return;}
  const entry=t.closest<HTMLElement>('[data-pick],[data-entry]');if(entry&&t.closest('a'))mark(entry.dataset.pick||entry.dataset.entry!);
 });
 document.querySelectorAll<HTMLImageElement>('[data-external-image]').forEach(img=>{const fail=()=>{img.hidden=true;if(img.hasAttribute('data-film-poster'))return;const parent=img.parentElement as HTMLAnchorElement|null;const fallback=parent?.querySelector<HTMLElement>('.media-fallback');if(parent?.dataset.imageSource)parent.href=parent.dataset.imageSource;if(fallback)fallback.hidden=false;};img.addEventListener('error',fail);if(img.hasAttribute('src')&&img.complete&&!img.naturalWidth)fail();});
+const filmTimers=new WeakMap<HTMLVideoElement,number>();
+function clearFilmTimer(video:HTMLVideoElement){const timer=filmTimers.get(video);if(timer!==undefined)window.clearTimeout(timer);filmTimers.delete(video);}
+function failFilm(video:HTMLVideoElement){clearFilmTimer(video);video.pause();video.removeAttribute('src');video.load();video.hidden=true;const figure=video.closest('.source-film');const button=figure?.querySelector<HTMLButtonElement>('[data-play-film]');if(button)button.hidden=false;const fallback=figure?.querySelector<HTMLElement>('.film-fallback');if(fallback)fallback.hidden=false;}
+function startFilm(video:HTMLVideoElement,button:HTMLButtonElement){clearFilmTimer(video);const fallback=button.closest('.source-film')?.querySelector<HTMLElement>('.film-fallback');if(fallback)fallback.hidden=true;filmTimers.set(video,window.setTimeout(()=>failFilm(video),15000));video.play().catch(()=>{if(video.error)failFilm(video);});}
 document.querySelectorAll<HTMLVideoElement>('.source-film video').forEach(video=>{
  const fallback=video.closest('.source-film')?.querySelector<HTMLElement>('.film-fallback');
- video.addEventListener('error',()=>{if(fallback)fallback.hidden=false;});
- video.addEventListener('playing',()=>{if(fallback)fallback.hidden=true;document.querySelectorAll<HTMLMediaElement>('.source-film video,.source-audio audio').forEach(other=>{if(other!==video)other.pause();});});
+ video.addEventListener('error',()=>{if(video.hasAttribute('src'))failFilm(video);});
+ video.addEventListener('playing',()=>{clearFilmTimer(video);if(fallback)fallback.hidden=true;document.querySelectorAll<HTMLMediaElement>('.source-film video,.source-audio audio').forEach(other=>{if(other!==video)other.pause();});});
 });
 document.querySelectorAll<HTMLAudioElement>('.source-audio audio').forEach(audio=>{
  const fallback=audio.parentElement?.querySelector<HTMLElement>('.audio-fallback');
