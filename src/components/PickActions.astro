@@ -1,7 +1,6 @@
 ---
-import {entryUrl} from '../lib/entries';
 const {entry}=Astro.props;
 const d=entry.data;const target=d.sources[0];
 ---
-<div class="pick-actions">{target&&<a class="pick-open" href={target.url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}{d.demo&&<a class="pick-open" href={d.demo.url} target="_blank" rel="noopener noreferrer">{d.demo.label} ↗</a>}<a class="pick-detail" href={entryUrl(entry.id)}>出典・詳細</a><button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button></div>
+<div class="pick-actions">{target&&<a class="pick-open" href={target.url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a>}{d.demo&&<a class="pick-open" href={d.demo.url} target="_blank" rel="noopener noreferrer">{d.demo.label} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button></div>
 <details class="feedback" data-feedback-panel hidden><summary>この拾いものは？</summary><div class="feedback-options">{[['like','好き'],['more','もっと欲しい'],['known','知ってた'],['quality','素材が微妙'],['topic','題材に興味なし']].map(([key,label])=><button type="button" data-feedback={key} data-id={entry.id} aria-pressed="false">{label}</button>)}</div><small>この端末だけに保存されます。</small></details>

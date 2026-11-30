@@ -1,10 +1,10 @@
 ---
 import SourceMedia from './SourceMedia.astro';
 import PickActions from './PickActions.astro';
-import { entryUrl, tone } from '../lib/entries';
+import { entryUrl, tone, diverseEntries } from '../lib/entries';
 const { entries } = Astro.props;
 // The static channel includes both new discoveries and rediscoverable archive entries.
-const cards = entries;
+const cards = diverseEntries(entries);
 const moods=['すべて',...new Set(cards.map(e=>e.data.kind))];
 const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith('#')&&!s.startsWith('!['))?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]/g,'').slice(0,180) || entry.data.description;
 ---
@@ -17,7 +17,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
  <div class="station-stage">
  {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} inert={i!==0} aria-hidden={i!==0?"true":undefined} data-slide data-entry={entry.id} data-kind={entry.data.kind}>
   <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-teaser">{teaser(entry)}</p><div class="station-links">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button><button class="station-react" type="button" data-feedback="more" data-id={entry.id} aria-pressed="false" hidden>もっと欲しい</button><button class="station-react" type="button" data-feedback="known" data-id={entry.id} aria-pressed="false" hidden>知ってた</button></div></div>
-  {entry.data.media&&<SourceMedia entry={entry} compact={true}/>}
+  {entry.data.media&&<SourceMedia entry={entry} compact={true} defer={i!==0}/>}
  </article>)}
  </div>
  <div class="station-bottom" hidden data-controls><div class="station-track" aria-hidden="true"><span data-progress></span></div><p data-status>自動で次の話題が届きます</p></div>
@@ -52,6 +52,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const old=slides[index]?.querySelector<HTMLIFrameElement>('iframe');if(old){const wrapper=old.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}
    index=(n+slides.length)%slides.length;elapsed=0;last=performance.now();
    allSlides.forEach(s=>{const hide=s!==slides[index];s.hidden=hide;s.inert=hide;if(hide)s.setAttribute('aria-hidden','true');else s.removeAttribute('aria-hidden');});
+   slides[index]?.querySelectorAll<HTMLImageElement>('img[data-deferred-src]').forEach(img=>{img.src=img.dataset.deferredSrc!;delete img.dataset.deferredSrc;});
    position.textContent=(index+1)+' / '+slides.length;
    progress.style.width='0%';record();
   };

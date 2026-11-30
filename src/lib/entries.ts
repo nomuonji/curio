@@ -10,3 +10,15 @@ export async function getEntries() {
 export const tone = (_art: string, color: string) => color;
 export const entryUrl = (id: string) => '/p/'+id+'/';
 export const shelfUrl = (kind: string) => '/shelf/'+encodeURIComponent(kind)+'/';
+
+// Preserve featured items and manual priority; mix shelves within each priority tier.
+export function diverseEntries<T extends {data:{kind:string;priority:number;featured:boolean}}>(entries:T[]):T[]{
+ const groups=new Map<string,T[]>();
+ for(const entry of entries){const tier=entry.data.priority+':'+Number(entry.data.featured);const g=groups.get(tier)??[];g.push(entry);groups.set(tier,g);}
+ const result:T[]=[];
+ for(const group of groups.values()){
+  const buckets=new Map<string,T[]>();for(const entry of group){const b=buckets.get(entry.data.kind)??[];b.push(entry);buckets.set(entry.data.kind,b);}
+  while(buckets.size){for(const [kind,bucket] of buckets){result.push(bucket.shift()!);if(!bucket.length)buckets.delete(kind);}}
+ }
+ return result;
+}

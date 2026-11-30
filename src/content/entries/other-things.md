@@ -8,13 +8,17 @@ art: "misc"
 format: "サイト"
 sourceLabel: "Internet Artifactsを開く"
 tags: ["Web","ネット文化","歴史"]
-teaser: "Internet Artifactsには1996年版の映画Space Jamのサイトや、Zombo.comなど、昔のインターネットの断片が並ぶ。展示はリンク先の参考資料まで含めて楽しめる。"
 draft: false
 featured: false
-checked: "2026-11-29"
 sources: [{"title":"Internet Artifactsを開く","url":"https://neal.fun/internet-artifacts/"}]
+creator: "Neal Agarwal"
+language: "英語"
+access: "公開Web"
+checked: "2026-11-30"
+verification: "公開展示本文と個別展示の説明を確認。ブラウザ操作・アーカイブ先の全件検証は未実施"
+teaser: "1993年、ネットでライブ配信したバンドがいた。1996年版Space Jamのサイトも、Zombo.comもある。インターネットが今の形になる前の展示室。"
 ---
 
-Internet Artifactsには1996年版の映画Space Jamのサイトや、Zombo.comなど、昔のインターネットの断片が並ぶ。展示はリンク先の参考資料まで含めて楽しめる。
+Internet Artifacts。Webがまだ物珍しかった頃のサイトや文化の展示。
 
-英語サイト。懐かしいというより、今のSNSとは全然違うネットの使われ方を眺める場所。
+年表を進むと、現在のサービスとは違う使われ方に出会える。
