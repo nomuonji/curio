@@ -77,14 +77,32 @@ try{
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   // Verify real one- and two-image layouts, including narrow viewports.
+   for(const [id,count] of [['terada-phonograph',1],['auto-salute-hat',2]]){
+    await page.goto(base+'/p/'+id+'/');
+    const gallery=page.locator('.article .gallery-images').first();
+    assert.equal(await gallery.locator('.gallery-image').count(),count);
+    const ratio=await gallery.evaluate(el=>el.firstElementChild.getBoundingClientRect().width/el.getBoundingClientRect().width);
+    assert.ok(count===1?ratio>.95:ratio>.44&&ratio<.56,id+' actual image width ratio '+ratio);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   }
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
-   await page.route('**/Zaagfragment.ogg',route=>route.abort('failed'));
+   // Licensed local copy should play without contacting the upstream provider.
+   await page.goto(base+'/p/singing-saw/');
+   const localAudio=page.locator('.article .source-audio audio').first();
+   assert.equal(await localAudio.getAttribute('src'),'/media/Zaagfragment.ogg');
+   const durationLocal=await localAudio.evaluate(async a=>{a.muted=true;await a.play();return a.duration;});
+   assert.ok(Math.abs(durationLocal-14)<1);
+   await page.waitForFunction(()=>document.querySelector('.article .source-audio audio')?.currentTime>0.25,{},{timeout:10000});
+   await localAudio.evaluate(a=>a.pause());
+   console.log(name+' local original audio played: '+durationLocal);
+   await page.route('**/media/Zaagfragment.ogg',route=>route.abort('failed'));
    await page.goto(base+'/p/singing-saw/');
    const failedAudio=page.locator('.article .source-audio audio').first();
    await failedAudio.evaluate(a=>a.play().catch(()=>{}));
    const fallback=page.locator('.article .audio-fallback');await fallback.waitFor({state:'visible'});
    assert.ok((await fallback.locator('a').getAttribute('href')).includes('commons.wikimedia.org/wiki/File:'));
-   await page.unroute('**/Zaagfragment.ogg');
+   await page.unroute('**/media/Zaagfragment.ogg');
    // External playback is verified only for explicitly requested editorial audits.
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
      const mediaFailures=[];

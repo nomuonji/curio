@@ -11,8 +11,8 @@ teaser: "2004年、オランダ語版Wikipediaに個人が投稿した14秒の�
 creator: "Pijnack"
 access: "無料"
 originalDate: "2004-08-12"
-verification: "録音者の説明・公開履歴・音声ファイル・CC BY-SA 2.5を確認。聴感評価未実施。"
-media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/4/44/Zaagfragment.ogg","credit":"Pijnack / Wikimedia Commons","rights":"CC BY-SA 2.5（改変なし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/2.5/","source":"https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg","duration":14}
+verification: "録音者の説明・公開履歴・音声ファイル・CC BY-SA 2.5を確認。原ファイル225000バイトを取得、静的サイトに同梱。聴感評価未実施。"
+media: {"type":"audio","localUrl":"/media/Zaagfragment.ogg","url":"https://upload.wikimedia.org/wikipedia/commons/4/44/Zaagfragment.ogg","credit":"Pijnack / Wikimedia Commons","rights":"CC BY-SA 2.5（原ファイルを同梱・改変なし）","rightsUrl":"https://creativecommons.org/licenses/by-sa/2.5/","source":"https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg","duration":14}
 sources: [{"title":"Zaagfragment.ogg – musical saw recording","url":"https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg"}]
 date: "2026-11-30"
 checked: "2026-11-30"

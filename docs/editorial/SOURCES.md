@@ -39,3 +39,6 @@
 - [PANGAEA 研究データ](https://doi.org/10.1594/PANGAEA.339110) — 図鑑の説明ではなく録音データまで遡れる。音声データのCC BY 3.0確認。
 - [Commons コトドリ録音](https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg) — 個人録音者の記述、日時、ライセンスを確認。
 - [Commons のこぎり音声](https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg) — 楽器カテゴリから短い個人録音に遡る。改変なしでライセンス明示。
+
+- [寺田寅彦の作品一覧](https://www.aozora.gr.jp/index_pages/person42.html) — 観測表のある随筆から、別作品『蓄音機』に移動し、同時代の写真資料を探索。
+- [US Patent 556248](https://patents.google.com/patent/US556248A/en) — 特許紹介ではなく明細書と2枚の原図まで確認。実機の存在は推定しない。
