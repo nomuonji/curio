@@ -1,6 +1,6 @@
-type State={saved:string[],feedback:Record<string,string[]>,seen:Record<string,string>,shown:Record<string,string>};
+type State={saved:string[],feedback:Record<string,string[]>,feedbackAt:Record<string,Record<string,string>>,seen:Record<string,string>,shown:Record<string,string>};
 const key='curio.reader.v1';
-const blank=():State=>({saved:[],feedback:{},seen:{},shown:{}});
+const blank=():State=>({saved:[],feedback:{},feedbackAt:{},seen:{},shown:{}});
 let state:State=blank();
 const refresh=()=>{try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.saved)&&raw.feedback&&raw.seen)state={...blank(),...raw};else if(!raw)state=blank();}catch{}};
 refresh();
@@ -10,7 +10,7 @@ const update=()=>{
  document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach(b=>{const on=state.saved.includes(b.dataset.save!);b.hidden=false;b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ 保存済み':'☆ 保存';});
  document.querySelectorAll<HTMLElement>('[data-feedback-panel]').forEach(el=>el.hidden=false);
  document.querySelectorAll<HTMLButtonElement>('[data-feedback]').forEach(b=>{b.hidden=false;b.setAttribute('aria-pressed',String((state.feedback[b.dataset.id!]||[]).includes(b.dataset.feedback!)));});
- document.querySelectorAll<HTMLElement>('[data-history-item]').forEach(el=>{const id=el.dataset.historyItem!;const date=state.seen[id]||state.shown[id];el.hidden=!date;const label=el.querySelector<HTMLElement>('[data-history-label]');if(label&&date)label.textContent=(state.seen[id]?'開いた':'寄り道便で表示')+' · '+new Date(date).toLocaleString('ja-JP');});
+ document.querySelectorAll<HTMLElement>('[data-history-item]').forEach(el=>{const id=el.dataset.historyItem!;const opened=state.seen[id]||'',shown=state.shown[id]||'';const date=opened>=shown?opened:shown;el.hidden=!date;const label=el.querySelector<HTMLElement>('[data-history-label]');if(label&&date)label.textContent=(opened>=shown?'開いた':'寄り道便で表示')+' · '+new Date(date).toLocaleString('ja-JP');});
  const history=document.querySelector('[data-history-page]');if(history){const grid=history.querySelector('.history-grid');if(grid){[...grid.querySelectorAll<HTMLElement>('[data-history-item]')].sort((a,b)=>{const stamp=(e:HTMLElement)=>[state.seen[e.dataset.historyItem!]||'',state.shown[e.dataset.historyItem!]||''].sort().at(-1)||'';return stamp(b).localeCompare(stamp(a));}).forEach(el=>grid.append(el));}const empty=history.querySelector<HTMLElement>('[data-history-empty]');if(empty)empty.hidden=!!history.querySelector('[data-history-item]:not([hidden])');}
  if(document.querySelector('[data-saved-page]')){let n=0;document.querySelectorAll<HTMLElement>('[data-saved-item]').forEach(el=>{el.hidden=!state.saved.includes(el.dataset.savedItem!);if(!el.hidden)n++;});const empty=document.querySelector<HTMLElement>('[data-saved-empty]');if(empty)empty.hidden=n!==0;const count=document.querySelector<HTMLElement>('[data-saved-count]');if(count)count.textContent=n+'件';}
 };
@@ -35,7 +35,7 @@ document.addEventListener('click',e=>{
  const save=t.closest<HTMLButtonElement>('[data-save]');
  if(save){const id=save.dataset.save!;state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];if(!persist())alert('端末への保存に失敗しました。');update();return;}
  const feedback=t.closest<HTMLButtonElement>('[data-feedback]');
- if(feedback){const id=feedback.dataset.id!,v=feedback.dataset.feedback!,old=state.feedback[id]||[];state.feedback[id]=old.includes(v)?old.filter(x=>x!==v):[...old,v];if(!persist())alert('端末への保存に失敗しました。');update();return;}
+ if(feedback){const id=feedback.dataset.id!,v=feedback.dataset.feedback!,old=state.feedback[id]||[];const removing=old.includes(v);state.feedback[id]=removing?old.filter(x=>x!==v):[...old,v];const dates=state.feedbackAt[id]??={};if(removing)delete dates[v];else dates[v]=new Date().toISOString();if(!persist())alert('端末への保存に失敗しました。');update();return;}
  const film=t.closest<HTMLButtonElement>('[data-play-film]');
  if(film){const frame=film.closest('.film-frame');const video=frame?.querySelector<HTMLVideoElement>('video[data-film-url]');if(!video||!video.dataset.filmUrl)return;video.src=video.dataset.filmUrl;video.hidden=false;film.hidden=true;video.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));video.play().catch(()=>{if(video.error)video.parentElement?.parentElement?.querySelector<HTMLElement>('.film-fallback')?.removeAttribute('hidden');});return;}
  const play=t.closest<HTMLButtonElement>('[data-play-video]');

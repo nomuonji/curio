@@ -182,3 +182,5 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 .film-frame{background:#161616;border-radius:7px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}.film-frame video,.film-frame button{width:100%;height:100%;max-height:360px;object-fit:contain}.film-frame button{border:0;background:#161616;position:relative;color:white;padding:0;cursor:pointer}.film-frame img{width:100%;height:100%;object-fit:contain;display:block}.film-frame button span{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:30px;background:#151515e8;padding:9px 14px;font:700 13px system-ui,sans-serif}.film-frame [hidden]{display:none!important}.film-fallback{font:13px/1.5 system-ui,sans-serif}.film-fallback a{text-decoration:underline}.station-card .film-frame{max-height:175px}.home-feed .source-film{max-width:620px;margin-inline:auto}
 
 .film-frame img[hidden]{display:none!important}
+
+.station-facts{font:11px/1.5 system-ui,sans-serif;color:#625a4e;margin:0 0 8px;overflow-wrap:anywhere}.station-feedback{margin:2px 0}.station-feedback summary{padding:3px 0}

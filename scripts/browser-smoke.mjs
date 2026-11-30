@@ -87,6 +87,20 @@ try{
    await page.reload();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[0]);
    await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[1]);
    await page.locator('[data-prev]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[0]);
+   // New feedback is dated, undo removes its date, legacy flags retain no invented timestamp.
+   const feedbackCard=page.locator('.station-card:visible');const ratedId=await feedbackCard.getAttribute('data-entry');const more=feedbackCard.locator('[data-feedback=more]');
+   await more.click();assert.ok(await page.evaluate(id=>Number.isFinite(Date.parse(JSON.parse(localStorage.getItem('curio.reader.v1')).feedbackAt[id].more)),ratedId));
+   await more.click();assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('curio.reader.v1')).feedbackAt[id].more??null,ratedId),null);
+   // Actual catalog tags, not a fabricated data model: fresh related work enters the first three slots.
+   const tagRows=await page.locator('.station-card').evaluateAll(cards=>cards.map(c=>({id:c.dataset.entry,tags:JSON.parse(c.dataset.tags)})));
+   const seed=tagRows.find(r=>tagRows.filter(t=>t.id!==r.id&&t.tags.some(v=>r.tags.includes(v))).length>=2&&tagRows.filter(t=>!t.tags.some(v=>r.tags.includes(v))).length>=3);
+   assert.ok(seed,'real inventory has related and independent works');
+   const chosen=tagRows.filter(r=>r.id!==seed.id&&r.tags.some(t=>seed.tags.includes(t))).slice(-2).map(r=>r.id);
+   const independent=tagRows.filter(r=>!r.tags.some(t=>seed.tags.includes(t))).slice(0,3).map(r=>r.id);
+   await page.evaluate(({ids,seed,chosen,independent})=>{const fresh=[...chosen,...independent];localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{[seed.id]:['more']},feedbackAt:{[seed.id]:{more:new Date().toISOString()}},seen:{},shown:Object.fromEntries(ids.filter(id=>!fresh.includes(id)).map(id=>[id,'2020-01-01T00:00:00Z']))}));},{ids,seed,chosen,independent});
+   await page.reload();const firstThree=[];for(let i=0;i<3;i++){firstThree.push(await page.locator('.station-card:visible').getAttribute('data-entry'));if(i<2)await page.locator('[data-next]').click();}
+   assert.ok(independent.includes(firstThree[0])&&independent.includes(firstThree[1])&&chosen.includes(firstThree[2]),'recent explicit interest mixed with independent unseen discoveries');
+   assert.ok((await page.locator('.station-card:visible .station-facts').innerText()).includes(' · '));
    // Two tabs loaded before the first write must preserve both saves.
    const tab=await page.context().newPage();await tab.goto(urls[2]);
    await page.goto(urls[7]);

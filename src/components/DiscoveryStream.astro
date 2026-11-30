@@ -15,8 +15,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
  </div>
  <div class="station-moods" hidden data-controls><label for="station-mood">今の気分</label><select id="station-mood">{moods.map(m=><option value={m}>{m}</option>)}</select><a href="/history/">流れたもの ↗</a></div>
  <div class="station-stage">
- {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} inert={i!==0} aria-hidden={i!==0?"true":undefined} data-slide data-entry={entry.id} data-kind={entry.data.kind}>
-  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-teaser">{teaser(entry)}</p><div class="station-links">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button><button class="station-react" type="button" data-feedback="more" data-id={entry.id} aria-pressed="false" hidden>もっと欲しい</button><button class="station-react" type="button" data-feedback="known" data-id={entry.id} aria-pressed="false" hidden>知ってた</button></div></div>
+ {cards.map((entry,i)=><article class:list={['station-card',tone(entry.data.art,entry.data.color)]} hidden={i!==0} inert={i!==0} aria-hidden={i!==0?"true":undefined} data-slide data-entry={entry.id} data-kind={entry.data.kind} data-tags={JSON.stringify(entry.data.tags)}>
+  <div class="station-copy"><div class="station-meta"><span class="pill">{entry.data.kind}</span>{entry.data.draft&&<span class="station-draft">試作メモ</span>}</div><h3><a href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p class="station-teaser">{teaser(entry)}</p><p class="station-facts">{entry.data.creator} · {entry.data.language} · {entry.data.access}</p><div class="station-links">{entry.data.sources[0]&&<a class="station-read" href={entry.data.sources[0].url} target="_blank" rel="noopener noreferrer">{entry.data.sourceLabel??'元の情報を見る'} ↗</a>}<button class="save-pick" type="button" data-save={entry.id} aria-pressed="false" hidden>☆ 保存</button><button class="station-react" type="button" data-feedback="more" data-id={entry.id} aria-pressed="false" hidden>もっと欲しい</button><button class="station-react" type="button" data-feedback="known" data-id={entry.id} aria-pressed="false" hidden>知ってた</button></div><details class="feedback station-feedback" data-feedback-panel hidden><summary>ほかの評価</summary><div class="feedback-options">{[['like','好き'],['quality','素材が微妙'],['topic','題材に興味なし']].map(([key,label])=><button type="button" data-feedback={key} data-id={entry.id} aria-pressed="false">{label}</button>)}</div><small>この端末だけに保存。次回の配信に反映します。</small></details></div>
   {entry.data.media&&<SourceMedia entry={entry} compact={true} defer={i!==0}/>}
  </article>)}
  </div>
@@ -41,7 +41,22 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
   const readerKey='curio.reader.v1';
   const readState=()=>{try{return JSON.parse(localStorage.getItem(readerKey)||'{}');}catch{return {};}};
-  const orderedQueue=()=>{const state=readState();const stamp=(s:HTMLElement)=>{const id=s.dataset.entry||'';return state.shown?.[id]||state.seen?.[id]||'';};return chooseSlides().sort((a,b)=>stamp(a).localeCompare(stamp(b)));};
+  const orderedQueue=()=>{
+   const state=readState();const stamp=(s:HTMLElement)=>{const id=s.dataset.entry||'';return [state.shown?.[id]||'',state.seen?.[id]||''].sort().at(-1)||'';};
+   const queue=chooseSlides().sort((a,b)=>stamp(a).localeCompare(stamp(b)));
+   // Only explicit, recent "もっと欲しい" signals influence unseen items; never infer a date for old ratings.
+   const tags=(s:HTMLElement):string[]=>{try{return JSON.parse(s.dataset.tags||'[]')}catch{return []}};
+   const recentTags=new Set<string>();const cutoff=Date.now()-30*86400000;
+   for(const s of allSlides){const id=s.dataset.entry||'',at=Date.parse(state.feedbackAt?.[id]?.more||'');if(at>=cutoff&&at<=Date.now()&&(state.feedback?.[id]||[]).includes('more'))tags(s).forEach(t=>recentTags.add(t));}
+   if(!recentTags.size)return queue;
+   const fresh=queue.filter(s=>!stamp(s)),old=queue.filter(s=>stamp(s));
+   const related=fresh.filter(s=>tags(s).some(t=>recentTags.has(t)));
+   const general=fresh.filter(s=>!related.includes(s));
+   // Keep two independent discoveries for every related one while both pools remain.
+   if(!related.length||!general.length)return queue;
+   const mixed:HTMLElement[]=[];while(general.length||related.length){mixed.push(...general.splice(0,2),...related.splice(0,1));}
+   return [...mixed,...old];
+  };
   const chooseSlides=()=>{const state=readState();const matches=allSlides.filter(s=>mood.value==='すべて'||s.dataset.kind===mood.value);const fresh=matches.filter(s=>!(state.feedback?.[s.dataset.entry||'']||[]).some((v:string)=>v==='known'||v==='topic'));return fresh.length?fresh:matches.length?matches:allSlides;};
   const record=()=>{const id=slides[index]?.dataset.entry;if(onScreen&&!document.hidden&&id)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id}}));};
   const duration=()=>slides[index]?.querySelector('.source-video')?35000:slides[index]?.querySelector('.source-gallery')?28000:slides[index]?.querySelector('.source-audio')?18000:Math.max(12000, Math.min(25000, (slides[index]?.querySelector('.station-teaser')?.textContent?.length||0)*120+7000));
@@ -85,7 +100,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const setPaused=(v:boolean)=>{paused=v;last=performance.now();try{localStorage.setItem('curio.station.paused',v?'1':'0');}catch{}renderControls();};
    pause.addEventListener('click',()=>setPaused(!paused));
    root.addEventListener('curio:play',()=>setPaused(true));
-   root.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)setPaused(true);},true);
+   root.addEventListener('play',e=>{if(e.target instanceof HTMLMediaElement)setPaused(true);},true);
    prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
    stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){inside=true;renderControls();}});
    stage.addEventListener('pointerleave',()=>{inside=false;last=performance.now();renderControls();});
