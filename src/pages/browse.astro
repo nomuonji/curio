@@ -50,6 +50,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   document.getElementById('reset-filters')?.addEventListener('click',reset);
   window.addEventListener('pageshow',readUrl);
   readUrl();
+  document.getElementById('browse-results')?.setAttribute('data-ready','yes');
   fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{for(const e of data.items)catalog.set(e.id,[e.title,e.description,e.teaser,e.kind,e.format,...e.tags,e.creator,...e.sources.map(s=>s.title),e.originPost?.summary,...(e.originPost?.branches??[]).flatMap(b=>[b.title,b.note])].filter(Boolean).join(' '));catalogReady=true;filter();}).catch(()=>{if(!catalogReady)count.textContent+=' · 簡易検索';});
  }
 </script>

@@ -61,3 +61,6 @@
 .trail-expansion>.pick-actions{margin:12px 0;gap:10px}
 .trail-expansion>.pick-actions .pick-open:first-child{border:1px solid #b59b61;background:#f5e4b9;padding:0 12px;border-radius:8px;text-decoration:none}
 .trail-expansion>.pick-actions .save-pick{min-width:80px}
+
+/* No all-catalog flash before hydration. No-JS users retain all links. */
+@media(scripting:enabled){#browse-results:not([data-ready=yes])>.reader-card:nth-child(n+25){display:none}}

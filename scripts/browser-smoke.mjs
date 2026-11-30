@@ -87,9 +87,9 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'shelf overflow '+name);
    await page.screenshot({path:'screenshots/'+name+'-shelf.png',fullPage:true});
    await page.goto(base+'/archive/');
-   await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();
-   assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));assert.equal(await page.locator('#browse-results .source-media').count(),0);await page.locator('#more-results').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));await page.reload();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));
-   await page.locator('#query').fill('Jingpo');assert.ok(await page.locator('#more-results').isHidden());await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
+   await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();await page.locator('#browse-results[data-ready=yes]').waitFor();
+   assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));assert.equal(await page.locator('#browse-results .source-media').count(),0);await page.locator('#more-results').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));await page.reload();await page.locator('#browse-results[data-ready=yes]').waitFor();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));
+   await page.locator('#query').fill('Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.ok(await page.locator('#more-results').isHidden());assert.equal(await page.locator('.browse-item:visible').count(),1);
    assert.match(await page.locator('#result-count').innerText(),/1件/);
    await page.reload();assert.equal(await page.locator('#query').inputValue(),'Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    await page.locator('#query').fill('not-a-real-query-000');assert.ok(await page.locator('#no-results').isVisible());
