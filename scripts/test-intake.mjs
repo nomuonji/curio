@@ -18,5 +18,9 @@ try{
  assert.equal(out.items[0].text,'complete original');
  assert.deepEqual(out.items[0].sources,{likes:true,bookmarks:true});
  assert.equal(out.pages.length,2);assert.equal(out.pages[0].nextCursor,'cursor-a');assert.equal(out.rejected,1);
- console.log('Sequential private intake preserves previous pages, best text and owner-selected signals.');
+ await writeFile(join(work,'feedback.json'),JSON.stringify({schemaVersion:1,saved:[],feedback:{a:['more','quality'],b:['topic']},feedbackAt:{a:{more:new Date().toISOString(),quality:'2020-01-01T00:00:00Z'}}}));
+ await writeFile(join(work,'catalog.json'),JSON.stringify({items:[{id:'a',sources:[{url:'https://example.com/a'}],tags:['音']},{id:'b',sources:[{url:'https://example.com/b'}],tags:['音']}]}));
+ run('feedback','feedback.json','catalog.json');const ratings=JSON.parse(await readFile(join(work,'.private/curio/feedback-import.json'),'utf8'));
+ assert.deepEqual(ratings.dated,{recent:1,older:1,unknown:1});assert.equal(ratings.recentByTag['音'].more,1);assert.equal(ratings.recentByTag['音'].quality,0);assert.equal(ratings.byHost['example.com'].topic,1);
+ console.log('Sequential private intake and dated feedback aggregation preserve provenance.');
 }finally{await rm(work,{recursive:true,force:true});}
