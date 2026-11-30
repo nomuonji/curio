@@ -363,5 +363,15 @@
     "from": "pippin-office",
     "to": "neverwash",
     "note": "仕事をするふりのゲームから、洗い物を片付けずに積み続ける日常動作のゲームへ。"
+  },
+  {
+    "from": "comenius-animal-alphabet",
+    "to": "cats-1911",
+    "note": "猫の声を文字につなげた古い教科書と、猫に衣装とセリフを与えた1911年の読本。"
+  },
+  {
+    "from": "comenius-animal-alphabet",
+    "to": "lyrebird-backyard",
+    "note": "文字で鳥の声を表した教材から、複数の鳥をまねるコトドリの実録音へ。"
   }
 ]
