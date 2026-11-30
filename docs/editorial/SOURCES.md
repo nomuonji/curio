@@ -59,3 +59,5 @@
 - 第32段階: [青空文庫・九鬼周造『偶然の産んだ駄洒落』](https://www.aozora.gr.jp/cards/000065/files/4402_12069.html) 全段落と図書カードを確認。別の媒体に広げ [Library of Congressの手紙の紹介](https://blogs.loc.gov/manuscripts/2023/10/of-note-charles-wellington-reeds-civil-war-emoji/) と貝の拡大原画像を目視。原手紙全ページは403、転載条件の確証なしのため画像URLへの導線のみ採用。一般的な駄洒落解説・原図未確認の謎解きは保留。
 
 - 第34段階: 日用品の小さな不便を起点に米国特許の原典へ。1901年の [US672014A](https://patents.google.com/patent/US672014A/en) と1932年の [US1846867A](https://patents.google.com/patent/US1846867A/en) の明細書・原図を比較し採用。1920年の [US1332296A](https://patents.google.com/patent/US1332296A/en) は具体的な櫛付き散髪鋏だが同じ道具の採用過多を避け保留。図面利用方針は[USPTO](https://www.uspto.gov/terms-use-uspto-websites)。
+
+- [NDLイメージバンク](https://www.ndl.go.jp/imagebank) → [付喪神絵巻](https://www.ndl.go.jp/imagebank/theme/tsukumogami) → 京都大学の別模本。個々の切り出し図版を見て採用し、出典・転載条件を明示する。第37段階。

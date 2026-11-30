@@ -202,6 +202,7 @@ try{
      await movie.evaluate(v=>v.pause());await movie.screenshot({path:'screenshots/film-start.png'});
    }
    await page.goto(base+'/p/ango-wind/');assert.ok((await page.locator('.article .source-quote blockquote').innerText()).includes('十三時'));
+   await page.goto(base+'/p/tsukumogami-scroll/');const toolsScroll=page.locator('.article .gallery-image img');assert.equal(await toolsScroll.count(),3);if(process.env.CURIO_MEDIA_CHECK==='1'){await toolsScroll.evaluateAll(async imgs=>{imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});const sizes=await toolsScroll.evaluateAll(imgs=>imgs.map(i=>[i.naturalWidth,i.naturalHeight]));assert.ok(sizes.every(([w,h])=>w>=400&&h>=390),'NDL original images');console.log('NDL original image dimensions '+JSON.stringify(sizes));}
    await page.goto(base+'/p/planet-names/');assert.equal(await page.locator('.article .gallery-image img').count(),1);
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){const img=page.locator('.article .gallery-image img');await img.evaluate(async i=>{i.loading='eager';await i.decode()});assert.ok(await img.evaluate(i=>i.naturalWidth>=600));}
    // Simulate a provider outage; the page must expose the original source, not a dead control alone.
