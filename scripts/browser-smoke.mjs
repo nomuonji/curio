@@ -21,13 +21,15 @@ try{
    await page.evaluate(async()=>{const imgs=[...document.images].filter(i=>!i.hasAttribute('data-external-image'));imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
    assert.equal(await page.locator('img:not([data-external-image])').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
-   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=unai-toys] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=lathe-patterns] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
    // Fake only the clock, not the discovery state: verify timed advancement and pause.
    await page.locator('.station-stage').scrollIntoViewIfNeeded();
    await page.mouse.move(1,1);
    await page.waitForTimeout(150);
+   const beforeHeight=await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height);
    await page.clock.runFor(29000);
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
+   assert.ok(Math.abs(await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height)-beforeHeight)<2,'stable discovery stage');
    await page.locator('[data-pause]').click();await page.clock.runFor(29000);
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    await page.locator('[data-next]').click();assert.equal(await page.locator('[data-position]').innerText(),'3 / '+total);

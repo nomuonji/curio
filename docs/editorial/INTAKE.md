@@ -9,3 +9,5 @@
 `npm run editorial -- intake <page1.json> [page2.json...]` は正規savedエクスポートを非公開で正規化・重複排除。`npm run editorial -- annotate <reviewed-annotations.json>` は人間またはエージェントが実データを読んで作成した多軸注釈を追加（版の上書き不可）。`npm run editorial -- interests` は実注釈を集計して `.private/curio/interest-summary.json` に保存。実データがない状態では自動的な関心分類を装わない。取得範囲は入力ページのみ。My Portal PR #239で既存のX研究MCP認証と所有者設定を共用する変更を作成。追加環境変数は要求しない。既存の認証・所有者検証、saved/timelineの分離を維持。本番反映と実読取は確認してから完了とする。
 
 PR #239はCI合格・mainマージ済み（dab81498c9220344ef2a7a841a8a87c19e863ef9）。本番確認時は旧コミット e3fa8c4 が配信中のため、新コードの実読取は未確認。追加設定をユーザーに求めない。
+
+2026-11-30: PR #239の本番反映とx_saved_posts_listの実読取を確認。既存MCPの接続だけで利用でき、追加環境変数不要。ページ取得・予備分析の詳細は非公開My Portal Context（curio-interest-research）に記録。全件取得、意味分類、画像確認は未完了。公開リポジトリには個人的な件数・分類分布・元投稿を記録しない。

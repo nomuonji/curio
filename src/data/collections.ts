@@ -5,5 +5,7 @@ export const collections=[
  {id:'meiji-design',title:'明治の花火、売り方から見る。',note:'海外の紹介と横浜の原資料を行き来する。',entries:['fireworks-catalogue','yokohama-hirayama','hirayama-day']},
  {id:'sound-play',title:'画面を鳴らしてみる。',note:'録音を素材にする遊びと、指先で音を作る遊び。',entries:['citizen-dj','patatap']},
  {id:'ordinary-adventures',title:'わざわざ普通のことをする。',note:'網戸交換とビジネスホテル。日常の狭い一点を見に行く。',entries:['amido-timeattack','toyoko-first','himeji-signs']},
- {id:'voices-and-sounds',title:'音がデータになる。',note:'録音された風景、鼻歌、言葉。それぞれ違う入口。',entries:['kikoeru-map','create-score','nobetsu','citizen-dj']}
+ {id:'voices-and-sounds',title:'音がデータになる。',note:'録音された風景、鼻歌、言葉。それぞれ違う入口。',entries:['kikoeru-map','create-score','nobetsu','citizen-dj']},
+ {id:'old-playthings',title:'遊ぶために作ったもの。',note:'昔の玩具と機械で描いた模様。',entries:['unai-toys','lathe-patterns','hebocon-2026']},
+ {id:'street-memory',title:'街を記録して残す。',note:'昔の喫茶店地図から、今の街の音へ。',entries:['shinjuku-coffee-1975','kikoeru-map','toyoko-first']}
 ];

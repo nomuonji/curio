@@ -14,7 +14,7 @@ const entries = defineCollection({
     teaser: z.string().max(240).optional(),
     format: z.string().optional(), sourceLabel: z.string().optional(),
     tags: z.array(z.string()).default([]), checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    media: media.optional(), creator: z.string().optional(), language: z.string().optional(), access: z.string().optional(), originalDate: z.string().optional(), verification: z.string().optional(), priority: z.number().int().default(0),
+    media: media.optional(), creator: z.string().optional(), language: z.string().optional(), access: z.string().optional(), originalDate: z.string().optional(), verification: z.string().optional(), priority: z.number().int().default(0), demo: z.object({url:https,label:z.string()}).optional(),
     color: z.enum(['yellow','pink','blue','green','purple','paper']),
     art: z.enum(['book','ice','planet','robot','curtain','laugh','thought','misc']),
     draft: z.boolean().default(true), featured: z.boolean().default(false),

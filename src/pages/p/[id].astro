@@ -20,7 +20,7 @@ const d=entry.data;
  {d.sources[0]&&<div class="article-source"><span>{d.format??'外部情報'} · {new URL(d.sources[0].url).hostname}</span><a class="station-read" href={d.sources[0].url} target="_blank" rel="noopener noreferrer">{d.sourceLabel??'元の情報を見る'} ↗</a></div>}
  {d.media&&<SourceMedia entry={entry}/>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>
- <PickActions entry={entry}/>
+ <PickActions entry={entry}/>{d.verification&&<p class="pick-facts">確認範囲：{d.verification}（{d.checked}）</p>}
  <nav class="article-navigation" aria-label="次に読む">
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
  {next && <a class="article-step" href={entryUrl(next.id)}><span>次の記事 →</span><strong>{next.data.title}</strong></a>}

@@ -20,3 +20,6 @@
 - [DPZ新人賞](https://dailyportalz.jp/kiji/gekkan-shinjinsyo-202611) — 編集者が選んだ個人の原典を辿る。受賞を本人の好みと同一視しない。
 - [きこえる地図](https://map.kikoeru.org/) — 日本の環境音と場所の体験。
 - [The Met / Commons](https://www.metmuseum.org/art/collection/search/65707) — 書誌とファイルの権利だけでなく画像の実内容を検証。
+- [書格](https://www.shuge.org/) — 中国語圏の古典絵画・図録。資料単位で権利確認し、曖昧ならリンクのみ。
+- [山田窓の新宿喫茶店調査](https://dailyportalz.jp/kiji/kissaten300-in-1975) — 古い地図や業界誌を辿る個人調査。
+- [PDRのうなゐの友](https://publicdomainreview.org/collection/unai-no-tomo/) — 実図版を確認し、白紙目録候補から切替。
