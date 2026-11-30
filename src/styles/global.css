@@ -164,3 +164,5 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
 /* Media and two compact discoveries share each editorial row on wide screens. */
 @media(min-width:901px){.home-feed{grid-template-columns:repeat(2,minmax(0,1fr))}.home-feed .has-media,.home-feed .featured-pick{grid-column:1/-1}.home-feed .text-pick{grid-column:span 1}.home-feed .source-quote{max-width:760px;margin-inline:auto}.home-feed .pick-copy{min-width:0}}
 .audio-fallback{font:13px/1.5 system-ui,sans-serif}.audio-fallback a{text-decoration:underline}
+
+.gallery-credit{display:block}.gallery-credit+.gallery-credit{margin-top:3px}.gallery-captions{margin-top:4px}.gallery-captions summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}.gallery-captions .image-credit{margin-top:3px}.station-card .gallery-credit,.station-card .gallery-captions{font-size:10px;line-height:1.5}@media(max-width:640px){.station-card .gallery-image{max-height:140px}}

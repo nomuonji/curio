@@ -4,7 +4,7 @@ const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS 
 const media = z.discriminatedUnion('type',[
  z.object({type:z.literal('gallery'),images:z.array(z.object({url:https,alt:z.string().min(1),credit:z.string().min(1),rights:z.string().min(1),rightsUrl:https.optional(),source:https})).min(1).max(8)}),
  z.object({type:z.literal('youtube'),id:z.string().regex(/^[A-Za-z0-9_-]{11}$/),credit:z.string(),source:https}),
- z.object({type:z.literal('audio'),url:https,credit:z.string().min(1),source:https,rights:z.string().min(1),duration:z.number().positive().optional()}),
+ z.object({type:z.literal('audio'),url:https,credit:z.string().min(1),source:https,rights:z.string().min(1),rightsUrl:https.optional(),duration:z.number().positive().optional()}),
  z.object({type:z.literal('pattern'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('quote'),text:z.string().min(1).max(300),credit:z.string(),source:https,rights:z.string()})
 ]);

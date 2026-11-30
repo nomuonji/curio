@@ -35,3 +35,7 @@
 - [Damiano Tagliaferriの作品一覧](https://icutter.itch.io/) — ゲームジャム作品から、実際のルールや遊び方が具体的に確認できる作品へ。Neverwashを選定。作者の他作品も調査したが、同じ作者への偏りを避ける。
 - [Skullbutton Interactive](https://skullbutton.itch.io/) — 思考実験をゲームにする個人制作者。作品ページにある設計の背景を含めて確認。
 - [Jesse Andersonの実験記録](https://www.jesse-anderson.com/2011/10/a-few-million-monkeys-randomly-recreate-every-work-of-shakespeare/) — 断片のランダム生成から可視化作品へ辿る。作者の数値と独立実測を区別。
+
+- [PANGAEA 研究データ](https://doi.org/10.1594/PANGAEA.339110) — 図鑑の説明ではなく録音データまで遡れる。音声データのCC BY 3.0確認。
+- [Commons コトドリ録音](https://commons.wikimedia.org/wiki/File:Superb_lyrebird_mimicking_Australian_native_birds.ogg) — 個人録音者の記述、日時、ライセンスを確認。
+- [Commons のこぎり音声](https://commons.wikimedia.org/wiki/File:Zaagfragment.ogg) — 楽器カテゴリから短い個人録音に遡る。改変なしでライセンス明示。
