@@ -53,3 +53,5 @@
 - 第28段階: [寺田寅彦『物売りの声』](https://www.aozora.gr.jp/cards/000042/files/2514_9317.html) — 作者一覧から明治の行商人の具体的な声・服装・広告を読む。[歯ブラシ展ギャラリー](https://museumofeverydaylife.org/exhibitions-collections/previous-exhibitions/toothbrush-from-twig-to-bristle-in-all-its-expedient-beauty/photo-gallery-of-the-toothbrush-exhibition) — 独立博物館の展覧会一覧から個別展示物のキャプションへ。写真転載は保留。似たゲームだけを連続採用する案は見送り。
 
 - 第30段階: 『物売りの声』から現代の街の商売音へ。[The Sounds of CDMX](https://pudding.cool/2022/09/cdmx/)を原記事で確認。同メディアの[作者作品一覧](https://pudding.cool/author/russell-samora/)から11月新作[lo-pi radio](https://pudding.cool/projects/lopi/)へ。Flipbookは全編未視聴・不適切な投稿画像の注意があり保留、玉ねぎの切断解析は具体性があるが同媒体の採用過多を避け保留。別経路でMetの魚屋北渓・渡辺省亭の個別作品とPD画像を目視し比較採用。権利不明の音・画面は転載しない。
+
+- NOAA Ocean Exploration: https://oceanexplorer.noaa.gov/multimedia/ （第31段階、探査単位・個別写真へ遡る）。利用条件 https://oceanexplorer.noaa.gov/faqs/ 。個別写真の帰属・例外権利を都度確認し、写真に記載されたNOAA標章は出典表示の一部として原画像を改変しない。旧映像URLは消失例があり個別に確認。
