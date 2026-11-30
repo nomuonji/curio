@@ -7,6 +7,7 @@ const media = z.discriminatedUnion('type',[
  z.object({type:z.literal('youtube'),id:z.string().regex(/^[A-Za-z0-9_-]{11}$/),credit:z.string(),source:https}),
  z.object({type:z.literal('audio'),url:https,localUrl:z.string().regex(/^\/media\/[A-Za-z0-9_-]+\.ogg$/).optional(),credit:z.string().min(1),source:https,rights:z.string().min(1),rightsUrl:https.optional(),duration:z.number().positive().optional()}),
  z.object({type:z.literal('fireflies'),source:z.literal('https://ncase.me/fireflies/'),credit:z.string().min(1),rights:z.string(),rightsUrl:https}),
+ z.object({type:z.literal('mechanism'),model:z.literal('lead-rotation'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('pattern'),source:https,credit:z.string().min(1)}),
  z.object({type:z.literal('quote'),text:z.string().min(1).max(300),credit:z.string(),source:https,rights:z.string()})
 ]);

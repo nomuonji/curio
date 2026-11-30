@@ -1,0 +1,47 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media source-mechanism" data-lead-model data-phase="rest">
+ <div class="mechanism-diagram">
+  <svg viewBox="0 0 320 190" role="img" aria-label="上下の固定ギアと可動ギア、芯の概念断面図">
+   <rect x="0" y="0" width="320" height="190" rx="10" fill="#faf8ed"/>
+   <text x="82" y="17" text-anchor="middle" font-size="11" fill="#514b40">横から見た動き</text>
+   <rect x="27" y="32" width="110" height="16" rx="3" fill="#9aafbf"/>
+   <path d="M32 48l10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8" fill="none" stroke="#506675" stroke-width="2"/>
+   <rect x="27" y="116" width="110" height="16" rx="3" fill="#9aafbf"/>
+   <path d="M32 116l10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8" fill="none" stroke="#506675" stroke-width="2"/>
+   <g data-moving-gear transform="translate(0 9)">
+    <path d="M36 76l10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 12 0v14l-12 0-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8z" fill="#d6a041" stroke="#9f6f23" stroke-width="1.5"/>
+    <rect x="79" y="40" width="6" height="114" fill="#343b42"/><path d="M79 154h6l-3 8z" fill="#343b42"/>
+   </g>
+   <path d="M27 174h110" stroke="#b7a98d" stroke-width="2"/>
+   <text x="142" y="44" font-size="10" fill="#506675">固定</text><text x="142" y="85" font-size="10" fill="#9f6f23">可動</text><text x="142" y="127" font-size="10" fill="#506675">固定</text>
+   <text x="245" y="17" text-anchor="middle" font-size="11" fill="#514b40">芯を上から</text>
+   <circle cx="245" cy="92" r="48" fill="#e3e9ec" stroke="#9aafbf" stroke-width="2"/>
+   <g data-rotor transform="rotate(0 245 92)"><circle cx="245" cy="92" r="32" fill="#d6a041" stroke="#9f6f23" stroke-width="2"/><circle cx="245" cy="92" r="9" fill="#343b42"/><path d="M245 60v19" stroke="#6a4614" stroke-width="5" stroke-linecap="round"/><path d="M245 52l-4 9h8z" fill="#6a4614"/></g>
+   <text x="245" y="157" text-anchor="middle" font-size="11" fill="#514b40">目印の回転を追う</text>
+  </svg>
+ </div>
+ <div class="mechanism-controls">
+  <button type="button" data-lead-step>芯を紙に押す</button><button type="button" data-lead-reset>初めから</button>
+  <span data-lead-count aria-live="polite">0画</span>
+ </div>
+ <p data-lead-explanation>芯を押すと可動ギアが上がり、固定ギアの斜面で少し回ります。</p>
+ <figcaption>説明用の模式模型。角度・歯数・縮尺は実物と異なります。<a href={source} target="_blank" rel="noopener noreferrer">{credit} ↗</a></figcaption>
+</figure>
+<script>
+ for(const model of document.querySelectorAll<HTMLElement>('[data-lead-model]')){
+  const step=model.querySelector<HTMLButtonElement>('[data-lead-step]')!,reset=model.querySelector<HTMLButtonElement>('[data-lead-reset]')!;
+  const gear=model.querySelector<SVGGElement>('[data-moving-gear]')!,rotor=model.querySelector<SVGGElement>('[data-rotor]')!;
+  const count=model.querySelector<HTMLElement>('[data-lead-count]')!,explanation=model.querySelector<HTMLElement>('[data-lead-explanation]')!;
+  let halfSteps=0;
+  const draw=()=>{
+   const pressed=halfSteps%2===1;model.dataset.phase=pressed?'press':'rest';
+   gear.setAttribute('transform','translate(0 '+(pressed?-9:9)+')');
+   rotor.setAttribute('transform','rotate('+((halfSteps*15)%360)+' 245 92)');
+   count.textContent=Math.floor(halfSteps/2)+'画';step.textContent=pressed?'紙から離す':'芯を紙に押す';
+   explanation.textContent=pressed?'上側の固定ギアに噛み合って芯が回りました。離すと下側に戻り、さらに回ります。':halfSteps?'下側でも噛み合い、1画分の回転が完了しました。':'芯を押すと可動ギアが上がり、固定ギアの斜面で少し回ります。';
+  };
+  step.addEventListener('click',()=>{halfSteps++;draw();});reset.addEventListener('click',()=>{halfSteps=0;draw();});
+ }
+</script>
