@@ -1,0 +1,18 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media source-avatar" data-avatar-preview>
+ <div class="avatar-preview"><img src="/media/humation-0-0.svg" width="88" height="88" alt="Humationの手描きパーツで作ったアバター" data-avatar-image/>
+ <div class="avatar-controls"><span>髪型と服を変えてみる</span><button type="button" data-avatar-head>髪型を変える</button><button type="button" data-avatar-body>服を変える</button><button type="button" data-avatar-reset>最初に戻す</button><span data-avatar-state aria-live="polite">髪型1・服1</span></div></div>
+ <figcaption>{credit} · <a href={source} target="_blank" rel="noopener noreferrer">公式の全パーツを試す ↗</a> · <a href="/media/humation-license.txt">MITライセンス</a><br/>公式の素材4種を使ったCurioの簡易組み替え。公式メーカーそのものではありません。</figcaption>
+</figure>
+<script>
+ for(const el of document.querySelectorAll<HTMLElement>('[data-avatar-preview]')){
+  const image=el.querySelector<HTMLImageElement>('[data-avatar-image]')!,state=el.querySelector<HTMLElement>('[data-avatar-state]')!;
+  let head=0,body=0;
+  const draw=()=>{image.src='/media/humation-'+head+'-'+body+'.svg';state.textContent='髪型'+(head+1)+'・服'+(body+1);};
+  el.querySelector('[data-avatar-head]')?.addEventListener('click',()=>{head=1-head;draw()});
+  el.querySelector('[data-avatar-body]')?.addEventListener('click',()=>{body=1-body;draw()});
+  el.querySelector('[data-avatar-reset]')?.addEventListener('click',()=>{head=body=0;draw()});
+ }
+</script>

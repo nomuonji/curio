@@ -2,6 +2,8 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 const https = z.string().url().refine(s=>new URL(s).protocol==='https:', 'HTTPS only');
 const media = z.discriminatedUnion('type',[
+ z.object({type:z.literal('avatar'),source:z.literal('https://humation.app/avatar'),credit:z.string().min(1)}),
+ z.object({type:z.literal('rhythm'),source:z.literal('https://strudel.cc/workshop/getting-started/'),credit:z.string().min(1)}),
  z.object({type:z.literal('gallery'),layout:z.literal('sequence').optional(),images:z.array(z.object({url:https,previewUrl:https.optional(),alt:z.string().min(1),credit:z.string().min(1),rights:z.string().min(1),rightsUrl:https.optional(),source:https,dimensions:z.tuple([z.number().int().positive(),z.number().int().positive()]).optional()})).min(1).max(8)}),
  z.object({type:z.literal('film'),url:https,poster:https,credit:z.string().min(1),rights:z.string().min(1),rightsUrl:https,source:https,duration:z.number().positive()}),
  z.object({type:z.literal('youtube'),id:z.string().regex(/^[A-Za-z0-9_-]{11}$/),credit:z.string(),source:https}),

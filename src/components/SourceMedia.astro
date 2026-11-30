@@ -2,6 +2,8 @@
 import FireflyPreview from './FireflyPreview.astro';
 import PatternPreview from './PatternPreview.astro';
 import LeadRotationPreview from './LeadRotationPreview.astro';
+import AvatarPreview from './AvatarPreview.astro';
+import RhythmPreview from './RhythmPreview.astro';
 const {entry,compact=false,defer=false}=Astro.props;
 const m=entry.data.media;
 const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[JSON.stringify([img.credit,img.rights,img.rightsUrl,img.source]),img])).values()):[];
@@ -22,3 +24,6 @@ const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[J
 {m?.type==='fireflies'&&<FireflyPreview source={m.source} credit={m.credit} rights={m.rights} rightsUrl={m.rightsUrl}/>}
 
 {m?.type==='film'&&<figure class="source-media source-video source-film"><div class="film-frame"><video controls playsinline preload="none" data-film-url={m.url} aria-label={entry.data.title} hidden></video><button type="button" data-play-film aria-label={entry.data.title+'を再生'}><img src={defer?undefined:m.poster} data-deferred-src={defer?m.poster:undefined} alt="" loading="lazy" decoding="async" data-film-poster data-external-image/><span>▶ {Math.round(m.duration)}秒の映画を見る</span></button></div><p class="film-fallback" hidden>動画が始まりませんでした。再生をもう一度試すか、<a href={m.source} target="_blank" rel="noopener noreferrer">原典で見る ↗</a></p><figcaption>{m.credit} · <a href={m.rightsUrl} target="_blank" rel="noopener noreferrer">{m.rights}</a> · <a href={m.source} target="_blank" rel="noopener noreferrer">原典 ↗</a></figcaption></figure>}
+
+{m?.type==='avatar'&&<AvatarPreview source={m.source} credit={m.credit}/>}
+{m?.type==='rhythm'&&<RhythmPreview source={m.source} credit={m.credit}/>}
