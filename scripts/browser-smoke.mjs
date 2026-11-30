@@ -30,13 +30,16 @@ try{
    const game=page.locator('.station-card[data-entry=pippin-office]');assert.equal(await game.locator('.station-links a').first().getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.equal(await game.locator('.station-source-secondary').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/info/');
    // Fake only the clock, not the discovery state: verify timed advancement and pause.
    await page.bringToFront();
-    await page.locator('.station-stage').scrollIntoViewIfNeeded();
+    // CSS smooth scrolling can still be in progress after the external-media screenshots.
+    // Force an immediate viewport position; use the real intersection state and controls.
+    await page.evaluate(()=>{const stage=document.querySelector('.station-stage');const r=stage.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-(innerHeight-r.height)/2),behavior:'instant'});});
     await page.mouse.move(1,1);
-    await page.waitForFunction(()=>document.visibilityState==='visible'&&document.querySelector('[data-status]')?.textContent?.includes('次の話題まで'));
-    // Reset elapsed time using the real controls after screenshots and scrolling.
+    await page.clock.runFor(500);
+    const ready=await page.evaluate(()=>({visibility:document.visibilityState,status:document.querySelector('[data-status]')?.textContent,stageTop:document.querySelector('.station-stage').getBoundingClientRect().top,viewport:innerHeight}));
+    console.log('discovery clock readiness '+JSON.stringify(ready));
+    assert.equal(ready.visibility,'visible');assert.match(ready.status,/次の話題まで/);
     await page.locator('[data-next]').click();await page.locator('[data-prev]').click();
     assert.equal(await page.locator('[data-position]').innerText(),'1 / '+total);
-    await page.waitForFunction(()=>document.querySelector('[data-status]')?.textContent?.includes('次の話題まで'));
     const beforeHeight=await page.locator('.station-stage').evaluate(e=>e.getBoundingClientRect().height);
    assert.ok(beforeHeight<=(name==='mobile'?481:361),'channel height bounded');
    assert.ok(await page.locator('.station-card:visible .station-links').evaluate(e=>e.getBoundingClientRect().bottom<=e.closest('.station-card').getBoundingClientRect().bottom+1),'first work controls fit without internal scroll');
