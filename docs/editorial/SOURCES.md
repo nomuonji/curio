@@ -27,3 +27,7 @@
 - [藤原麻里菜・作品一覧](https://dailyportalz.jp/writer/kijilist/42) — 作者から別作品の完成品を辿る。
 - [The Met Collection](https://www.metmuseum.org/art/collection) — 個別作品ページとPD表示を確認。画像を目視してから採用。
 - [tixy.land](https://tixy.land/) — 小規模インタラクティブ作品、原作者を辿る。
+
+- [オモコロ杯第5回](https://omocoro.jp/kiji/132432/) — 編集者の審査から受賞者の個人ブログへ。選評ではなく原作品を採用。
+- [おにノート](https://oni-gawara.hatenablog.com/) — 観察から仮説・実験・結末までの記録。
+- [Google Creatability: Seeing Music](https://experiments.withgoogle.com/seeing-music) — アクセシビリティと音の可視化。操作可否と制作元の説明を分ける。

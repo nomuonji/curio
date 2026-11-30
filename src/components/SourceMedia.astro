@@ -5,7 +5,7 @@ const m=entry.data.media;
 ---
 {m?.type==='gallery' && <figure class:list={['source-media','source-gallery',compact&&'compact']}>
  <div class="gallery-images">{m.images.map(img=><a class="gallery-image" href={img.url} data-image-source={img.source} target="_blank" rel="noopener noreferrer"><img src={defer?undefined:img.url} data-deferred-src={defer?img.url:undefined} alt={img.alt} loading="lazy" decoding="async" referrerpolicy="no-referrer" data-external-image/><span class="media-fallback" hidden>画像を原典で開く ↗</span></a>)}</div>
- <figcaption>{m.images.map((img,i)=><span class="image-credit">{i+1}. {img.alt} · <a href={img.source} target="_blank" rel="noopener noreferrer">{img.credit}</a> · {img.rights}</span>)}</figcaption>
+ <figcaption>{m.images.map((img,i)=><span class="image-credit">{i+1}. {img.alt} · <a href={img.source} target="_blank" rel="noopener noreferrer">{img.credit}</a> · {img.rightsUrl?<a href={img.rightsUrl} target="_blank" rel="noopener noreferrer">{img.rights}</a>:img.rights}</span>)}</figcaption>
  </figure>}
 {m?.type==='quote' && <figure class="source-media source-quote"><blockquote>{m.text}</blockquote><figcaption><a href={m.source} target="_blank" rel="noopener noreferrer">{m.credit} ↗</a></figcaption></figure>}
 {m?.type==='youtube' && <figure class="source-media source-video"><div class="video-frame" data-video={m.id}><button type="button" data-play-video aria-label={entry.data.title+'を再生'}><span class="play-icon" aria-hidden="true">▶</span><span>ここで動画を見る</span><small>YouTubeのプレイヤーを読み込みます</small></button></div><figcaption>{m.credit} · <a href={m.source} target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></figcaption></figure>}

@@ -11,5 +11,6 @@ export const collections=[
  {id:'unnecessary-devices',title:'作る必要がなかったもの。',note:'カフカをARに、欠席を鏡に。',entries:['kafka-camera','absent-mirror','stick-guitar']},
  {id:'small-shapes',title:'小さな形に詰め込む。',note:'木彫り、旋盤、256個の点。素材も時代も違う。',entries:['netsuke-rats','lathe-patterns','tixy-dots']},
  {id:'ordinary-objects',title:'お菓子の周りで起きたこと。',note:'食べる道具、食べ終わった缶、砂糖の形。',entries:['tongari-cutlery','yokumoku-second-life','konpeito-saikaku']},
- {id:'pre-digital-motion',title:'電気がなくても絵は動く。',note:'光学円盤と旋盤の線から、現代の数式遊びへ。',entries:['phenakistoscope','lathe-patterns','tixy-dots']}
+ {id:'pre-digital-motion',title:'電気がなくても絵は動く。',note:'光学円盤と旋盤の線から、現代の数式遊びへ。',entries:['phenakistoscope','lathe-patterns','tixy-dots']},
+ {id:'obsessive-observation',title:'そこまで見てしまった人たち。',note:'動く見本、濁点、菓子缶。',entries:['vending-bottle','dakuten-graphics','yokumoku-second-life']}
 ];
