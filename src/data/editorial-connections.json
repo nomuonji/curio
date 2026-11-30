@@ -383,5 +383,10 @@
     "from": "brownie-photo-ad",
     "to": "cats-before-internet",
     "note": "家庭用カメラを売った時代から、古い連続写真で動物の瞬間を残した別の資料へ。"
+  },
+  {
+    "from": "double-scoop-shamoji",
+    "to": "auto-salute-hat",
+    "note": "礼儀の動作を道具に肩代わりさせる、別時代の機械仕掛け。"
   }
 ]
