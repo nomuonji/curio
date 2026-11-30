@@ -26,7 +26,7 @@ const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
  <div class="trail-expansion" id={'trail-expansion-'+e.id}>
  <h3 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h3>
  <p class="trail-teaser">{e.data.teaser}</p>
- {e.data.media&&<SourceMedia entry={e}/>}
+ {e.data.media&&<SourceMedia entry={e} compact={true}/>}
  <TrailBranches post={e.data.originPost}/>
  <EditorialConnections entry={e} entries={all}/>
  <PickActions entry={e}/>
