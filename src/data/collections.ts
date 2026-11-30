@@ -20,4 +20,5 @@ export const collections=[
  {id:'moving-lines',title:'線が動きはじめる。',note:'光学円盤、白い線のアニメーション、現代の数式遊び。',entries:['phenakistoscope','fantasmagorie-cohl','tixy-dots']},
  {id:'unhelpful-heroes',title:'うまくいかないのに、話がうまい。',note:'自転車の練習、きのこの会議、博士の言い分。',entries:['souseki-bicycle','yumeno-mushrooms','ango-wind']}
  ,{id:'everyday-oddities',title:'日用品をまじまじと見る。',note:'安全ピン、歯ブラシ、菓子缶。それぞれの物をわざわざ集めた人たち。',entries:['safety-pin-morley','toothbrush-collection','yokumoku-second-life']}
+ ,{id:'words-misbehaving',title:'言葉が勝手にふざける。',note:'哲学者の名前と菓子、手書きの貝、そして文字の見た目。',entries:['kuki-puns','reed-clam-letter','dakuten-graphics']}
 ];
