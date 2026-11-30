@@ -7,13 +7,22 @@ import PickActions from './PickActions.astro';
 const {home=false}=Astro.props;
 const entries=(await getEntries()).filter(e=>!e.data.draft&&e.data.originPost);
 ---
-{entries.length>0&&<section class="post-trails" data-post-trails>
+{entries.length>0&&<section class="post-trails" data-post-trails data-trail-home={home?"yes":"no"}>
  <h1>投稿から、寄り道。</h1>
- <p class="trail-intro">ひとつの投稿から、その先の面白いものへ。新しい記事から。</p>
+ <p class="trail-intro">新しい投稿から、その先の面白いものへ。</p>
+ <div class="trail-player" data-trail-controls hidden>
+  <span data-trail-position aria-live="polite"></span>
+  <button type="button" data-trail-prev aria-label="前の投稿">←</button>
+  <button type="button" data-trail-next aria-label="次の投稿">→</button>
+  <button type="button" data-trail-pause aria-pressed="false">一時停止</button>
+  <button type="button" data-trail-mode aria-pressed="false">一覧で読む</button>
+  <span class="trail-player-status" data-trail-status role="status"></span>
+ </div>
  <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()}>
  <div class="trail-date"><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time></div>
- <OriginPost post={e.data.originPost} eager={i===0}/>
+ <OriginPost post={e.data.originPost} eager={false}/>
  <h3 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h3>
+ <p class="trail-teaser">{e.data.teaser}</p>
  {e.data.media&&<SourceMedia entry={e}/>}
  <TrailBranches post={e.data.originPost}/>
  <PickActions entry={e}/>

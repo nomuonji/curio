@@ -22,6 +22,13 @@ async function checkPublicHome(){
     await page.evaluate(()=>document.fonts.ready);
     const heading=await page.locator('h1').innerText();
     const trail=page.locator('.trail-card').first();await trail.waitFor();const trailTop=await trail.boundingBox();assert.ok(trailTop&&trailTop.y<240,'production post-led article starts too low');assert.equal(await trail.getAttribute('data-trail-entry'),expected.find(e=>e.originPost)?.id);assert.ok(await trail.locator('.trail-branch').count()>=2);assert.equal(await page.locator('input[type=file]').count(),0);
+    const postEntries=expected.filter(e=>e.originPost);
+    assert.equal(await page.locator('.trail-card:visible').count(),1);
+    await page.locator('[data-trail-next]').click();assert.equal(await page.locator('.trail-card:visible').getAttribute('data-trail-entry'),postEntries[1].id);
+    await page.locator('[data-trail-prev]').click();assert.equal(await page.locator('.trail-card:visible').getAttribute('data-trail-entry'),postEntries[0].id);
+    assert.equal(await page.locator('.trail-card iframe[title="Xの元投稿"]').count(),1);
+    await page.locator('[data-trail-mode]').click();assert.deepEqual(await page.locator('.trail-card:visible').evaluateAll(a=>a.map(e=>e.dataset.trailEntry)),postEntries.map(e=>e.id));
+    await page.locator('[data-trail-mode]').click();
     const stage=await page.locator('.station-stage').boundingBox();
     const before=await page.locator('.station-card:visible').getAttribute('data-entry');
     assert.equal(heading,'投稿から、寄り道。');
@@ -34,6 +41,14 @@ async function checkPublicHome(){
     await page.locator('.station-card:visible h3 a').click();
     await page.locator('article[data-current-entry]').waitFor();
     assert.equal(await page.locator('article[data-current-entry]').getAttribute('data-current-entry'),after);
+    const newest=postEntries[0],main=new URL('/',url).origin;
+    await page.goto(main+'/from-posts/');assert.deepEqual(await page.locator('.trail-card:visible').evaluateAll(a=>a.map(e=>e.dataset.trailEntry)),postEntries.map(e=>e.id));
+    await page.goto(main+'/browse/');assert.deepEqual(await page.locator('.browse-item').evaluateAll(a=>a.map(e=>e.dataset.id)),expected.map(e=>e.id));
+    await page.locator('#query').fill(newest.title);await page.waitForFunction(id=>!document.querySelector('.browse-item[data-id="'+id+'"]')?.hidden,newest.id);assert.equal(await page.locator('.browse-item:visible').first().getAttribute('data-id'),newest.id);
+    await page.goto(main+'/shelf/'+encodeURIComponent(newest.kind)+'/');assert.deepEqual(await page.locator('.pick[data-pick]').evaluateAll(a=>a.map(e=>e.dataset.pick)),expected.filter(e=>e.kind===newest.kind).map(e=>e.id));
+    await page.goto(main+newest.path);await page.locator('.article [data-save]').click();await page.goto(main+'/saved/');assert.equal(await page.locator('[data-saved-item="'+newest.id+'"]:visible [data-origin-post]').count(),1);
+    await page.goto(main+'/history/');assert.equal(await page.locator('[data-history-item="'+newest.id+'"]:visible [data-origin-post]').count(),1);
+    console.log(JSON.stringify({productionMatrix:name,stream:true,list:true,browse:true,search:true,shelf:true,saved:true,history:true}));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({productionBrowser:name,heading,trailTop:trailTop.y,stageTop:stage.y,first:before,next:after,detail:true,match:true}));
    }finally{await context.close();}

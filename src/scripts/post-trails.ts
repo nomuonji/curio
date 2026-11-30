@@ -44,7 +44,7 @@ window.addEventListener('message',e=>{
  if(msg.method==='twttr.private.rendered'||msg.method==='twttr.private.results')state(mount,'rendered');
 });
 const observer='IntersectionObserver' in window?new IntersectionObserver(records=>{
- for(const r of records)if(r.isIntersecting){mountFrame(r.target as HTMLElement);observer?.unobserve(r.target);}
+ for(const r of records)if(r.isIntersecting){const mount=r.target as HTMLElement;if(!mount.closest('[hidden]')&&mount.dataset.embedState==='pending')mountFrame(mount);}
 },{rootMargin:'200px'}):null;
 for(const mount of document.querySelectorAll<HTMLElement>('[data-embed-url]')){
  if(mount.dataset.embedEager==='yes'||!observer)mountFrame(mount);else observer.observe(mount);
@@ -62,26 +62,73 @@ if(root){
  const cards=[...list.querySelectorAll<HTMLElement>('[data-trail-entry]')];
  const include=root.querySelector<HTMLInputElement>('[data-trail-include]')!;
  const empty=root.querySelector<HTMLElement>('[data-trail-empty]')!;
+ const controls=root.querySelector<HTMLElement>('[data-trail-controls]')!;
+ const position=root.querySelector<HTMLElement>('[data-trail-position]')!;
+ const next=root.querySelector<HTMLButtonElement>('[data-trail-next]')!;
+ const prev=root.querySelector<HTMLButtonElement>('[data-trail-prev]')!;
+ const pause=root.querySelector<HTMLButtonElement>('[data-trail-pause]')!;
+ const mode=root.querySelector<HTMLButtonElement>('[data-trail-mode]')!;
+ const status=root.querySelector<HTMLElement>('[data-trail-status]')!;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const reader=()=>{try{return JSON.parse(localStorage.getItem('curio.reader.v1')||'{}')}catch{return {}}};
- const update=()=>{
-  const state=reader(),stamp=(c:HTMLElement)=>state.seen?.[c.dataset.trailEntry!]||state.shown?.[c.dataset.trailEntry!]||'';
-  cards.sort((a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||Number(b.dataset.edition)-Number(a.dataset.edition)||Number(!!stamp(a))-Number(!!stamp(b)));
-  let shown=0;
+ let sequential=root.dataset.trailHome==='yes',paused=motion.matches,queue:HTMLElement[]=[],index=0,elapsed=0,last=performance.now();
+ let interacting=false,focused=false,inside=false;
+ try{const stored=localStorage.getItem('curio.trail.mode');if(stored&&root.dataset.trailHome==='yes')sequential=stored==='stream';if(localStorage.getItem('curio.trail.paused')==='1')paused=true;}catch{}
+ const reset=()=>{elapsed=0;last=performance.now();};
+ const stopMedia=(card:HTMLElement)=>{card.querySelectorAll('audio,video').forEach(m=>(m as HTMLMediaElement).pause());for(const frame of card.querySelectorAll<HTMLElement>('[data-video]')){if(!frame.querySelector('iframe'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';frame.replaceChildren(b);}};
+ const unloadEmbed=(mount:HTMLElement)=>{clearTimeout(timers.get(mount));timers.delete(mount);mount.querySelector('iframe')?.remove();mount.dataset.embedState='pending';const s=mount.querySelector<HTMLElement>('.trail-embed-status');if(s){s.hidden=false;s.textContent='Xの投稿を読み込んでいます…';}const retry=mount.parentElement?.querySelector<HTMLButtonElement>('[data-embed-retry]');if(retry)retry.hidden=true;};
+ const duration=()=>Math.max(35000,Math.min(90000,(queue[index]?.textContent?.length||0)*85+12000));
+ const record=()=>{const card=queue[index];if(!card||document.hidden)return;const h=card.querySelector('.trail-post')?.getBoundingClientRect();if(h&&h.top<innerHeight&&h.bottom>0)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id:card.dataset.trailEntry}}));};
+ const render=()=>{
+  const active=queue[index];root.dataset.trailLayout=sequential?'stream':'list';
   for(const card of cards){
-   const excluded=(state.feedback?.[card.dataset.trailEntry!]||[]).some((v:string)=>v==='known'||v==='topic');
-   card.hidden=excluded&&!include.checked;
-   if(!card.hidden)shown++;
+   const hidden=!queue.includes(card)||(sequential&&card!==active);
+   if(hidden&&!card.hidden){stopMedia(card);if(sequential)card.querySelectorAll<HTMLElement>('[data-embed-url]').forEach(unloadEmbed);}
+   card.hidden=hidden;card.inert=hidden;
   }
-  // Avoid detaching already loaded iframes when no order change is necessary.
-  cards.forEach((card,i)=>{if(list.children[i]!==card)list.insertBefore(card,list.children[i]??null);});
-  empty.hidden=shown!==0;
-  const first=cards.find(c=>!c.hidden)?.querySelector<HTMLElement>('[data-embed-url]');
-  if(first)mountFrame(first);
+  if(active){const mount=active.querySelector<HTMLElement>('[data-embed-url]');if(mount&&mount.dataset.embedState!=='failed')mountFrame(mount);}
+  empty.hidden=queue.length>0;position.textContent=sequential?(queue.length?index+1:0)+' / '+queue.length:queue.length+'件';
+  prev.hidden=next.hidden=pause.hidden=!sequential;
+  prev.disabled=index<=0;next.disabled=index>=queue.length-1;
+  mode.textContent=sequential?'一覧で読む':'順に流す';mode.setAttribute('aria-pressed',String(!sequential));
+  pause.textContent=paused?'自動再生':'一時停止';pause.setAttribute('aria-pressed',String(paused));
+  status.textContent=!queue.length?'候補なし':!sequential?'新しい順':index===queue.length-1?'最後の投稿':paused?'停止中':inside||focused||interacting?'操作中は待ちます':'約'+Math.ceil((duration()-elapsed)/1000)+'秒で次へ';
  };
+ const update=(keep=true)=>{
+  const old=keep?queue[index]:undefined,state=reader(),stamp=(c:HTMLElement)=>state.seen?.[c.dataset.trailEntry!]||state.shown?.[c.dataset.trailEntry!]||'';
+  cards.sort((a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||Number(b.dataset.edition)-Number(a.dataset.edition)||Number(!!stamp(a))-Number(!!stamp(b)));
+  queue=cards.filter(c=>include.checked||!(state.feedback?.[c.dataset.trailEntry!]||[]).some((v:string)=>v==='known'||v==='topic'));
+  index=Math.max(0,queue.indexOf(old!));
+  if(!sequential)cards.forEach((card,i)=>{if(list.children[i]!==card)list.insertBefore(card,list.children[i]??null);});
+  reset();render();
+ };
+ const step=(direction:number)=>{const n=index+direction;if(n<0||n>=queue.length)return;index=n;reset();render();record();};
  root.querySelector<HTMLElement>('[data-trail-filter]')!.hidden=false;
- include.addEventListener('change',update);
- root.addEventListener('click',e=>{const t=e.target;if(t instanceof Element&&t.closest('[data-feedback]'))queueMicrotask(update);});
+ controls.hidden=false;
+ // Hidden cards never trigger a third-party load; visible cards load via the existing observer.
+ update(false);
+ include.addEventListener('change',()=>update(false));
+ next.addEventListener('click',()=>step(1));prev.addEventListener('click',()=>step(-1));
+ pause.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('curio.trail.paused',paused?'1':'0');}catch{}reset();render();});
+ mode.addEventListener('click',()=>{sequential=!sequential;try{localStorage.setItem('curio.trail.mode',sequential?'stream':'list');}catch{}update();});
+ root.addEventListener('click',e=>{const t=e.target;if(t instanceof Element&&t.closest('[data-feedback]'))queueMicrotask(()=>update());});
+ root.addEventListener('curio:play',()=>{paused=true;reset();render();});
+ root.addEventListener('play',e=>{if(e.target instanceof HTMLMediaElement){paused=true;reset();render();}},true);
+ list.addEventListener('pointerenter',()=>{inside=true;reset();});list.addEventListener('pointerleave',()=>{inside=false;reset();});
+ list.addEventListener('pointerdown',()=>{interacting=true;reset();});window.addEventListener('pointerup',()=>{interacting=false;reset();});window.addEventListener('pointercancel',()=>{interacting=false;reset();});
+ list.addEventListener('focusin',()=>{focused=true;reset();});list.addEventListener('focusout',e=>{if(!(e.relatedTarget instanceof Node)||!list.contains(e.relatedTarget)){focused=false;reset();}});
  window.addEventListener('storage',e=>{if(e.key==='curio.reader.v1'||e.key===null)update();});
- window.addEventListener('pageshow',update);
- update();
+ window.addEventListener('pageshow',()=>update());
+ motion.addEventListener('change',()=>{if(motion.matches){paused=true;reset();render();}});
+ document.addEventListener('visibilitychange',reset);
+ let recorded='';
+ window.setInterval(()=>{
+  const now=performance.now(),card=queue[index],header=card?.querySelector('.trail-post')?.getBoundingClientRect();
+  const visible=!!header&&header.top<innerHeight&&header.bottom>0&&!document.hidden;
+  const frameActive=card?.contains(document.activeElement)&&document.activeElement instanceof HTMLIFrameElement;
+  if(sequential&&visible&&card?.dataset.trailEntry!==recorded){recorded=card?.dataset.trailEntry||'';record();}
+  if(sequential&&!paused&&visible&&!inside&&!focused&&!interacting&&!frameActive&&index<queue.length-1){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);}
+  last=now;
+  if(sequential&&!paused&&index<queue.length-1)status.textContent=visible&&!inside&&!focused&&!interacting&&!frameActive?'約'+Math.ceil(Math.max(0,duration()-elapsed)/1000)+'秒で次へ':'操作中・画面外では待ちます';
+ },250);
 }

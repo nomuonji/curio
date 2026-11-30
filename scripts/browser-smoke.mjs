@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
+const catalog=JSON.parse(await readFile('dist/catalog.json','utf8')).items;const trails=catalog.filter(e=>e.originPost);const newest=trails[0];
 import assert from 'node:assert/strict';
 const port=4173, base='http://127.0.0.1:'+port;
 const server=spawn('node',['node_modules/astro/astro.js','preview','--host','127.0.0.1','--port',String(port)],{stdio:'inherit'});
@@ -263,17 +264,22 @@ try{
  const tc=await browser.newContext({viewport:{width:390,height:844}});
  try{
   await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.fulfill({contentType:'text/html',body:"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);</script>"}));
-  const p=await tc.newPage();await p.goto(base);const cards=p.locator('.trail-card');assert.ok(await cards.count()>=3);
+  const p=await tc.newPage();await p.clock.install();await p.goto(base);const cards=p.locator('.trail-card');assert.ok(await cards.count()>=3);
   assert.equal(await p.locator('input[type=file]').count(),0);
-  const first=cards.first();assert.equal(await first.getAttribute('data-trail-entry'),'the-fall-real-world');assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
+  const first=cards.first();assert.equal(await first.getAttribute('data-trail-entry'),newest.id);assert.equal(await first.locator('.trail-branch').count(),newest.originPost.branches.length);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
   const id=link.split('/').at(-1);await first.frameLocator('iframe[title="Xの元投稿"]').getByText('Post fixture',{exact:true}).waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card [data-embed-url]')?.dataset.embedState==='rendered');assert.equal(new URL(await first.locator('iframe[title="Xの元投稿"]').getAttribute('src')).searchParams.get('id'),id);assert.equal(await first.locator('iframe[title="Xの元投稿"]').evaluate(e=>e.style.height),'160px');
-  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),'the-fall-real-world');assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
+  await p.locator('[data-trail-next]').click();assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),trails[1].id);
+  await p.locator('[data-trail-prev]').click();assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),newest.id);
+  await p.mouse.move(0,0);await p.clock.runFor(95000);assert.notEqual(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),newest.id);
+  await p.locator('[data-trail-pause]').click();const pausedId=await p.locator('.trail-card:visible').getAttribute('data-trail-entry');await p.clock.runFor(95000);assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),pausedId);
+  await p.locator('[data-trail-mode]').click();assert.equal(await p.locator('.trail-card:visible').count(),trails.length);
+  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
-  await p.evaluate(()=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{'the-fall-real-world':'2026-11-30T07:00:00Z'},feedback:{'the-fall-real-world':['known']}})));await p.reload();assert.ok(await p.locator('[data-trail-entry=the-fall-real-world]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),'the-fall-real-world');
+  await p.evaluate(id=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{[id]:'2026-11-30T07:00:00Z'},feedback:{[id]:['known']}})),newest.id);await p.reload();assert.ok(await p.locator('[data-trail-entry="'+newest.id+'"]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),newest.id);
   // Network failure is distinct from a successful widget, and the retry must actually load a replacement.
   await tc.unroute('https://platform.twitter.com/embed/Tweet.html?*');await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.abort('failed'));
-  await p.goto(base+'/p/the-fall-real-world/');const mount=p.locator('.article [data-embed-url]');await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='failed');assert.ok(await p.locator('.article .trail-original').isVisible());assert.ok(await p.locator('.article [data-embed-retry]').isVisible());
+  await p.goto(base+newest.path);const mount=p.locator('.article [data-embed-url]');await p.clock.runFor(16000);await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='failed');assert.ok(await p.locator('.article .trail-original').isVisible());assert.ok(await p.locator('.article [data-embed-retry]').isVisible());
   await tc.unroute('https://platform.twitter.com/embed/Tweet.html?*');await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.fulfill({contentType:'text/html',body:"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);</script>"}));
   await p.locator('.article [data-embed-retry]').click();await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='rendered');assert.ok(await p.locator('.article [data-embed-retry]').isHidden());
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
