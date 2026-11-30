@@ -80,7 +80,7 @@ if(root){
  const duration=()=>Math.max(35000,Math.min(90000,(queue[index]?.textContent?.length||0)*85+12000));
  const record=()=>{const card=queue[index];if(!card||document.hidden)return;const h=card.querySelector('.trail-post')?.getBoundingClientRect();if(h&&h.top<innerHeight&&h.bottom>0)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id:card.dataset.trailEntry}}));};
  const render=()=>{
-  const active=queue[index];root.dataset.trailMode=sequential?'stream':'list';
+  const active=queue[index];root.dataset.trailLayout=sequential?'stream':'list';
   for(const card of cards){
    const hidden=!queue.includes(card)||(sequential&&card!==active);
    if(hidden&&!card.hidden){stopMedia(card);if(sequential)card.querySelectorAll<HTMLElement>('[data-embed-url]').forEach(unloadEmbed);}
