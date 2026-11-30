@@ -39,7 +39,12 @@ document.addEventListener('click',e=>{
  const entry=t.closest<HTMLElement>('[data-pick],[data-entry]');if(entry&&t.closest('a'))mark(entry.dataset.pick||entry.dataset.entry!);
 });
 document.querySelectorAll<HTMLImageElement>('[data-external-image]').forEach(img=>{const fail=()=>{img.hidden=true;const parent=img.parentElement as HTMLAnchorElement|null;const fallback=parent?.querySelector<HTMLElement>('.media-fallback');if(parent?.dataset.imageSource)parent.href=parent.dataset.imageSource;if(fallback)fallback.hidden=false;};img.addEventListener('error',fail);if(img.hasAttribute('src')&&img.complete&&!img.naturalWidth)fail();});
-document.querySelectorAll<HTMLAudioElement>('.source-audio audio').forEach(audio=>audio.addEventListener('error',()=>{const fallback=audio.parentElement?.querySelector<HTMLElement>('.audio-fallback');if(fallback)fallback.hidden=false;}));
+document.querySelectorAll<HTMLAudioElement>('.source-audio audio').forEach(audio=>{
+ const fallback=audio.parentElement?.querySelector<HTMLElement>('.audio-fallback');
+ const fail=()=>{if(fallback)fallback.hidden=false;};
+ audio.addEventListener('error',fail);if(audio.error)fail();
+ audio.addEventListener('playing',()=>{if(fallback)fallback.hidden=true;document.querySelectorAll<HTMLAudioElement>('.source-audio audio').forEach(other=>{if(other!==audio)other.pause();});});
+});
 document.querySelector('[data-export]')?.addEventListener('click',()=>{const data=new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download='curio-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 document.addEventListener('curio:shown',e=>{const id=(e as CustomEvent).detail?.id;if(typeof id==='string'){state.shown[id]=new Date().toISOString();persist();}});
 const currentEntry=document.querySelector<HTMLElement>('[data-current-entry]')?.dataset.currentEntry;if(currentEntry)mark(currentEntry);

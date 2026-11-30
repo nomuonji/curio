@@ -10,6 +10,8 @@ const kinds=[...new Map(entries.map(e=>[e.data.kind,{label:e.data.kind,color:ton
 const draftOnly=entries.length===0||entries.every(e=>e.data.draft);
 // Media and brief items alternate rather than making a wall of one format.
 const visual=diverseEntries(entries.filter(e=>e.data.media));
+// Start the magazine with a different work from the on-air opener, without changing the channel order.
+if(visual.length>1&&visual[0].id===diverseEntries(entries)[0]?.id)visual.splice(1,0,visual.shift()!);
 const brief=diverseEntries(entries.filter(e=>!e.data.media));
 const front=[];while(front.length<18&&(visual.length||brief.length)){if(visual.length)front.push(visual.shift());for(let i=0;i<2&&brief.length&&front.length<18;i++)front.push(brief.shift());}
 const archive=[...visual,...brief];

@@ -13,6 +13,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run verify:catalog
+        id: catalog
       - run: node scripts/test-intake.mjs
       - run: npm run editorial -- inventory
       - name: Manual requested external link audit
@@ -25,7 +26,7 @@ jobs:
         env:
           CURIO_MEDIA_CHECK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]') && '1' || '0' }}
       - name: Verify public catalog for this requested edit
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live]')
+        if: always() && !cancelled() && steps.catalog.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live]')
         continue-on-error: true
         run: node scripts/verify-live.mjs
       - name: Enforce manual external link audit result

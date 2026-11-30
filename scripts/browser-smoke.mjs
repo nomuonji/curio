@@ -17,6 +17,7 @@ try{
    assert.equal(await page.locator('h1').innerText(),'なんか気になる。');
    const total=await page.locator('.station-card').count();assert.ok(total>=2);assert.ok(await page.locator('.pick').count()>=2);
    const urls=await page.locator('.station-card h3 a').evaluateAll(els=>els.map(e=>e.href));
+   assert.notEqual(await page.locator('.home-feed .pick').first().getAttribute('data-pick'),await page.locator('.station-card:visible').getAttribute('data-entry'),'magazine and channel should not open with the same work');
    const deferred=page.locator('.station-card[data-entry=netsuke-rats] img[data-deferred-src]');assert.equal(await deferred.count(),3);assert.equal(await deferred.first().getAttribute('src'),null);
    const kinds=await page.locator('.station-card').evaluateAll(cards=>cards.slice(1,6).map(c=>c.dataset.kind));assert.equal(new Set(kinds).size,kinds.length);
    const shelves=await page.locator('.chips a').evaluateAll(els=>els.map(e=>e.href));
@@ -76,6 +77,14 @@ try{
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   // Simulate a provider outage; the page must expose the original source, not a dead control alone.
+   await page.route('**/Zaagfragment.ogg',route=>route.abort('failed'));
+   await page.goto(base+'/p/singing-saw/');
+   const failedAudio=page.locator('.article .source-audio audio').first();
+   await failedAudio.evaluate(a=>a.play().catch(()=>{}));
+   const fallback=page.locator('.article .audio-fallback');await fallback.waitFor({state:'visible'});
+   assert.ok((await fallback.locator('a').getAttribute('href')).includes('commons.wikimedia.org/wiki/File:'));
+   await page.unroute('**/Zaagfragment.ogg');
    // External playback is verified only for explicitly requested editorial audits.
    if(name==='desktop'&&process.env.CURIO_MEDIA_CHECK==='1'){
      const mediaFailures=[];
