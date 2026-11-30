@@ -11,7 +11,7 @@ tags: ["宇宙","地名","雑学"]
 draft: false
 featured: false
 sources: [{"title":"USGSの地名データベースを見る","url":"https://planetarynames.wr.usgs.gov/Feature/14655"},{"title":"カッシーニのレーダー画像（切り出し）","url":"https://commons.wikimedia.org/wiki/File:PIA17655_Jingpo_Lacus_crop.jpg"}]
-media: {"type":"gallery","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/6/6d/PIA17655_Jingpo_Lacus_crop.jpg","alt":"カッシーニ探査機が観測したJingpo Lacusの不規則な岸。青と黒は液体の領域を表す着色レーダー画像。","credit":"NASA/JPL-Caltech/ASI/USGS（PIA17655の切り出し）","rights":"NASA画像・Commons PD-USGov表記","rightsUrl":"https://www.jpl.nasa.gov/jpl-image-use-policy/","source":"https://commons.wikimedia.org/wiki/File:PIA17655_Jingpo_Lacus_crop.jpg"}]}
+media: {"type":"gallery","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/6/6d/PIA17655_Jingpo_Lacus_crop.jpg","alt":"カッシーニ探査機が観測したJingpo Lacusの不規則な岸。青と黒は液体の領域を表す着色レーダー画像。","credit":"NASA/JPL-Caltech/ASI/USGS（PIA17655の切り出し）","rights":"NASA画像・Commons PD-USGov表記","rightsUrl":"https://www.jpl.nasa.gov/jpl-image-use-policy/","source":"https://commons.wikimedia.org/wiki/File:PIA17655_Jingpo_Lacus_crop.jpg","previewUrl":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/PIA17655_Jingpo_Lacus_crop.jpg/960px-PIA17655_Jingpo_Lacus_crop.jpg"}]}
 creator: "USGS / IAU"
 language: "英語"
 access: "無料公開資料"
