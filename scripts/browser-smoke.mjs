@@ -37,7 +37,7 @@ try{
    assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
    await page.locator('[data-next]').click();assert.equal(await page.locator('[data-position]').innerText(),'3 / '+total);
    await page.locator('[data-prev]').click();assert.equal(await page.locator('[data-position]').innerText(),'2 / '+total);
-   await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');assert.notEqual(await page.locator('[data-position]').innerText(),'1 / '+total);await page.locator('#station-mood').selectOption('笑いたい');assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('#station-mood').selectOption('すべて');
+   const shownBefore=await page.locator('.station-card:visible').getAttribute('data-entry');await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),shownBefore);await page.locator('#station-mood').selectOption('笑いたい');assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('#station-mood').selectOption('すべて');
    const current=page.locator('.station-card:visible');const knownId=await current.getAttribute('data-entry');await current.locator('[data-feedback=known]').click();assert.equal(await current.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.locator('[data-next]').click();assert.notEqual(await current.getAttribute('data-entry'),knownId);await page.locator('[data-prev]').click();assert.notEqual(await current.getAttribute('data-entry'),knownId);await page.reload();assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),knownId);
    await page.locator('#station-mood').selectOption('眺めたい');for(let i=0;i<total&&await page.locator('.station-card:visible').getAttribute('data-entry')!=='netsuke-rats';i++)await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),'netsuke-rats');assert.ok((await page.locator('.station-card:visible img').first().getAttribute('src')).startsWith('https://'));
    const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('[data-feedback-panel] summary').click();await saved.locator('[data-feedback=known]').click();assert.equal(await saved.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=known]').getAttribute('aria-pressed'),'true');await page.goto(base);
@@ -77,6 +77,23 @@ try{
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
    await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   // A session with two nonadjacent unshown items must consume both before repeats.
+   const ids=urls.map(u=>new URL(u).pathname.slice(3,-1));
+   const fresh=[ids[2],ids[7]];
+   await page.goto(base);
+   await page.evaluate(({ids,fresh})=>{const shown=Object.fromEntries(ids.filter(id=>!fresh.includes(id)).map(id=>[id,'2020-01-01T00:00:00Z']));localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown}));localStorage.setItem('curio.station.paused','1');},{ids,fresh});
+   await page.reload();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[0]);
+   await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[1]);
+   await page.locator('[data-prev]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[0]);
+   // Two tabs loaded before the first write must preserve both saves.
+   const tab=await page.context().newPage();await tab.goto(urls[2]);
+   await page.goto(urls[7]);
+   const first=page.locator('[data-save][data-save="'+ids[7]+'"]').first();const second=tab.locator('[data-save][data-save="'+ids[2]+'"]').first();
+   await first.click();await second.click();
+   await page.goto(base+'/saved/');
+   const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));
+   assert.ok(savedIds.includes(ids[2])&&savedIds.includes(ids[7]),'cross-tab saves preserved');
+   await tab.close();
    // Verify real one- and two-image layouts, including narrow viewports.
    for(const [id,count] of [['terada-phonograph',1],['auto-salute-hat',2]]){
     await page.goto(base+'/p/'+id+'/');

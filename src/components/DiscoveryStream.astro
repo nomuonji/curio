@@ -41,7 +41,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   let index=0,elapsed=0,last=performance.now(),onScreen=false,inside=false,focused=false;
   const readerKey='curio.reader.v1';
   const readState=()=>{try{return JSON.parse(localStorage.getItem(readerKey)||'{}');}catch{return {};}};
-  const shown=()=>readState().shown||{};
+  const orderedQueue=()=>{const state=readState();const stamp=(s:HTMLElement)=>{const id=s.dataset.entry||'';return state.shown?.[id]||state.seen?.[id]||'';};return chooseSlides().sort((a,b)=>stamp(a).localeCompare(stamp(b)));};
   const chooseSlides=()=>{const state=readState();const matches=allSlides.filter(s=>mood.value==='すべて'||s.dataset.kind===mood.value);const fresh=matches.filter(s=>!(state.feedback?.[s.dataset.entry||'']||[]).some((v:string)=>v==='known'||v==='topic'));return fresh.length?fresh:matches.length?matches:allSlides;};
   const record=()=>{const id=slides[index]?.dataset.entry;if(onScreen&&!document.hidden&&id)root.dispatchEvent(new CustomEvent('curio:shown',{bubbles:true,detail:{id}}));};
   const duration=()=>slides[index]?.querySelector('.source-video')?35000:slides[index]?.querySelector('.source-gallery')?28000:slides[index]?.querySelector('.source-audio')?18000:Math.max(12000, Math.min(25000, (slides[index]?.querySelector('.station-teaser')?.textContent?.length||0)*120+7000));
@@ -61,7 +61,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    const old=slides[index];const eligible=chooseSlides();const candidates=new Set(eligible);const previous=slides;
    let target=old;for(let i=1;i<=previous.length;i++){const candidate=previous[(index+direction*i+previous.length)%previous.length];if(candidates.has(candidate)){target=candidate;break;}}
    // If the previous queue contains no remaining eligible item, start with the new queue.
-   show(Math.max(0,eligible.indexOf(target)),eligible);
+   const queue=[...previous.filter(s=>candidates.has(s)),...eligible.filter(s=>!previous.includes(s))];
+   show(Math.max(0,queue.indexOf(target)),queue);
   };
   const renderControls=()=>{
    pause.textContent=paused?'自動再生':'一時停止';pause.setAttribute('aria-pressed',String(paused));
@@ -70,8 +71,8 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
   if(slides.length>1){
    root.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>el.hidden=false);
    renderControls();
-   const prior=shown();slides=chooseSlides();const first=slides.findIndex(s=>!prior[s.dataset.entry||'']);if(first>=0)show(first);else if(slides.length>1){const oldest=slides.reduce((best,s,i)=>(prior[s.dataset.entry||'']||'')<(prior[slides[best].dataset.entry||'']||'')?i:best,0);show(oldest);}else show(0);
-   mood.addEventListener('change',()=>{const old=slides[index];old?.querySelectorAll('audio').forEach(a=>a.pause());const iframe=old?.querySelector('iframe');if(iframe){const wrapper=iframe.parentElement!;const b=document.createElement('button');b.type='button';b.setAttribute('data-play-video','');b.textContent='▶ 動画を再生';wrapper.replaceChildren(b);}slides=chooseSlides();const past=shown();const nextIndex=slides.findIndex(s=>!past[s.dataset.entry||'']);show(nextIndex>=0?nextIndex:0);});
+   show(0,orderedQueue());
+   mood.addEventListener('change',()=>show(0,orderedQueue()));
    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();record();renderControls();},{threshold:[0,.3]});
    observer.observe(stage);
    const loop=(now:number)=>{
