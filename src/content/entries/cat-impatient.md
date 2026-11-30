@@ -16,6 +16,7 @@ media: {"type":"audio","url":"https://upload.wikimedia.org/wikipedia/commons/c/c
 sources: [{"title":"GettingOutImpatient.ogg","url":"https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg"}]
 date: "2026-11-29"
 checked: "2026-11-29"
+language: "鳴き声の録音（原典の説明は英語）"
 draft: false
 ---
 
