@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({headless:true});
  await mkdir('screenshots',{recursive:true});
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
-   const page=await browser.newPage({viewport:{width,height}});
+   const context=await browser.newContext({viewport:{width,height}});const page=await context.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
@@ -136,7 +136,7 @@ try{
      assert.deepEqual(mediaFailures,[],'external audio playback');
    }
    assert.deepEqual(errors,[]);
-   await page.close();
+   await context.close();
    console.log(name+' passed: images, navigation, viewport, articles, shelves, random');
  }
 }finally{await browser?.close();server.kill();}
