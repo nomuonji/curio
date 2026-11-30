@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir,rename,unlink} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {makeDiscoveryQueue} from './lib/editorial-queue.mjs';
+import {learningActions,evaluateFollowup,buildReviewPacket,validateReviewReceipt} from './lib/evidence-loop.mjs';
 const dir=resolve('.private/curio');
 const key=(raw)=>{const u=new URL(raw);assert.equal(u.protocol,'https:','HTTPS required');assert.ok(!u.username&&!u.password,'Credentials forbidden');u.hash='';for(const k of [...u.searchParams.keys()])if(k.startsWith('utm_')||['fbclid','gclid'].includes(k))u.searchParams.delete(k);u.searchParams.sort();return u.href.replace(/\/$/,'');};
 const write=async(name,value)=>{await mkdir(dir,{recursive:true,mode:0o700});const target=resolve(dir,name),tmp=target+'.'+process.pid+'.tmp';try{await writeFile(tmp,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'});await rename(tmp,target);}finally{await unlink(tmp).catch(()=>{});}};
@@ -53,7 +54,13 @@ if(cmd==='inventory'){
  plan.privateInputs.dataQuality=queue.dataQuality;plan.privateInputs.contextRevision=queue.contextRevision;
  plan.pendingOrigins=queue.origins.map(o=>({...o,status:o.state}));
  plan.candidateReview=queue.candidates;
- plan.learning={...queue.learning,recentByTag:feedback?.recentByTag??{}};
+ const actionHistory=await loadPrivate('learning-actions.json',{});
+ const actions=learningActions({catalog:rows,feedback,prior:actionHistory});
+ for(const a of actions)actionHistory[a.id]=a;
+ if(actions.length)await write('learning-actions.json',actionHistory);
+ const links=await loadPrivate('learning-followups.json',{});
+ const outcomes=Object.values(links).map(l=>{const a=actionHistory[l.actionId],target=rows.find(e=>e.id===l.targetId);return a&&target?{...evaluateFollowup(a,target,feedback),rationale:l.rationale}:null;}).filter(Boolean);
+ plan.learning={...queue.learning,recentByTag:feedback?.recentByTag??{},actions,outcomes,actionState:actions.length?'explicit-evidence-available':'no-current-explicit-feedback'};
  await write('run-plan.json',plan);console.log(JSON.stringify({output:'.private/curio/run-plan.json',mode:'manual',publicInventory:plan.publicInventory},null,2));
  }else if(cmd==='review-run'){
  // Private handoff of a real manual review. A record cannot establish that its claims are true.
@@ -78,4 +85,30 @@ if(cmd==='inventory'){
  const records=await loadPrivate('review-runs.json',{});assert.ok(!Object.hasOwn(records,r.id),'Run ID already exists; use new ID for a follow-up');
  records[r.id]={...r,recordedAt:new Date().toISOString(),catalogMatched:[...new Set(published)]};
  await write('review-runs.json',records);console.log(JSON.stringify({output:'.private/curio/review-runs.json',candidateCount:r.candidates.length,catalogMatched:published.length}));
-}else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback | plan | review-run');
+}else if(cmd==='review-packet'){
+ const [id,editor,catalogPath='dist/catalog.json']=args;assert.match(id??'',/^[a-z0-9-]+$/);assert.ok(editor?.trim(),'Editor identity required');
+ const catalog=await read(catalogPath),entry=catalog.items.find(e=>e.id===id);assert.ok(entry,'Published article required');
+ const markdown=await readFile(resolve('src/content/entries',id+'.md'),'utf8');
+ const packet=buildReviewPacket(entry,markdown);
+ const records=await loadPrivate('review-packets.json',{});
+ const existing=records[packet.packetDigest];assert.ok(!existing||existing.editor===editor,'Packet already registered to another editor');
+ records[packet.packetDigest]=existing??{entryId:id,editor,createdAt:new Date().toISOString()};
+ const filename='review-packet-'+id+'-'+packet.packetDigest.slice(0,16)+'.json';await write(filename,packet);await write('review-packets.json',records);
+ console.log(JSON.stringify({output:'.private/curio/'+filename,packetDigest:packet.packetDigest,entryId:id}));
+}else if(cmd==='review-result'){
+ const [file,catalogPath='dist/catalog.json']=args;assert.ok(file,'Provide actual external review JSON');const response=await read(file);
+ const records=await loadPrivate('review-packets.json',{});const manifest=records[response.packetDigest];assert.ok(manifest,'Unknown review packet');
+ const catalog=await read(catalogPath),entry=catalog.items.find(e=>e.id===manifest.entryId);assert.ok(entry,'Article not in current public catalog');
+ const markdown=await readFile(resolve('src/content/entries',manifest.entryId+'.md'),'utf8');const packet=buildReviewPacket(entry,markdown);
+ const receipt=validateReviewReceipt(packet,manifest,response);
+ const prior=await loadPrivate('external-review-receipts.json',{});assert.ok(!Object.hasOwn(prior,packet.packetDigest),'Review already recorded for this revision');
+ prior[packet.packetDigest]=receipt;await write('external-review-receipts.json',prior);console.log(JSON.stringify({entryId:receipt.entryId,verdict:receipt.verdict,provenanceStatus:receipt.provenanceStatus}));
+}else if(cmd==='learn-link'){
+ const [actionId,targetId,rationale,catalogPath='dist/catalog.json']=args;assert.ok(rationale?.trim(),'Explain how the action changed actual exploration');
+ const actions=await loadPrivate('learning-actions.json',{}),action=actions[actionId];assert.ok(action,'Unknown recorded learning action');
+ const catalog=await read(catalogPath),target=catalog.items.find(e=>e.id===targetId);assert.ok(target,'Published follow-up required');
+ const feedback=await loadPrivate('feedback-import.json',null);assert.ok(learningActions({catalog:catalog.items,feedback,prior:actions}).some(a=>a.id===actionId),'Source rating withdrawn or no longer recent; replan before linking');
+ const result=evaluateFollowup(action,target,feedback);
+ const links=await loadPrivate('learning-followups.json',{}),id=actionId+':'+targetId;assert.ok(!Object.hasOwn(links,id),'Follow-up already linked');
+ links[id]={actionId,targetId,rationale,recordedAt:new Date().toISOString()};await write('learning-followups.json',links);console.log(JSON.stringify(result));
+}else throw Error('Commands: inventory | intake | annotate | interests | candidate | feedback | plan | review-run | review-packet | review-result | learn-link');
