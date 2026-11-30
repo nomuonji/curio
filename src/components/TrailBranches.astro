@@ -1,4 +1,6 @@
 ---
-const {post}=Astro.props;
+const {post,compact=false}=Astro.props;
+const SectionHeading=compact?'h3':'h2';
+const BranchHeading=compact?'h4':'h3';
 ---
-<section class="trail-branches"><h4>ここから広がったもの</h4>{post.branches.map((b,i)=><article class="trail-branch"><span class="trail-label">{String(i+1).padStart(2,'0')}</span><h5>{b.title}</h5><p>{b.note}</p><a href={b.url} target="_blank" rel="noopener noreferrer">{b.action} ↗</a></article>)}</section>
+<section class:list={['trail-branches',compact&&'trail-branches-compact']}><SectionHeading class="trail-branches-heading">ここから広がったもの</SectionHeading>{post.branches.map((b,i)=><article class="trail-branch"><span class="trail-label">{String(i+1).padStart(2,'0')}</span><BranchHeading class="trail-branch-title">{b.title}</BranchHeading><p>{b.note}</p><a href={b.url} target="_blank" rel="noopener noreferrer">{b.action} ↗</a></article>)}</section>

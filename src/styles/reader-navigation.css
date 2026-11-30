@@ -47,3 +47,20 @@
 @media(max-width:345px){.mast{flex-wrap:wrap;gap:0;padding-top:5px}.mast nav{width:100%;margin:0;justify-content:space-between;gap:4px;font-size:12px}.mast .logo{font-size:28px}}
 
 .archive-explore{border-top:1px solid var(--reader-border);padding-top:8px}.archive-explore summary{cursor:pointer;min-height:44px;display:list-item}.archive-explore summary h2{display:inline;font-size:20px;margin:0}.archive-explore .collection-grid{margin:12px 0}
+
+.reader-shelf-filter{margin:8px 0 14px;color:var(--reader-muted);font:13px/1.5 var(--reader-body)}
+.reader-shelf-filter summary{cursor:pointer;min-height:44px;align-content:center}
+.reader-shelf-filter .browse-shelves{margin:5px 0 14px}
+.reader-more{display:flex;justify-content:center;margin:12px 0 32px}
+.reader-more button{border:1px solid var(--reader-border);background:var(--reader-surface);padding:10px 22px;border-radius:var(--reader-radius);min-height:44px;color:var(--ink);font-weight:700}
+.reader-more button[hidden]{display:none}
+.trail-branches .trail-branches-heading{font:700 15px/1.5 var(--reader-body);margin:0 0 10px}
+.trail-branches .trail-branch-title{font:700 17px/1.4 var(--reader-body);margin:3px 0 5px}
+.trail-branches-compact .trail-branch:not(:first-of-type){background:transparent;border:0;border-top:1px solid var(--reader-border);border-radius:0;padding:10px 0;margin:0}
+.trail-branch a,.trail-card .pick-open,.trail-card .save-pick,.article .pick-open,.article .save-pick{display:inline-flex;align-items:center;min-height:44px}
+.trail-expansion>.pick-actions{margin:12px 0;gap:10px}
+.trail-expansion>.pick-actions .pick-open:first-child{border:1px solid #b59b61;background:#f5e4b9;padding:0 12px;border-radius:8px;text-decoration:none}
+.trail-expansion>.pick-actions .save-pick{min-width:80px}
+
+/* No all-catalog flash before hydration. No-JS users retain all links. */
+@media(scripting:enabled){#browse-results:not([data-ready=yes])>.reader-card:nth-child(n+25){display:none}}
