@@ -7,6 +7,7 @@ import AvatarPreview from './AvatarPreview.astro';
 import MonkeyPreview from './MonkeyPreview.astro';
 import RhythmPreview from './RhythmPreview.astro';
 import MapgenPreview from './MapgenPreview.astro';
+import DopaPreview from './DopaPreview.astro';
 const {entry,compact=false,defer=false}=Astro.props;
 const m=entry.data.media;
 const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[JSON.stringify([img.credit,img.rights,img.rightsUrl,img.source]),img])).values()):[];
@@ -34,3 +35,5 @@ const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[J
 {m?.type==='monkey'&&<MonkeyPreview source={m.source} credit={m.credit}/>}
 
 {m?.type==='mapgen4'&&<MapgenPreview source={m.source} credit={m.credit}/>}
+
+{m?.type==='dopa'&&<DopaPreview source={m.source} credit={m.credit}/>}

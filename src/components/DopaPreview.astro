@@ -1,0 +1,30 @@
+---
+const {source,credit}=Astro.props;
+---
+<figure class="source-media dopa-preview" data-dopa-preview>
+ <p>正解するたびににぎやかになる公式ゲーム。設定の「自動でプレイを見る」なら、解かなくても演出を見られます。音量・動きの強さはゲーム内で調整できます。</p>
+ <button type="button" data-dopa-open>ここで公式ゲームを開く</button>
+ <div data-dopa-body hidden>
+  <button type="button" data-dopa-close>ゲームを閉じる</button>
+  <div data-dopa-host></div>
+  <p>表示できない場合や大きな画面で遊びたい場合は、下の公式サイトへ。</p>
+ </div>
+ <figcaption>{credit} · <a href={source} target="_blank" rel="noopener noreferrer">作者の公式ゲーム ↗</a> · クリック後に別サイトを読み込みます。記録は外部サイト側のブラウザ内保存に従います。</figcaption>
+</figure>
+<style>
+.dopa-preview{padding:12px;background:#f8e5d6;color:#3c302b;font:14px/1.6 system-ui,sans-serif;min-width:0}.dopa-preview p{margin:0 0 8px}.dopa-preview button{font:inherit;font-weight:700;border:1px solid #a98170;background:#fffdf7;border-radius:8px;padding:9px 12px;min-height:44px;color:#3c302b}.dopa-preview [data-dopa-body]{margin-top:6px}.dopa-preview [hidden]{display:none}.dopa-preview [data-dopa-host]{margin:8px 0;width:100%;min-width:0}.dopa-preview [data-dopa-host] :global(iframe){display:block;width:100%;height:720px;border:0;border-radius:6px;background:white}@media(max-width:640px){.dopa-preview [data-dopa-host] :global(iframe){height:680px}}
+</style>
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('[data-dopa-preview]')){
+ const open=root.querySelector<HTMLButtonElement>('[data-dopa-open]')!,close=root.querySelector<HTMLButtonElement>('[data-dopa-close]')!,body=root.querySelector<HTMLElement>('[data-dopa-body]')!,host=root.querySelector<HTMLElement>('[data-dopa-host]')!;
+ const clear=()=>{host.replaceChildren();body.hidden=true;open.hidden=false;};
+ open.addEventListener('click',()=>{
+  if(host.querySelector('iframe'))return;
+  const frame=document.createElement('iframe');frame.title='ドパドリル公式ゲーム';frame.src='https://dopa-drill.tanosix.com/';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.referrerPolicy='no-referrer';frame.setAttribute('allow','geolocation none; camera none; microphone none');
+  body.hidden=false;open.hidden=true;host.append(frame);root.dispatchEvent(new CustomEvent('curio:play',{bubbles:true}));close.focus({preventScroll:true});
+ });
+ close.addEventListener('click',()=>{clear();open.focus({preventScroll:true});});
+ root.closest('.trail-card')?.addEventListener('curio:stop',clear);
+}
+</script>
