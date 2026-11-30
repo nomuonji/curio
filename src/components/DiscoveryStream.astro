@@ -94,10 +94,19 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    show(0,orderedQueue());
    mood.addEventListener('change',()=>show(0,orderedQueue()));
    include.addEventListener('change',()=>show(0,orderedQueue()));
-   const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting&&entry.intersectionRatio>=0.3;last=performance.now();record();renderControls();},{threshold:[0,.3]});
-   observer.observe(stage);
+   // IntersectionObserver delivery can lag after a scroll, tab restore, or screenshot.
+   // Reuse the existing 250ms clock to reconcile the actual viewport, without another timer.
+   const refreshViewport=(now:number)=>{
+    const r=stage.getBoundingClientRect(),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+    const visibleWidth=Math.max(0,Math.min(r.right,w)-Math.max(r.left,0));
+    const visibleHeight=Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));
+    const visible=!stage.hidden&&!document.hidden&&r.width>0&&r.height>0&&visibleWidth*visibleHeight>=r.width*r.height*.3;
+    if(visible!==onScreen){onScreen=visible;last=now;record();renderControls();}
+   };
+   refreshViewport(performance.now());
    stage.addEventListener('scroll',()=>{last=performance.now();elapsed=0;},true);
    const loop=(now:number)=>{
+    refreshViewport(now);
     if(!paused&&slides.length>1&&onScreen&&!document.hidden&&!interacting&&!focused){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);progress.style.width=Math.min(100,elapsed/duration()*100)+'%';renderControls();}
     last=now;
    };
@@ -114,7 +123,7 @@ const teaser = (entry) => entry.data.teaser || entry.body?.split(/\n\s*\n/).map(
    window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);window.addEventListener('blur',release);
    stage.addEventListener('focusin',()=>{focused=true;renderControls();});
    stage.addEventListener('focusout',e=>{if(!(e.relatedTarget instanceof Node)||!stage.contains(e.relatedTarget)){focused=false;last=performance.now();renderControls();}});
-   document.addEventListener('visibilitychange',()=>{last=performance.now();record();renderControls();});
+   document.addEventListener('visibilitychange',()=>{last=performance.now();refreshViewport(last);record();renderControls();});
    motion.addEventListener('change',()=>{if(motion.matches){paused=true;renderControls();}});
   }
  }
