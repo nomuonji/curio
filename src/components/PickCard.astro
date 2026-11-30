@@ -1,5 +1,7 @@
 ---
 import SourceMedia from './SourceMedia.astro';
+import OriginPost from './OriginPost.astro';
+import TrailBranches from './TrailBranches.astro';
 import PickActions from './PickActions.astro';
 import {tone,entryUrl} from '../lib/entries';
 const {entry}=Astro.props;
@@ -8,8 +10,10 @@ const host=target?new URL(target.url).hostname.replace(/^www\./,''):'';
 ---
 <article class:list={['pick',tone(d.art,d.color),d.media?'has-media':'text-pick',d.featured&&'featured-pick']} data-pick={entry.id} data-kind={d.kind}>
  <div class="pick-copy"><div class="pick-meta"><span class="pill">{d.kind}</span><span>{d.format??'メモ'}</span>{host&&<span class="pick-host">{host}</span>}</div>
+ {d.originPost&&<OriginPost post={d.originPost}/>}
  {d.media?.type==='gallery'&&<SourceMedia entry={entry}/>}<h3><a href={entryUrl(entry.id)}>{d.title}</a></h3>{d.media&&d.media.type!=='gallery'&&<SourceMedia entry={entry}/>}<p>{d.teaser??d.description}</p>
  {(d.creator||d.access||d.language||d.originalDate)&&<div class="pick-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</div>}
+ {d.originPost&&<TrailBranches post={d.originPost}/>}
  <PickActions entry={entry}/>{d.verification&&<details class="verification"><summary>確認範囲</summary>{d.verification} · {d.checked}</details>}
  </div>
 </article>

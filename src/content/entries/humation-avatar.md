@@ -14,6 +14,7 @@ originPost: {"url":"https://x.com/ysk_en/status/2022970230457483585","summary":"
 verification: "元投稿は保存済み本文を確認。現在のX描画未確認。公式アプリ紹介・日本語開発者向け文書を読解。メーカーおよびKeshin2Dの実操作は未実施。HumationとKeshin2Dの互換性は未確認。"
 sources: [{"title":"Humation公式アプリ紹介","url":"https://apps.humation.app/humation"},{"title":"Humation Avatar Maker","url":"https://humation.app/avatar"},{"title":"Humation Docs","url":"https://docs.humation.app/ja"},{"title":"Keshin2D","url":"https://rotejin.github.io/Keshin2D/"}]
 demo: {"url":"https://humation.app/avatar","label":"手描きアバターを作る"}
+edition: 41
 date: "2026-11-30"
 checked: "2026-11-30"
 draft: false
