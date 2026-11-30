@@ -14,6 +14,7 @@ originPost: {"url":"https://x.com/old_pgmrs_will/status/2007837854584709361","su
 verification: "元投稿は保存本文を確認。公式の現時点のX描画未確認。Strudel公式入門の説明・コード例・作品例を読解。演奏・試聴は未実施。"
 sources: [{"title":"Strudel公式入門","url":"https://strudel.cc/workshop/getting-started/"},{"title":"Strudel REPL","url":"https://strudel.cc/"},{"title":"lo-pi radio","url":"https://pudding.cool/projects/lopi/"}]
 demo: {"url":"https://strudel.cc/","label":"コードで演奏する"}
+edition: 41
 date: "2026-11-30"
 checked: "2026-11-30"
 draft: false

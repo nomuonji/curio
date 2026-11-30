@@ -2,18 +2,25 @@
 import {getEntries,entryUrl} from '../lib/entries';
 import OriginPost from './OriginPost.astro';
 import TrailBranches from './TrailBranches.astro';
+import SourceMedia from './SourceMedia.astro';
+import PickActions from './PickActions.astro';
 const {home=false}=Astro.props;
-const all=(await getEntries()).filter(e=>!e.data.draft&&e.data.originPost);
-const entries=home?all.slice(0,3):all;
+const entries=(await getEntries()).filter(e=>!e.data.draft&&e.data.originPost);
 ---
 {entries.length>0&&<section class="post-trails" data-post-trails>
  <h1>投稿から、寄り道。</h1>
- <p class="trail-intro">ひとつの投稿から、その先の面白いものへ。</p>
- <div data-trail-list>{entries.map(e=><article class="trail-card" data-trail-entry={e.id}>
+ <p class="trail-intro">ひとつの投稿から、その先の面白いものへ。新しい記事から。</p>
+ <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()}>
+ <div class="trail-date"><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time></div>
+ <OriginPost post={e.data.originPost} eager={i===0}/>
  <h3 class="trail-heading"><a href={entryUrl(e.id)}>{e.data.title}</a></h3>
- <OriginPost post={e.data.originPost}/>
+ {e.data.media&&<SourceMedia entry={e}/>}
  <TrailBranches post={e.data.originPost}/>
+ <PickActions entry={e}/>
  <a class="trail-manage" href={entryUrl(e.id)}>記事と出典を読む ↗</a>
  </article>)}</div>
- {home&&<a class="trail-manage" href="/from-posts/">投稿から広がった記事をすべて見る ↗</a>}
+ <p class="empty" data-trail-empty hidden>新しい候補はすべて除外されています。</p>
+ <label class="trail-include" hidden data-trail-filter><input type="checkbox" data-trail-include/> 除外した記事も見る</label>
+ {home&&<a class="trail-manage" href="/from-posts/">投稿から広がった記事の一覧 ↗</a>}
 </section>}
+<script>import '../scripts/post-trails';</script>

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import OriginPost from '../components/OriginPost.astro';
+import TrailBranches from '../components/TrailBranches.astro';
 import { getEntries, entryUrl, shelfUrl } from '../lib/entries';
-const entries=(await getEntries()).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+const entries=await getEntries();
 const kinds=[...new Set(entries.map(e=>e.data.kind))];
 ---
 <Base title="記事一覧 | curio" noindex={entries.length===0||entries.every(e=>e.data.draft)}>
@@ -14,7 +16,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   <div class="search-category"><label for="category">カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
- <div class="archive-list" id="browse-results">{entries.map(entry=><article class="browse-item" data-kind={entry.data.kind} data-id={entry.id} data-pick={entry.id}><div class="pick-meta"><span class="pill">{entry.data.kind}</span><span>{entry.data.format}</span></div><h3><a class="pick-detail" href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p>{entry.data.description}</p><div class="archive-actions"><a class="pick-open" href={entry.data.demo?.url??entry.data.sources[0]?.url??entryUrl(entry.id)} target="_blank" rel="noopener noreferrer">{entry.data.demo?.label??entry.data.sourceLabel??'元の情報を見る'} ↗</a><button type="button" class="save-pick" data-save={entry.id} hidden aria-pressed="false">☆ 保存</button></div></article>)}</div>
+ <div class="archive-list" id="browse-results">{entries.map(entry=><article class="browse-item" data-kind={entry.data.kind} data-id={entry.id} data-pick={entry.id}><div class="pick-meta"><span class="pill">{entry.data.kind}</span><span>{entry.data.format}</span></div><h3><a class="pick-detail" href={entryUrl(entry.id)}>{entry.data.title}</a></h3><p>{entry.data.description}</p>{entry.data.originPost&&<><OriginPost post={entry.data.originPost}/><TrailBranches post={entry.data.originPost}/></>}<div class="archive-actions"><a class="pick-open" href={entry.data.demo?.url??entry.data.sources[0]?.url??entryUrl(entry.id)} target="_blank" rel="noopener noreferrer">{entry.data.demo?.label??entry.data.sourceLabel??'元の情報を見る'} ↗</a><button type="button" class="save-pick" data-save={entry.id} hidden aria-pressed="false">☆ 保存</button></div></article>)}</div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
 </Base>
 <script>
@@ -46,6 +48,6 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
   document.getElementById('reset-filters')?.addEventListener('click',reset);
   window.addEventListener('pageshow',readUrl);
   readUrl();
-  fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{for(const e of data.items)catalog.set(e.id,[e.title,e.description,e.teaser,e.kind,e.format,...e.tags,e.creator,...e.sources.map(s=>s.title)].filter(Boolean).join(' '));catalogReady=true;filter();}).catch(()=>{if(!catalogReady)count.textContent+=' · 簡易検索';});
+  fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{for(const e of data.items)catalog.set(e.id,[e.title,e.description,e.teaser,e.kind,e.format,...e.tags,e.creator,...e.sources.map(s=>s.title),e.originPost?.summary,...(e.originPost?.branches??[]).flatMap(b=>[b.title,b.note])].filter(Boolean).join(' '));catalogReady=true;filter();}).catch(()=>{if(!catalogReady)count.textContent+=' · 簡易検索';});
  }
 </script>

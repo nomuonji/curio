@@ -12,7 +12,7 @@ try{
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
    const context=await browser.newContext({viewport:{width,height}});const page=await context.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await context.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
+   await context.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.fulfill({contentType:'text/html',body:"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);</script>"}));
    await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'投稿から、寄り道。');
@@ -262,14 +262,20 @@ try{
  // A clean browser must see published editorial content, without importing or storing a personal dataset.
  const tc=await browser.newContext({viewport:{width:390,height:844}});
  try{
-  await tc.route('https://platform.twitter.com/widgets.js',route=>route.fulfill({contentType:'application/javascript',body:"window.twttr={ready:f=>f(window.twttr),widgets:{createTweet:async(id,host)=>{const el=document.createElement('div');el.textContent='Post fixture '+id;host.append(el);return el;}}};"}));
+  await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.fulfill({contentType:'text/html',body:"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);</script>"}));
   const p=await tc.newPage();await p.goto(base);const cards=p.locator('.trail-card');assert.ok(await cards.count()>=3);
   assert.equal(await p.locator('input[type=file]').count(),0);
-  const first=cards.first();assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
-  const id=link.split('/').at(-1);await first.frameLocator('iframe').locator('#post').getByText('Post fixture '+id).waitFor();
-  await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
+  const first=cards.first();assert.equal(await first.getAttribute('data-trail-entry'),'the-fall-real-world');assert.equal(await first.locator('.trail-branch').count(),3);const link=await first.locator('.trail-original').getAttribute('href');assert.match(link,/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
+  const id=link.split('/').at(-1);await first.frameLocator('iframe[title="Xの元投稿"]').getByText('Post fixture',{exact:true}).waitFor();await p.waitForFunction(()=>document.querySelector('.trail-card [data-embed-url]')?.dataset.embedState==='rendered');assert.equal(new URL(await first.locator('iframe[title="Xの元投稿"]').getAttribute('src')).searchParams.get('id'),id);assert.equal(await first.locator('iframe[title="Xの元投稿"]').evaluate(e=>e.style.height),'160px');
+  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),'the-fall-real-world');assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),3);
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
+  await p.evaluate(()=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{'the-fall-real-world':'2026-11-30T07:00:00Z'},feedback:{'the-fall-real-world':['known']}})));await p.reload();assert.ok(await p.locator('[data-trail-entry=the-fall-real-world]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),'the-fall-real-world');
+  // Network failure is distinct from a successful widget, and the retry must actually load a replacement.
+  await tc.unroute('https://platform.twitter.com/embed/Tweet.html?*');await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.abort('failed'));
+  await p.goto(base+'/p/the-fall-real-world/');const mount=p.locator('.article [data-embed-url]');await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='failed');assert.ok(await p.locator('.article .trail-original').isVisible());assert.ok(await p.locator('.article [data-embed-retry]').isVisible());
+  await tc.unroute('https://platform.twitter.com/embed/Tweet.html?*');await tc.route('https://platform.twitter.com/embed/Tweet.html?*',route=>route.fulfill({contentType:'text/html',body:"<!doctype html><article data-testid='tweetText'>Post fixture</article><script>const origin=new URL(location.href).searchParams.get('origin');parent.postMessage({'twttr.embed':{method:'twttr.private.resize',params:[{height:160}]}},origin);parent.postMessage({'twttr.embed':{method:'twttr.private.rendered'}},origin);</script>"}));
+  await p.locator('.article [data-embed-retry]').click();await p.waitForFunction(()=>document.querySelector('.article [data-embed-url]')?.dataset.embedState==='rendered');assert.ok(await p.locator('.article [data-embed-retry]').isHidden());
   console.log('published post-led articles, original embed integration, editorial branches, fresh browser passed');
  }finally{await tc.close();}
 }finally{await browser?.close();server.kill();}

@@ -5,7 +5,12 @@ export async function getEntries() {
  const primary=new Map<string,string>();
  for(const e of items){if(e.data.draft)continue;const source=e.data.sources[0];if(!source)throw new Error('Missing primary source: '+e.id);const url=new URL(source.url);url.hash='';for(const k of [...url.searchParams.keys()])if(k.startsWith('utm_')||k==='fbclid')url.searchParams.delete(k);url.searchParams.sort();const key=url.href.replace(/\/$/,'');const prior=primary.get(key);if(prior)throw new Error('Duplicate primary source: '+prior+' / '+e.id);primary.set(key,e.id);}
  const rank = (id: string) => { const i = issueOrder.indexOf(id); return i < 0 ? 999 : i; };
- return items.sort((a,b) => b.data.priority-a.data.priority || Number(b.data.featured)-Number(a.data.featured) || b.data.date.getTime()-a.data.date.getTime() || rank(a.id)-rank(b.id) || a.id.localeCompare(b.id));
+ return items.sort((a,b) => b.data.date.getTime()-a.data.date.getTime() || b.data.edition-a.data.edition || b.data.priority-a.data.priority || Number(b.data.featured)-Number(a.data.featured) || rank(a.id)-rank(b.id) || a.id.localeCompare(b.id));
+}
+// Older works remain a separate rediscovery experience.
+export function archiveEntries<T extends {id:string;data:{originPost?:unknown;priority:number;featured:boolean;date:Date}}>(entries:T[]):T[]{
+ const rank=(id:string)=>{const i=issueOrder.indexOf(id);return i<0?999:i;};
+ return entries.filter(e=>!e.data.originPost).sort((a,b)=>b.data.priority-a.data.priority||Number(b.data.featured)-Number(a.data.featured)||b.data.date.getTime()-a.data.date.getTime()||rank(a.id)-rank(b.id)||a.id.localeCompare(b.id));
 }
 export const tone = (_art: string, color: string) => color;
 export const entryUrl = (id: string) => '/p/'+id+'/';

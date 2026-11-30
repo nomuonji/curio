@@ -21,7 +21,7 @@ async function checkPublicHome(){
     await page.locator('[data-next]').waitFor({state:'visible',timeout:10000});
     await page.evaluate(()=>document.fonts.ready);
     const heading=await page.locator('h1').innerText();
-    const trail=page.locator('.trail-card').first();await trail.waitFor();const trailTop=await trail.boundingBox();assert.ok(trailTop&&trailTop.y<240,'production post-led article starts too low');assert.equal(await trail.locator('.trail-branch').count(),3);assert.equal(await page.locator('input[type=file]').count(),0);
+    const trail=page.locator('.trail-card').first();await trail.waitFor();const trailTop=await trail.boundingBox();assert.ok(trailTop&&trailTop.y<240,'production post-led article starts too low');assert.equal(await trail.getAttribute('data-trail-entry'),expected.find(e=>e.originPost)?.id);assert.ok(await trail.locator('.trail-branch').count()>=2);assert.equal(await page.locator('input[type=file]').count(),0);
     const stage=await page.locator('.station-stage').boundingBox();
     const before=await page.locator('.station-card:visible').getAttribute('data-entry');
     assert.equal(heading,'投稿から、寄り道。');
