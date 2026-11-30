@@ -1,4 +1,5 @@
 ---
+import FireflyPreview from './FireflyPreview.astro';
 import PatternPreview from './PatternPreview.astro';
 const {entry,compact=false,defer=false}=Astro.props;
 const m=entry.data.media;
@@ -14,3 +15,5 @@ const galleryCredits=m?.type==='gallery'?Array.from(new Map(m.images.map(img=>[J
 {m?.type==='audio'&&<figure class="source-media source-audio"><div class="audio-note">音声 · {m.duration?m.duration+'秒':'録音'}</div><audio controls preload="none" src={m.localUrl??m.url} aria-label={entry.data.title}/><p class="audio-fallback" hidden>この環境では音声を読み込めません。<a href={m.source} target="_blank" rel="noopener noreferrer">原典で聴く ↗</a></p><figcaption>{m.credit} · {m.rightsUrl?<a href={m.rightsUrl} target="_blank" rel="noopener noreferrer">{m.rights}</a>:m.rights} · <a href={m.source} target="_blank" rel="noopener noreferrer">出典 ↗</a></figcaption></figure>}
 
 {m?.type==='pattern'&&<PatternPreview source={m.source} credit={m.credit}/>}
+
+{m?.type==='fireflies'&&<FireflyPreview source={m.source} credit={m.credit} rights={m.rights} rightsUrl={m.rightsUrl}/>}

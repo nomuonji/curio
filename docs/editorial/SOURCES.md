@@ -42,3 +42,6 @@
 
 - [寺田寅彦の作品一覧](https://www.aozora.gr.jp/index_pages/person42.html) — 観測表のある随筆から、別作品『蓄音機』に移動し、同時代の写真資料を探索。
 - [US Patent 556248](https://patents.google.com/patent/US556248A/en) — 特許紹介ではなく明細書と2枚の原図まで確認。実機の存在は推定しない。
+
+- [Nicky Case作品一覧](https://ncase.me/projects/) → [Fireflies](https://ncase.me/fireflies/) → [作者実装](https://github.com/ncase/fireflies)。CC0を確認し近傍時計更新を小型Canvasへ移植、音源や画像は移植しない。tixyはライセンス不明のため原コード転載なし。
+- [Museum of Everyday Life](https://museumofeverydaylife.org/exhibitions-collections/previous-exhibitions) → 安全ピン展 → Morleyの1920年随筆 → Walter Huntの1849年特許・Commons原図。展覧会写真は権利未確認のため転載しない。

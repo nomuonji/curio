@@ -15,5 +15,6 @@ export const collections=[
  {id:'obsessive-observation',title:'そこまで見てしまった人たち。',note:'動く見本、濁点、菓子缶。',entries:['vending-bottle','dakuten-graphics','yokumoku-second-life']},
  {id:'pointless-labour',title:'仕事を増やすために作ったゲーム。',note:'皿洗いの先送りと、ランダムに文学を書く仕事。',entries:['neverwash','infinite-monkeys-game','million-monkeys-data']},
  {id:'unlikely-singers',title:'歌うはずのなかったもの。',note:'氷山の振動、鳥のものまね、楽器になったのこぎり。',entries:['singing-iceberg','lyrebird-backyard','singing-saw']},
- {id:'mechanical-manners',title:'わざわざ機械でやる。',note:'帽子で挨拶する機械、弦を仕込んだ棒、昔の音を聞く道具。',entries:['auto-salute-hat','stick-guitar','terada-phonograph']}
+ {id:'mechanical-manners',title:'わざわざ機械でやる。',note:'帽子で挨拶する機械、弦を仕込んだ棒、昔の音を聞く道具。',entries:['auto-salute-hat','stick-guitar','terada-phonograph']},
+ {id:'small-things-big-patterns',title:'小さいものが大きな話になる。',note:'蛍の光、一本の安全ピン、街の電車。単純なものから意外な全体が見えてくる。',entries:['fireflies-case','safety-pin-morley','terada-tram']}
 ];
