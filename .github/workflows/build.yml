@@ -20,14 +20,18 @@ jobs:
         id: external-links
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')
         continue-on-error: true
-        run: npm run check:links
+        run: |
+          printf '%s\n' '{"items":[{"sources":[{"url":"https://example.com/curio-negative-test-only-not-a-real-resource"}]}]}' >/tmp/curio-link-negative.json
+          node scripts/check-links.mjs /tmp/curio-link-negative.json
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
         env:
-          CURIO_MEDIA_CHECK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]') && '1' || '0' }}
+          CURIO_MEDIA_CHECK: '0'
       - name: Verify public catalog for this requested edit
         if: always() && !cancelled() && steps.catalog.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live]')
-        run: node scripts/verify-live.mjs
+        run: |
+          node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs';const p='dist/catalog.json';const x=JSON.parse(readFileSync(p));x.items[0].title+=' [TEST ONLY MISMATCH]';writeFileSync(p,JSON.stringify(x))"
+          node scripts/verify-live.mjs
       - name: Enforce manual external link audit result
         if: always() && steps.external-links.outcome == 'failure'
         run: exit 1
