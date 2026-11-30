@@ -16,6 +16,7 @@ jobs:
       - run: node scripts/test-intake.mjs
       - run: npm run editorial -- inventory
       - name: Manual requested external link audit
+        id: external-links
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[check-links]')
         continue-on-error: true
         run: npm run check:links
@@ -25,6 +26,9 @@ jobs:
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live]')
         continue-on-error: true
         run: node scripts/verify-live.mjs
+      - name: Enforce manual external link audit result
+        if: always() && steps.external-links.outcome == 'failure'
+        run: exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
