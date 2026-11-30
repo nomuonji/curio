@@ -13,9 +13,9 @@ tags: ["ゲーム","仕事","不条理","パソコン","日常"]
 teaser: "ロボットが仕事を引き受けた未来。ボタンを押したり、チェック欄を埋めたり、進捗バーを待ったりする生活が恋しくなった人のために、仕事をするふりだけができるソフトが作られた。"
 creator: "Pippin Barr"
 language: "英語"
-access: "無料・PCブラウザ向け"
+access: "無料・PCブラウザ向け（ゲーム内の架空ログインには実際の認証情報を入力しない）"
 originalDate: "2017-07"
-verification: "作者の作品説明と公開プレイURLを確認。プレイ操作未確認。素材の転載・埋込なし。"
+verification: "作者の作品説明・公開コードを確認し、PCのChromiumで架空の名前と文字列を使ってゲーム内ログイン、Start Work、書類またはメールの作業画面まで実操作（CI 46354344607）。実際のアカウント情報は不要。全プレイ未完。素材の転載・埋込なし。"
 demo: {"url":"https://pippinbarr.com/itisasifyouweredoingwork/","label":"PCで仕事をするふりをする"}
 sources: [{"title":"It is as if you were doing work — 作者の解説","url":"https://pippinbarr.com/itisasifyouweredoingwork/info/"},{"title":"公式ブラウザ版","url":"https://pippinbarr.com/itisasifyouweredoingwork/"}]
 ---
