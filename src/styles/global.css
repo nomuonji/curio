@@ -224,3 +224,7 @@ footer{display:flex;align-items:center;gap:20px;min-height:72px;border-top:1px d
  .station-card .station-facts{margin-bottom:5px}
  .station-card .station-copy{align-self:start}
 }
+
+/* Preserve the reading order and measured aspect ratios of sequential source plates. */
+.article .gallery-images[data-gallery-layout="sequence"]{grid-template-columns:1fr;align-items:start;gap:12px}
+.article .gallery-images[data-gallery-layout="sequence"] .gallery-image{width:100%;max-width:var(--image-width,100%);aspect-ratio:var(--image-ratio,3/4);justify-self:center;max-height:none}
