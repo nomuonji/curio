@@ -458,5 +458,30 @@
     "from": "time-shaped-neighborhood",
     "to": "shinjuku-coffee-1975",
     "note": "道路の到達圏という現代の地図から、かつての喫茶店を位置で探す地図へ。"
+  },
+  {
+    "from": "peanuts-in-cola",
+    "to": "murakami-stage-worlds",
+    "note": "エッセイで知った飲食習慣と、小説から別の媒体への展開。"
+  },
+  {
+    "from": "sabotius-parody",
+    "to": "dopa-drill",
+    "note": "無料ブラウザゲームの二つの遊び方。"
+  },
+  {
+    "from": "kant-first-question",
+    "to": "einstein-tagore-conversation",
+    "note": "人間の認識と外部世界という問いを異なる時代の原典で読む。"
+  },
+  {
+    "from": "dostoevsky-time-after-reprieve",
+    "to": "creative-illness-reading",
+    "note": "個人的な書簡と文学上の表現の変換を比べる。"
+  },
+  {
+    "from": "cloud-pass-ride",
+    "to": "paint-a-watershed",
+    "note": "景色を走る作品から、地形を描く作品へ。"
   }
 ]
