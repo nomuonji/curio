@@ -83,6 +83,20 @@
     "duration": "2027年7月3〜10日",
     "cost": "料金区分あり。該当額・渡航宿泊費は要確認。",
     "status": "event",
+    "videos": [
+      {
+        "id": "aLjgoDF5_kw",
+        "title": "ブルノ大会（2025年）",
+        "sourceUrl": "https://www.youtube.com/watch?v=aLjgoDF5_kw",
+        "credit": "UEAviva公式チャンネル。過去大会の記録で、メルボルン2027の映像ではありません。"
+      },
+      {
+        "id": "xm4qTLcXKc4",
+        "title": "アルーシャ大会（2024年）",
+        "sourceUrl": "https://www.youtube.com/watch?v=xm4qTLcXKc4",
+        "credit": "UEAviva公式チャンネル。過去大会の記録で、メルボルン2027の映像ではありません。"
+      }
+    ],
     "sources": [
       {
         "label": "公式案内",
@@ -155,6 +169,16 @@
     "duration": "8週間",
     "cost": "施設・基礎資材は無償。給付・渡航・宿泊なし。",
     "status": "research",
+    "image": {
+      "src": "/media/world/risograph.webp",
+      "alt": "色刷りの紙を送り出すリソグラフ印刷機",
+      "credit": "Photo “Risograph printing” by Quinn Daedal (quinn.anya), CC BY-SA 2.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Risograph_printing.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "リソグラフ印刷の技法例。RisoLABの施設写真ではありません。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 495,
+      "height": 660
+    },
     "sources": [
       {
         "label": "公式案内",
@@ -203,6 +227,14 @@
     "duration": "1冊から試作。委託の精算期間は別。",
     "cost": "委託は売価の20%が店手数料。印刷等の費用は要確認。",
     "status": "open",
+    "videos": [
+      {
+        "id": "CrMn6oVI0Q0",
+        "title": "What is a zine? A short film about zines and Sticky Institute",
+        "sourceUrl": "https://www.youtube.com/watch?v=CrMn6oVI0Q0",
+        "credit": "監督 Kellie Palatino · Sticky Institute公式チャンネル"
+      }
+    ],
     "sources": [
       {
         "label": "工房と営業時間",
