@@ -218,5 +218,257 @@
       "kind": "sales",
       "detail": "完売時に精算。約6カ月〜1年が目安で、売れ残りがある場合の精算には残部の引き取りか寄付が必要。海外への返送は不可。売上保証なし。"
     }
+  },
+  {
+    "id": "maniana-theme-park",
+    "name": "マニアな合同会社・嘘のテーマパーク",
+    "country": "日本・東京",
+    "category": "culture",
+    "headline": "街の違和感を遊びに変えるイベント会社",
+    "scene": "浅草・日本橋で架空の解説を楽しむ街歩きを事業化した会社。池袋のナンジャタウンでは施設内の糸電話や表示などの違和感を探す有料イベントを企画制作。施設側の発表では異変探しシリーズ累計1万人以上の参加。",
+    "idea": "まず異変手帳を買って体験し、参加者の遊び方、現場の仕掛け、会場との共同事業を観察する。自分の街で同様の体験を作る場合も、施設の許可と安全を前提に別企画として設計する。",
+    "entry": "2027年4月4日まで。池袋ナンジャタウンに入園後、園内ナジャモジャマーケットで異変手帳を購入。12月20日までは15時以降に忍びの里コースが利用できない。事業への採用・協業募集は未確認。",
+    "duration": "約60分以上、時間制限なし（公式）",
+    "cost": "異変手帳1,300円＋別途入園料",
+    "status": "event",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "参加者は体験料を支払う。企画制作会社と施設の共同事業は実在するが、契約金額・利益・採用条件は非公開または未確認。"
+    },
+    "sources": [
+      {
+        "label": "施設公式・開催条件と具体例の写真",
+        "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261022.html"
+      },
+      {
+        "label": "制作会社公式",
+        "url": "https://maniana-goudougaisha.studio.site/"
+      },
+      {
+        "label": "制作会社の活動紹介・予約窓口",
+        "url": "https://escape.id/maniana-org/"
+      },
+      {
+        "label": "街歩きの実施報道",
+        "url": "https://nihombashi.keizai.biz/headline/2203/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "kinetic-grand-championship",
+    "name": "Kinetic Grand Championship",
+    "country": "アメリカ・カリフォルニア州ハンボルト郡",
+    "category": "culture",
+    "headline": "変な人力車で町を横断する3日間",
+    "scene": "人力で動く造形車両を用いて走行するレース。大会は非営利のボランティア組織が運営し、過去の案内には観客案内など短時間の初心者向け役割もある。",
+    "idea": "初回は自作車を持ち込まず、観客案内などの運営体験から参加する。車両を作るチームや運営側が資材・場所・資金をどう確保するか観察する。",
+    "entry": "公式トップは次回を2027年5月29〜31日と告知。ボランティアページには2026年の募集要項が残っているため、2027年の募集開始・役割・空きは公式窓口に確認する。",
+    "duration": "大会3日間。2026年の初心者役割は1日1〜3時間の例あり。",
+    "cost": "渡航・滞在費自己負担を想定。2027年の参加費・支援未確認。",
+    "status": "research",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "非営利・ボランティア運営。報酬・車両チームの資金繰り・収益は未確認。"
+    },
+    "sources": [
+      {
+        "label": "公式大会日程・車両紹介",
+        "url": "https://kineticgrandchampionship.com/"
+      },
+      {
+        "label": "公式運営参加案内（旧年度）",
+        "url": "https://kineticgrandchampionship.com/volunteers"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "language-creation-society",
+    "name": "Language Creation Society",
+    "country": "国際・オンライン",
+    "category": "culture",
+    "headline": "自作言語で翻訳リレーをする国際コミュニティ",
+    "scene": "言語創作者が集う非営利団体。2025年の大会では自作言語とその辞書・文法を次の人へ渡す翻訳リレーを実施。語彙だけでなく、言語に付随する文化に合わせて意味を変えるルールもあった。会員コミュニティと仕事情報の紹介がある。",
+    "idea": "過去のリレー資料を読み、短い自作言語の文法・辞書を試作する。無料で公開される仕事情報も確認し、言語創作がどんな実務につながるか観察する。",
+    "entry": "公式の会員登録フォーム。13歳以上。大会LCC12は2026年7月開催分、次回開催地・日程・リレー募集は未確認。会員にならなくても公開資料は読める。",
+    "duration": "会員資格1年。2025年リレーの各担当は最低72〜96時間。",
+    "cost": "公式会費ページでは通常35米ドル／年。登録直前に最新料金確認。",
+    "status": "open",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "会員向け先行求人情報と公開求人窓口を確認。具体的な案件・報酬・受注可能性は未確認。"
+    },
+    "sources": [
+      {
+        "label": "会員条件・費用",
+        "url": "https://conlang.org/become-a-member/"
+      },
+      {
+        "label": "翻訳リレー実施ルール",
+        "url": "https://conlang.org/language-creation-conference/lcc11/lcc11-relay/"
+      },
+      {
+        "label": "大会情報",
+        "url": "https://conlang.org/language-creation-conference/"
+      },
+      {
+        "label": "公開求人窓口",
+        "url": "https://jobs.conlang.org/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "kudaranai-championship",
+    "name": "日本一くだらない選手権",
+    "country": "日本・千葉（初回）",
+    "category": "culture",
+    "headline": "消しゴム落としの日本一を決める",
+    "scene": "2026年9月19日の千葉大会では、運営が指定消しゴムと競技台を用意し、1対1で競う。公式発表の来場者数は821名、優勝賞金は10万円。選手の記録・ランキング、企業協賛がある。",
+    "idea": "競技提案フォームで、誰もが知る遊びを競技にするルールを考える。次回大会が告知されたら実際に参加する。大会の開催受託と協賛の仕組みを研究する。",
+    "entry": "公式サイトの競技投稿・開催依頼・協賛募集窓口を利用できる。次回大会の日時・開催地・競技は未定。",
+    "duration": "初回大会は1日。次回未定。",
+    "cost": "競技投稿の費用・次回参加費は未確認。",
+    "status": "open",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "公式発表で初回の企業協賛と賞金を確認。開催依頼を受け付けており、契約額・収益は未公表。賞金は継続収入ではない。"
+    },
+    "sources": [
+      {
+        "label": "公式・大会実績と競技ルール",
+        "url": "https://nihonichikudaranai.com/index.html"
+      },
+      {
+        "label": "競技投稿",
+        "url": "https://nihonichikudaranai.com/lab/submit.html"
+      },
+      {
+        "label": "開催依頼",
+        "url": "https://nihonichikudaranai.com/host/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "dagashiya-rock",
+    "name": "株式会社 駄菓子屋ROCK",
+    "country": "日本・神奈川県を中心に各地",
+    "category": "culture",
+    "headline": "リヤカーに縁日を載せて商業施設や寺へ",
+    "scene": "駄菓子を売る移動屋台に射的や型抜き、音楽、盆踊りを組み合わせる。主催会社は商業施設、寺、地域イベント、企業の催しへの出店実績を公開。店主は農業・バンドなども手がけると地域紙で紹介された。",
+    "idea": "公式出店情報から行ける催しを選び、駄菓子の物販と体験、イベント受託がどのように組み合わさるか観察する。イベント企画者なら公式窓口から出店条件を確認する。",
+    "entry": "公式のイベント出店・依頼窓口。次に参加可能な具体的会場やスタッフ採用は未確認。",
+    "duration": "各催しの開催時間による。",
+    "cost": "来場費、遊び・商品の料金、出店依頼額は催しごとに確認。",
+    "status": "open",
+    "economy": {
+      "kind": "sales",
+      "detail": "移動販売、イベント出店依頼、グッズ販売の窓口を確認。実際の売上・利益・出店契約は未確認。"
+    },
+    "sources": [
+      {
+        "label": "公式・屋台写真、出店実績、依頼窓口",
+        "url": "https://dagashiyarock.com/"
+      },
+      {
+        "label": "地域紙・店主の活動歴",
+        "url": "https://www.townnews.co.jp/0601/2024/01/12/715590.html"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "air-guitar-world",
+    "name": "Air Guitar World Championships",
+    "country": "フィンランド・オウル",
+    "category": "culture",
+    "headline": "ギターのない世界選手権",
+    "scene": "各国のエアギター大会の代表が集まる国際興行。公式は2027年8月25〜27日の世界大会を案内。2026年には映像を各地で上映する自主観戦会の仕組みも提供していた。",
+    "idea": "日本大会の公式情報を確認する。競技者でなくても、過去の観戦会の運営方法を研究し、2027年に同様の制度があるか調べる。",
+    "entry": "各国予選の一覧と公式出場案内。2027年の日本予選の日程・費用・観戦会制度は未確認。",
+    "duration": "世界大会は3日間（予定）。",
+    "cost": "2027年の観戦・出場料金、渡航費未確認。",
+    "status": "research",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "国際大会・関連イベントの運営は実在するが、具体的な収支、報酬、協賛額は未確認。"
+    },
+    "sources": [
+      {
+        "label": "公式・世界大会",
+        "url": "https://airguitarworldchampionships.com/en/home/"
+      },
+      {
+        "label": "各国予選",
+        "url": "https://airguitarworldchampionships.com/en/national-championships/"
+      },
+      {
+        "label": "参加と過去の観戦会",
+        "url": "https://airguitarworldchampionships.com/en/entry/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "osaka-pro-wrestling-market",
+    "name": "大阪プロレス・天神橋筋四番街興行",
+    "country": "日本・大阪",
+    "category": "culture",
+    "headline": "商店街にリングを置く出張プロレス",
+    "scene": "タコヤキーダーやえべっさんなどの選手が出演する興行。商店街で4試合を無料開催する日が告知されている。主催会社は興行の権利を購入してイベントを開催できる事業パッケージも案内。",
+    "idea": "無料興行を観戦し、商店街で客がどのように足を止めるか、キャラクターや物販と試合がどう結びつくか観察する。依頼者の目的と収支を調査する。",
+    "entry": "2026年12月12日11:30〜16:00、JR天満駅前の天神橋筋四番街広場。商用撮影・収益化動画・生配信は禁止。",
+    "duration": "4時間30分（予定）。",
+    "cost": "観戦無料。交通費等別。興行依頼費は要問い合わせ。",
+    "status": "event",
+    "economy": {
+      "kind": "sales",
+      "detail": "有償の興行権利・出張パフォーマンスの依頼窓口あり。個別イベントの収益・費用は未確認。"
+    },
+    "sources": [
+      {
+        "label": "無料興行の日程・観戦規則",
+        "url": "https://www.osakaprowres.com/event-details/daiyonkaiosakapuroresuintenjinbashisujiyonbangai-2"
+      },
+      {
+        "label": "イベント依頼・興行事業",
+        "url": "https://www.osakaprowres.com/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%BE%9D%E9%A0%BC"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "ito-pillow-fight",
+    "name": "全日本まくら投げ大会 in 伊東温泉",
+    "country": "日本・静岡県伊東市",
+    "category": "culture",
+    "headline": "修学旅行のまくら投げを全国大会にする",
+    "scene": "畳と浴衣のまくら投げをチーム競技にした温泉街のイベント。第15回は2027年2月20・21日、伊東市民体育センターで開催予定。",
+    "idea": "大会映像でルールと演出を確認する。次回募集や他地域の体験会を探し、地域観光・競技用具・イベントの運営を研究する。",
+    "entry": "第15回のチーム応募は2026年11月30日締切済み。観戦条件・追加募集・他地域の大会は公式確認が必要。",
+    "duration": "本大会2日間。",
+    "cost": "次回出場費・観戦条件は未確認。",
+    "status": "research",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "競技と観光イベントが結びついているが、主催者の収益、参加者の報酬は未確認。"
+    },
+    "sources": [
+      {
+        "label": "競技公式メディア・第15回募集案内",
+        "url": "https://makuranage-magazine.info/2027info"
+      },
+      {
+        "label": "伊東観光協会・大会ページ",
+        "url": "https://www.itospa.com/event/detail_10004.html"
+      },
+      {
+        "label": "前回大会映像",
+        "url": "https://www.youtube.com/watch?v=VSQsWtmj5qk"
+      }
+    ],
+    "checked": "2026-12-04"
   }
 ]
