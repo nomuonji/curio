@@ -111,6 +111,16 @@
     "duration": "屋外11〜22時、屋内11〜18時（公開区画）",
     "cost": "催事による",
     "status": "visit",
+    "image": {
+      "src": "/media/world/taipei.webp",
+      "alt": "夜の寶藏巖の斜面集落と近くを通る高架道路",
+      "credit": "Photo “寶藏巖-城市之光” by SYHUANG, CC BY-SA 4.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AF%B6%E8%97%8F%E5%B7%96-%E5%9F%8E%E5%B8%82%E4%B9%8B%E5%85%89.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "寶藏巖の実景。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 450
+    },
     "sources": [
       {
         "label": "公式案内",

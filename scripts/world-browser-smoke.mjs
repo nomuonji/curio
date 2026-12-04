@@ -3,78 +3,190 @@ import { readFile, readdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 
-const dir = 'src/data/world-elsewhere';
-const names = new Set(['seed.json','art.json','thought.json','living.json','hack.json','culture.json']);
-const files = (await readdir(dir)).filter(name => names.has(name));
-const cards = (await Promise.all(files.map(async file => JSON.parse(await readFile(dir+'/'+file,'utf8'))))).flat();
-const labels = {paid:'報酬あり',funded:'助成・制作支援あり',sales:'販売・委託の窓口あり',offset:'食住などの費用を補える','out-of-pocket':'参加者負担',unconfirmed:'未確認'};
-assert.ok(cards.length > 0, 'seed present');
+const dataDir = 'src/data/world-elsewhere';
+const dataFiles = new Set(['seed.json', 'art.json', 'thought.json', 'living.json', 'hack.json', 'culture.json']);
+const files = (await readdir(dataDir)).filter(file => dataFiles.has(file));
+const entries = (await Promise.all(files.map(async file =>
+  JSON.parse(await readFile(dataDir + '/' + file, 'utf8')),
+))).flat();
+const economyLabels = {
+  paid: '報酬あり',
+  funded: '助成・制作支援あり',
+  sales: '販売・委託の窓口あり',
+  offset: '食住などの費用を補える',
+  'out-of-pocket': '参加者負担',
+  unconfirmed: '未確認',
+};
+assert.equal(entries.length, 45, 'all published feature entries stay present');
+const allIds = new Set(entries.map(entry => entry.id));
+for (const entry of entries) {
+  assert.ok(entry.sources?.length, entry.id + ' keeps original source links');
+  assert.ok(entry.scene && entry.idea && entry.entry && entry.duration && entry.cost, entry.id + ' keeps complete facts');
+  if (entry.image) {
+    assert.ok(entry.image.alt && entry.image.note && entry.image.credit, entry.id + ' image needs Japanese alt/context/credit');
+    assert.match(entry.image.src, /^\/media\/world\//, entry.id + ' local image avoids third-party request');
+    assert.ok(entry.image.width && entry.image.height, entry.id + ' local image declares exact dimensions');
+    assert.match(entry.image.sourceUrl, /^https:\/\/commons\.wikimedia\.org\//);
+    assert.match(entry.image.licenseUrl, /^https:\/\/creativecommons\.org\/licenses\//);
+  }
+  for (const video of entry.videos ?? []) {
+    assert.match(video.id, /^[A-Za-z0-9_-]{11}$/);
+    assert.match(video.sourceUrl, /^https:\/\/www\.youtube\.com\/watch\?v=/);
+    assert.ok(video.credit && video.title, entry.id + ' official video has visible attribution and title');
+  }
+}
+assert.ok(allIds.has('melbourne-esperanto') && allIds.has('sticky-institute'), 'Melbourne pair records retained');
+
 const port = Number(process.env.CURIO_WORLD_TEST_PORT || 4177);
-const base = 'http://127.0.0.1:'+port;
-const server = spawn('node',['node_modules/astro/astro.js','preview','--host','127.0.0.1','--port',String(port)],{stdio:'inherit'});
+const base = 'http://127.0.0.1:' + port;
+const server = spawn('node', ['node_modules/astro/astro.js', 'preview', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'inherit' });
 let browser;
 try {
   for (let retry = 0; retry < 60; retry++) {
-    if (server.exitCode !== null) throw new Error('preview exited: '+server.exitCode);
-    if (await fetch(base+'/world/').then(r=>r.ok).catch(()=>false)) break;
+    if (server.exitCode !== null) throw new Error('preview exited: ' + server.exitCode);
+    if (await fetch(base + '/world/').then(response => response.ok).catch(() => false)) break;
     if (retry === 59) throw new Error('preview failed');
-    await new Promise(resolve => setTimeout(resolve,500));
+    await new Promise(resolve => setTimeout(resolve, 500));
   }
-  browser = await chromium.launch({headless:true,...(process.env.CURIO_CHROMIUM_EXECUTABLE ? {executablePath:process.env.CURIO_CHROMIUM_EXECUTABLE} : {})});
-  for (const width of [320,390,1440]) {
-    // The public feature should work without client code or external media.
-    const context = await browser.newContext({viewport:{width,height:844},javaScriptEnabled:false});
-    await context.route('**/*', route=>new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.CURIO_CHROMIUM_EXECUTABLE ? { executablePath: process.env.CURIO_CHROMIUM_EXECUTABLE } : {}),
+  });
+
+  for (const width of [320, 390, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled: false });
+    await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
     const page = await context.newPage();
-    await page.goto(base+'/');
-    await page.getByRole('link',{name:/世界の入り口/}).first().click();
+    await page.goto(base + '/');
+    await page.getByRole('link', { name: /世界の入り口/ }).first().click();
     assert.equal(new URL(page.url()).pathname, '/world/');
-    assert.equal(await page.getByRole('heading',{name:'世界の入り口。'}).count(),1);
-    assert.equal(await page.locator('.world-card').count(),cards.length,'all batches present');
-    const featurePairIds = ['melbourne-esperanto','sticky-institute'];
-    if(featurePairIds.every(id=>cards.some(card=>card.id===id))) {
-      for(const id of featurePairIds) {
-        const link = page.locator('.city-pair a[href="#'+id+'"]');
-        await link.click();
-        assert.equal(new URL(page.url()).hash,'#'+id);
-        assert.equal(await page.locator('article#'+id).count(),1);
-      }
-    } else {
-      assert.equal(await page.locator('.city-pair').count(),0,'no incomplete city pair');
+    assert.equal(await page.getByRole('heading', { name: '世界の入り口。' }).count(), 1);
+    assert.equal(await page.locator('.world-card').count(), entries.length, 'all grouped records visible');
+    assert.equal(await page.locator('.front-door').count(), 3, 'curated media rail stays compact');
+    assert.equal(await page.locator('.quick-list').getAttribute('href'), '#world-list', 'quick list jump remains reachable');
+
+    const firstPhoto = page.locator('.front-door').first().locator('img');
+    const photoBox = await firstPhoto.boundingBox();
+    if (width <= 390) assert.ok(photoBox && photoBox.y < 300, 'real place photo begins in the first mobile fold');
+    assert.ok(photoBox, 'featured media has a visible box at ' + width + 'px');
+    await firstPhoto.evaluate(image => image.decode());
+    const photoInfo = await firstPhoto.evaluate(image => ({
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      declaredWidth: Number(image.getAttribute('width')),
+      declaredHeight: Number(image.getAttribute('height')),
+      alt: image.alt,
+    }));
+    assert.equal(photoInfo.width, photoInfo.declaredWidth, 'featured image naturalWidth matches declared width');
+    assert.equal(photoInfo.height, photoInfo.declaredHeight, 'featured image naturalHeight matches declared height');
+    assert.ok(photoInfo.alt, 'featured photo has descriptive alt text');
+
+    const pairIds = ['melbourne-esperanto', 'sticky-institute'];
+    for (const id of pairIds) {
+      assert.ok(allIds.has(id), 'Melbourne pair ID retained: ' + id);
+      const link = page.locator('.city-pair a[href="#' + id + '"]');
+      await link.click();
+      assert.equal(new URL(page.url()).hash, '#' + id);
+      assert.equal(await page.locator('article#' + id).count(), 1);
     }
-    const categoryLinks = page.getByRole('navigation',{name:'活動テーマ'}).getByRole('link');
-    assert.equal(await categoryLinks.count(),new Set(cards.map(card=>card.category)).size);
-    for(const link of await categoryLinks.all()) {
+
+    const categoryLinks = page.getByRole('navigation', { name: '活動テーマ' }).getByRole('link');
+    assert.equal(await categoryLinks.count(), new Set(entries.map(entry => entry.category)).size);
+    for (const link of await categoryLinks.all()) {
       const target = await link.getAttribute('href');
-      assert.equal(await page.locator('section'+target).count(),1,'theme anchor resolves');
+      assert.equal(await page.locator('section' + target).count(), 1, 'theme anchor resolves');
     }
-    await categoryLinks.first().click();
-    assert.equal(new URL(page.url()).hash,await categoryLinks.first().getAttribute('href'));
-    for(const card of cards) {
-      const shown = page.locator('article#'+card.id);
-      assert.equal(await shown.count(),1,'one card for '+card.id);
-      assert.equal(await shown.locator('.idea-label').innerText(),'編集部の提案');
-      assert.equal(await shown.locator('.economy strong').textContent(),labels[card.economy?.kind ?? 'unconfirmed']);
-      assert.equal(await shown.locator('.sources a').count(),card.sources.length);
-      for(let index=0;index<card.sources.length;index++) {
-        assert.equal(await shown.locator('.sources a').nth(index).getAttribute('href'),card.sources[index].url);
+
+    for (const entry of entries) {
+      const card = page.locator('article#' + entry.id);
+      assert.equal(await card.count(), 1, 'one canonical card for ' + entry.id);
+      assert.equal(await card.locator('.card-activity p').textContent(), entry.scene, entry.id + ' concise activity matches source');
+      assert.equal(await card.locator('.card-facts dd').nth(0).textContent(), entry.duration, entry.id + ' duration visible before opening');
+      assert.equal(await card.locator('.card-facts dd').nth(1).textContent(), entry.cost, entry.id + ' cost visible before opening');
+      assert.ok((await card.locator('.economy-badge').textContent()).includes(economyLabels[entry.economy?.kind ?? 'unconfirmed']), entry.id + ' economy class is explicit');
+      assert.equal(await card.locator('.sources a').count(), entry.sources.length, entry.id + ' source count retained');
+      for (let index = 0; index < entry.sources.length; index++) {
+        assert.equal(await card.locator('.sources a').nth(index).getAttribute('href'), entry.sources[index].url, entry.id + ' exact source URL preserved');
+      }
+      const detail = card.locator('.detail-copy');
+      const detailText = await detail.textContent();
+      for (const value of [entry.scene, entry.idea, entry.entry, entry.duration, entry.cost]) {
+        assert.ok(detailText.includes(value), entry.id + ' retains full detail text');
+      }
+      assert.match(detailText, /活動とお金/);
+      assert.match(detailText, /空席・参加可否の保証なし/);
+
+      if (entry.image) {
+        const image = card.locator('.card-image img');
+        assert.equal(await image.getAttribute('alt'), entry.image.alt, entry.id + ' card image alt preserved');
+        assert.equal(Number(await image.getAttribute('width')), entry.image.width, entry.id + ' width metadata matches');
+        assert.equal(Number(await image.getAttribute('height')), entry.image.height, entry.id + ' height metadata matches');
+        const caption = await card.locator('.card-image figcaption').innerText();
+        assert.ok(caption.includes(entry.image.note), entry.id + ' photo context note visible');
+        assert.ok(caption.includes(entry.image.credit), entry.id + ' photo creator/license attribution visible');
+        assert.equal(await card.locator('.card-image figcaption a').first().getAttribute('href'), entry.image.sourceUrl);
+        assert.equal(await card.locator('.card-image figcaption a').last().getAttribute('href'), entry.image.licenseUrl);
       }
     }
-    const samples = new Map(cards.map(card=>[card.economy?.kind ?? 'unconfirmed',card]));
-    for(const card of samples.values()) {
-      const detail = page.locator('article#'+card.id+' details');
-      assert.equal(await detail.getAttribute('open'),null);
-      await detail.locator('summary').click();
-      assert.notEqual(await detail.getAttribute('open'),null);
-      assert.ok(await detail.locator('.economy').isVisible());
-      assert.match(await detail.locator('.checked').innerText(),/空席・参加可否の保証なし/);
-      await detail.locator('summary').click();
-      assert.equal(await detail.getAttribute('open'),null);
+
+    const samples = new Map(entries.map(entry => [entry.economy?.kind ?? 'unconfirmed', entry]));
+    for (const entry of samples.values()) {
+      const card = page.locator('article#' + entry.id);
+      const detail = card.locator('.detail-copy');
+      assert.equal(await card.locator('details').getAttribute('open'), null, entry.id + ' details start closed');
+      await card.locator('summary').click();
+      assert.notEqual(await card.locator('details').getAttribute('open'), null, entry.id + ' details open by native summary');
+      assert.ok(await detail.isVisible());
+      assert.match(await detail.innerText(), /空席・参加可否の保証なし/);
+      await card.locator('summary').click();
+      assert.equal(await card.locator('details').getAttribute('open'), null, entry.id + ' details close again');
     }
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal overflow at '+width);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow at ' + width);
     await context.close();
-    console.log('World feature: '+cards.length+' cards at '+width+'px');
+    console.log('World feature: 45 records, sources, full details, and responsive layout at ' + width + 'px');
   }
+
+  // The guide-specific selector must not share ReaderState's autoplay handler.
+  const mediaContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: true });
+  const embedRequests = [];
+  mediaContext.on('request', request => {
+    const url = new URL(request.url());
+    if (url.hostname.includes('youtube')) embedRequests.push(request.url());
+  });
+  await mediaContext.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  const mediaPage = await mediaContext.newPage();
+  await mediaPage.goto(base + '/world/');
+  assert.equal(await mediaPage.locator('.world-video-frame iframe').count(), 0, 'video players are absent before reader action');
+  assert.deepEqual(embedRequests, [], 'no YouTube request before reader action');
+
+  for (const entry of entries.filter(item => item.videos?.length)) {
+    const card = mediaPage.locator('article#' + entry.id);
+    for (const [videoIndex, video] of entry.videos.entries()) {
+      const figure = card.locator('.card-video').nth(videoIndex);
+      const fallback = figure.locator('a[href="' + video.sourceUrl + '"]');
+      assert.equal(await fallback.count(), 1, entry.id + ' has a direct official video fallback');
+      assert.ok(await fallback.isVisible());
+      const button = figure.locator('[data-world-play-video]');
+      assert.equal(await button.getAttribute('data-embed-id'), video.id);
+      const frame = figure.locator('iframe');
+      const [embedRequest] = await Promise.all([
+        mediaPage.waitForRequest(request => {
+          const url = new URL(request.url());
+          return url.hostname === 'www.youtube-nocookie.com' && url.pathname === '/embed/' + video.id;
+        }, { timeout: 15000 }),
+        button.click().then(() => frame.scrollIntoViewIfNeeded()),
+      ]);
+      const embedUrl = await frame.getAttribute('src');
+      assert.equal(new URL(embedUrl).hostname, 'www.youtube-nocookie.com');
+      assert.equal(new URL(embedUrl).pathname, '/embed/' + video.id);
+      assert.notEqual(new URL(embedUrl).searchParams.get('autoplay'), '1', 'player never autoplays');
+      assert.equal(await frame.getAttribute('title'), video.title, 'iframe gets accessible title');
+      assert.equal(await mediaPage.evaluate(() => document.activeElement?.tagName), 'IFRAME', 'explicit activation transfers keyboard focus to player');
+      assert.ok(await fallback.isVisible(), 'direct official fallback remains visible after player opens');
+      assert.equal(embedRequest.url(), embedUrl, 'explicit activation sends the expected embed request');
+    }
+  }
+  await mediaContext.close();
 } finally {
   if (browser) await browser.close();
   server.kill();

@@ -119,6 +119,16 @@
     "duration": "通年型・夏季型。期間は個別確認。",
     "cost": "通年の短時間協力型は1日€18、共同宿泊室。食事範囲は要確認。",
     "status": "application",
+    "image": {
+      "src": "/media/world/torri.webp",
+      "alt": "トッリ・スペリオーレの石造りの家並みと細い路地",
+      "credit": "Photo “Torri abc 8 Torri Superiore” by Patafisik, CC BY-SA 4.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torri_abc_8_Torri_superiore.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Torri Superioreの集落の実景。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 494,
+      "height": 660
+    },
     "sources": [
       {
         "label": "公式案内",

@@ -11,6 +11,16 @@
     "duration": "2027年の枠は6〜12週",
     "cost": "宿・食事と、英本土の出発地点から島までの交通費を領収書に基づき支援。賃金ではない。",
     "status": "application",
+    "image": {
+      "src": "/media/world/iona.webp",
+      "alt": "補修足場のある塔を含むアイオナ修道院の石造りの建物",
+      "credit": "Photo “Iona Abbey” by Mike Beltzner, CC BY-SA 2.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IonaAbbey.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "アイオナ修道院の実景。塔に補修足場が見えます。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 600
+    },
     "sources": [
       {
         "label": "公式案内",
@@ -91,6 +101,16 @@
     "duration": "対象期・年齢別。週単位の案内あり。",
     "cost": "参加者の寄付・負担と連帯基金で運営。金額は対象区分別。賃金ではない。",
     "status": "application",
+    "image": {
+      "src": "/media/world/taize-church.webp",
+      "alt": "テゼ共同体の和解の教会の外観",
+      "credit": "Photo “Taizé.Eglise.Monastère” by Klodo6975, CC BY-SA 4.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taiz%C3%A9.Eglise.Monast%C3%A8re.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "テゼの会場の実景。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 600
+    },
     "sources": [
       {
         "label": "公式案内",
