@@ -4,6 +4,7 @@ import seed from '../data/world-elsewhere/seed.json';
 const economyLabels = {
  paid:'報酬あり',
  funded:'助成・制作支援あり',
+ sales:'販売・委託の窓口あり',
  offset:'食住などの費用を補える',
  'out-of-pocket':'参加者負担',
  unconfirmed:'未確認',
@@ -40,7 +41,7 @@ const melbournePair = seen.has('melbourne-esperanto') && seen.has('sticky-instit
  <details><summary>参加するには</summary><p>{e.entry}</p><dl><dt>期間</dt><dd>{e.duration}</dd><dt>費用</dt><dd>{e.cost}</dd><dt>活動とお金</dt><dd class="economy"><strong>{economyLabels[e.economy?.kind ?? 'unconfirmed']}</strong>{e.economy && <p>{e.economy.detail}</p>}</dd></dl><p class="checked">資料確認：{e.checked} ／ 空席・参加可否の保証なし</p></details>
  <div class="sources">{e.sources.map(s=><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div>
  </article>)}</div></section>)}
- <p class="footnote">「ここで何をする？」は編集部の提案であり、団体の提供プログラムや受入確約ではありません。食事や宿泊の提供は賃金ではありません。参加条件・費用・渡航資格は各自で最新の公式資料を確認してください。</p>
+ <p class="footnote">「ここで何をする？」は編集部の提案であり、団体の提供プログラムや受入確約ではありません。食事や宿泊の提供は賃金ではなく、販売・委託の機会は売上の保証ではありません。参加条件・費用・渡航資格は各自で最新の公式資料を確認してください。</p>
 </section>
 </Base>
 <style>

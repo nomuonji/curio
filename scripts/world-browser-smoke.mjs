@@ -7,7 +7,7 @@ const dir = 'src/data/world-elsewhere';
 const names = new Set(['seed.json','art.json','thought.json','living.json','hack.json','culture.json']);
 const files = (await readdir(dir)).filter(name => names.has(name));
 const cards = (await Promise.all(files.map(async file => JSON.parse(await readFile(dir+'/'+file,'utf8'))))).flat();
-const labels = {paid:'報酬あり',funded:'助成・制作支援あり',offset:'食住などの費用を補える','out-of-pocket':'参加者負担',unconfirmed:'未確認'};
+const labels = {paid:'報酬あり',funded:'助成・制作支援あり',sales:'販売・委託の窓口あり',offset:'食住などの費用を補える','out-of-pocket':'参加者負担',unconfirmed:'未確認'};
 assert.ok(cards.length > 0, 'seed present');
 const port = Number(process.env.CURIO_WORLD_TEST_PORT || 4177);
 const base = 'http://127.0.0.1:'+port;
