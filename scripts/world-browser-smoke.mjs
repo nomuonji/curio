@@ -168,9 +168,14 @@ try {
       assert.ok(await fallback.isVisible());
       const button = figure.locator('[data-world-play-video]');
       assert.equal(await button.getAttribute('data-embed-id'), video.id);
-      await button.click();
       const frame = figure.locator('iframe');
-      await frame.waitFor({ state: 'attached' });
+      const [embedRequest] = await Promise.all([
+        mediaPage.waitForRequest(request => {
+          const url = new URL(request.url());
+          return url.hostname === 'www.youtube-nocookie.com' && url.pathname === '/embed/' + video.id;
+        }, { timeout: 15000 }),
+        button.click().then(() => frame.scrollIntoViewIfNeeded()),
+      ]);
       const embedUrl = await frame.getAttribute('src');
       assert.equal(new URL(embedUrl).hostname, 'www.youtube-nocookie.com');
       assert.equal(new URL(embedUrl).pathname, '/embed/' + video.id);
@@ -178,7 +183,7 @@ try {
       assert.equal(await frame.getAttribute('title'), video.title, 'iframe gets accessible title');
       assert.equal(await mediaPage.evaluate(() => document.activeElement?.tagName), 'IFRAME', 'explicit activation transfers keyboard focus to player');
       assert.ok(await fallback.isVisible(), 'direct official fallback remains visible after player opens');
-      assert.ok(embedRequests.some(url => url.includes('/embed/' + video.id)), 'embed request happens only after explicit click');
+      assert.equal(embedRequest.url(), embedUrl, 'explicit activation sends the expected embed request');
     }
   }
   await mediaContext.close();
