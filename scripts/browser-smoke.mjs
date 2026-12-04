@@ -8,7 +8,7 @@ const server=spawn('node',['node_modules/astro/astro.js','preview','--host','127
 let browser;
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break}catch{} await new Promise(r=>setTimeout(r,500));if(i===59)throw new Error('preview failed');}
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({headless:true,...(process.env.CURIO_CHROMIUM_EXECUTABLE ? {executablePath:process.env.CURIO_CHROMIUM_EXECUTABLE} : {})});
  await mkdir('screenshots',{recursive:true});
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
    const context=await browser.newContext({viewport:{width,height}});const page=await context.newPage();
@@ -373,3 +373,6 @@ try{
  }
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
 }finally{await browser?.close();server.kill();}
+
+// Verify the independent world feature via the same build's public entry point.
+await import('./world-browser-smoke.mjs');

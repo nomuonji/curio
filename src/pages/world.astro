@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import seed from '../data/world-elsewhere/seed.json';
+const economyLabels = {
+ paid:'報酬あり',
+ funded:'助成・制作支援あり',
+ sales:'販売・委託の窓口あり',
+ offset:'食住などの費用を補える',
+ 'out-of-pocket':'参加者負担',
+ unconfirmed:'未確認',
+} as const;
+type Economy = {kind:keyof typeof economyLabels;detail:string};
+type Entry = {id:string;name:string;country:string;category:string;headline:string;scene:string;idea:string;entry:string;duration:string;cost:string;status:string;sources:{label:string;url:string}[];checked:string;economy?:Economy;image?:{src:string;alt:string;credit:string;licenseUrl:string}};
+const themes = [{id:'art',label:'社会芸術'},{id:'thought',label:'思想と宗教'},{id:'living',label:'別の暮らし'},{id:'hack',label:'社会と技術'},{id:'culture',label:'地下文化'},{id:'craft',label:'修行と創作'}];
+const batches=import.meta.glob('../data/world-elsewhere/{art,thought,living,hack,culture}.json',{eager:true,import:'default'});
+const entries:Entry[] = [...seed as Entry[]];
+for (const [path,batch] of Object.entries(batches)) {
+ if (!Array.isArray(batch)) throw new Error('World feature batch must be an array: '+path);
+ entries.push(...batch);
+}
+const statusLabels:Record<string,string>={application:'応募・選考',event:'イベント参加',visit:'訪問',open:'参加方法あり',research:'参加条件未確認'};
+const seen=new Set<string>();
+for(const item of entries){
+ if(!item || typeof item.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || seen.has(item.id) || themes.some(t=>t.id===item.id) || !themes.some(t=>t.id===item.category) || !item.name || !item.country || !item.headline || !item.scene || !item.idea || !item.entry || !item.cost || !item.duration || !/^\d{4}-\d{2}-\d{2}$/.test(item.checked) || !item.sources?.length || item.sources.some(s=>!s.label||!/^https:\/\//.test(s.url))) throw new Error('Invalid world feature entry: '+item?.id);
+ if (!Object.hasOwn(statusLabels,item.status)) throw new Error('Invalid world feature status: '+item.id);
+ if (item.economy !== undefined && (!item.economy || !Object.hasOwn(economyLabels,item.economy.kind) || typeof item.economy.detail !== 'string' || !item.economy.detail.trim())) throw new Error('Invalid world feature economy: '+item.id);
+ if (item.image && (!item.image.src || !item.image.alt || !item.image.credit || !/^https:\/\//.test(item.image.licenseUrl))) throw new Error('World feature image needs a credit and license: '+item.id);
+ seen.add(item.id);
+}
+const melbournePair = seen.has('melbourne-esperanto') && seen.has('sticky-institute');
+---
+<Base title="世界の入り口 — curio" description="観光ではなく、世界の別の生き方に入り込むための寄り道。">
+<section class="world">
+ <header class="world-intro"><a href="/">← curio 新着</a><p class="eyebrow">FIELD NOTES / WORLD ELSEWHERE</p><h1>世界の入り口。</h1><p class="lead">旅行先ではなく、別の人生の入口を探す。</p><p>山の思想共同体、都市を実験場にする芸術家、オフグリッドの村。実在する活動と、そこに加わる方法を集める。何をする場所なのかを先に。どう暮らしを支えられるかも、分かる範囲で。</p></header>
+ {melbournePair && <aside class="city-pair" aria-labelledby="melbourne-pair"><p class="eyebrow">ひとつの街、ふたつの入口</p><h2 id="melbourne-pair">メルボルンで、ことばとZINEをつくる。</h2><p>エスペラントを話す場所と、手づくりの本が流通する場所。同じ街に、文化を受け取るだけでは終わらない入口がある。</p><ul><li><a href="#melbourne-esperanto">世界エスペラント大会へ</a></li><li><a href="#sticky-institute">Sticky Instituteへ</a></li></ul></aside>}
+ <nav class="themes" aria-label="活動テーマ">{themes.filter(t=>entries.some(e=>e.category===t.id)).map(t=><a href={'#'+t.id}>{t.label}</a>)}</nav>
+ {themes.filter(t=>entries.some(e=>e.category===t.id)).map(t=><section class="theme" id={t.id}><h2>{t.label}</h2><div class="world-grid">{entries.filter(e=>e.category===t.id).map(e=><article id={e.id} class="world-card">
+ {e.image && <figure><img src={e.image.src} alt={e.image.alt} loading="lazy" /><figcaption>{e.image.credit} · <a href={e.image.licenseUrl}>ライセンス</a></figcaption></figure>}
+ <div class="meta"><span>{e.country}</span><span>{statusLabels[e.status]||'参加条件未確認'}</span></div>
+ <h3>{e.headline}</h3><p class="name">{e.name}</p><p>{e.scene}</p><div class="idea"><strong>ここで何をする？</strong><span class="idea-label">編集部の提案</span><p>{e.idea}</p></div>
+ <details><summary>参加するには</summary><p>{e.entry}</p><dl><dt>期間</dt><dd>{e.duration}</dd><dt>費用</dt><dd>{e.cost}</dd><dt>活動とお金</dt><dd class="economy"><strong>{economyLabels[e.economy?.kind ?? 'unconfirmed']}</strong>{e.economy && <p>{e.economy.detail}</p>}</dd></dl><p class="checked">資料確認：{e.checked} ／ 空席・参加可否の保証なし</p></details>
+ <div class="sources">{e.sources.map(s=><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div>
+ </article>)}</div></section>)}
+ <p class="footnote">「ここで何をする？」は編集部の提案であり、団体の提供プログラムや受入確約ではありません。食事や宿泊の提供は賃金ではなく、販売・委託の機会は売上の保証ではありません。参加条件・費用・渡航資格は各自で最新の公式資料を確認してください。</p>
+</section>
+</Base>
+<style>
+.world{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px);line-height:1.7;color:inherit}.world-intro{padding:clamp(24px,6vw,64px) 0 28px;border-bottom:2px solid currentColor}.world-intro h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;margin:.25em 0;letter-spacing:-.06em}.world-intro p{max-width:42rem}.eyebrow,.checked,.footnote,.name{font-size:.85rem;opacity:.78}.lead{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:700}.city-pair{margin-top:1.4rem;padding:0 0 0 1rem;border-left:3px solid #ad7133}.city-pair h2,.city-pair p{margin:.15rem 0}.city-pair h2{font-size:clamp(1rem,4vw,1.4rem)}.city-pair ul{display:flex;flex-wrap:wrap;gap:0 1rem;padding:0;margin:0;list-style:none}.city-pair a{display:inline-flex;align-items:center;min-height:44px}.themes{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0}.themes a{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:2rem;padding:.35rem .85rem;text-decoration:none}.theme{scroll-margin-top:6rem;margin:2rem 0}.theme h2{font-size:1.4rem}.world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem}.world-card{scroll-margin-top:6rem;border:1px solid #aaa;border-radius:1rem;padding:1.25rem;min-width:0;display:flex;flex-direction:column;gap:.65rem}.world-card p,.world-card h3,.world-card figure{margin:0}.world-card h3{font-size:1.45rem;line-height:1.4}.world-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.5rem}.world-card figcaption{font-size:.75rem}.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.8rem}.idea{border-left:3px solid #ad7133;padding:.5rem .8rem}.world-card details{border-top:1px solid #aaa;padding-top:.65rem}.world-card summary{cursor:pointer;font-weight:700;box-sizing:border-box;min-height:44px;padding:.45rem 0}.world-card dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem}.world-card dd{margin:0;min-width:0;overflow-wrap:anywhere}.idea-label{display:inline-block;font-size:.75rem;margin-inline:.5rem;opacity:.78}.economy p{font-size:.875rem;margin-top:.2rem}.sources{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9rem}.sources a,.world-intro a{overflow-wrap:anywhere}.footnote{max-width:48rem;margin-top:2rem}
+</style>
