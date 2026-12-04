@@ -1,0 +1,118 @@
+[
+  {
+    "id": "zku",
+    "name": "ZK/U",
+    "country": "ドイツ・ベルリン",
+    "category": "art",
+    "headline": "旧貨物駅に住み、都市を実験場にする",
+    "scene": "芸術家・研究者・活動家が滞在し、都市に関わる制作や調査を進める。元鉄道施設の制作空間と公開プログラムがある。",
+    "idea": "公共空間で新しい言葉や社会ルールを作る参加型作品を提案する。",
+    "entry": "公募への応募。通常公募は自費・資金調達が必要。",
+    "duration": "募集要項を確認",
+    "cost": "有料・詳細は公募",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式公募",
+        "url": "https://www.zku-berlin.org/open-call/"
+      },
+      {
+        "label": "施設とプログラム",
+        "url": "https://www.zku-berlin.org/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "labri",
+    "name": "Swiss L’Abri",
+    "country": "スイス・ユエモ",
+    "category": "thought",
+    "headline": "山の共同生活で、人生の問いを考え続ける",
+    "scene": "滞在者は講義や討論、図書館での学習に参加する。宿泊と食事を含む滞在があり、短期訪問も案内されている。",
+    "idea": "自分の人生観を持ち込み、異なる世界観の人と食卓を囲んで議論する。",
+    "entry": "日程と料金の公式案内から滞在条件を確認。",
+    "duration": "短期訪問・学期滞在",
+    "cost": "宿泊・食事込みの料金あり",
+    "status": "application",
+    "sources": [
+      {
+        "label": "日程・料金",
+        "url": "https://swisslabri.org/dates-fees/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "sunseed",
+    "name": "Sunseed Desert Technology",
+    "country": "スペイン・アンダルシア",
+    "category": "living",
+    "headline": "乾燥地帯でオフグリッド生活を試す",
+    "scene": "持続可能な生活を実践する共同体。短期メンバー向けの共同学習型レジデンスがあり、生活そのものが学びの対象。",
+    "idea": "水や電力の制約を体験し、共同生活の資源配分と意思決定を観察する。",
+    "entry": "共同学習レジデンスの募集条件を読む。数日だけのボランティアや宿泊は不可と公式案内にある。",
+    "duration": "プログラムごとに確認",
+    "cost": "要確認",
+    "status": "application",
+    "sources": [
+      {
+        "label": "共同学習レジデンス",
+        "url": "https://www.sunseed.org.uk/get-involved/co-learning-residency-programme"
+      },
+      {
+        "label": "公式サイト",
+        "url": "https://www.sunseed.org.uk/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "g0v",
+    "name": "g0v 零時政府",
+    "country": "台湾",
+    "category": "hack",
+    "headline": "政府の外から公共サービスを作り直す",
+    "scene": "市民がオープンな技術と情報を使って公共課題に取り組む分散型コミュニティ。ハッカソンや共同プロジェクトがある。",
+    "idea": "公共情報の使いづらさを一つ見つけ、現地の開発者とプロトタイプを作る。",
+    "entry": "イベント入口で次回開催と参加方法を確認。言語条件は企画ごとに確認。",
+    "duration": "イベント・継続プロジェクト",
+    "cost": "イベントごとに確認",
+    "status": "event",
+    "sources": [
+      {
+        "label": "ハッカソン入口",
+        "url": "https://jothon.g0v.tw/"
+      },
+      {
+        "label": "英語公式サイト",
+        "url": "https://g0v.tw/intl/en/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "recurse",
+    "name": "Recurse Center",
+    "country": "アメリカ・ニューヨーク",
+    "category": "hack",
+    "headline": "仕事でも学校でもない、プログラマーの修行場",
+    "scene": "6週または12週、自分の関心に沿ってプログラミングを学ぶリトリート。他の参加者と制作や学習ができる。現地・オンラインの選択肢がある。",
+    "idea": "自分のAI開発環境を持ち込み、他の参加者と違う作り方を試す。",
+    "entry": "応募・選考あり。プログラミング経験が必要。",
+    "duration": "6週・12週",
+    "cost": "参加費無料、渡航・生活費別",
+    "status": "application",
+    "sources": [
+      {
+        "label": "応募案内",
+        "url": "https://www.recurse.com/apply"
+      },
+      {
+        "label": "FAQ",
+        "url": "https://www.recurse.com/faq"
+      }
+    ],
+    "checked": "2026-12-04"
+  }
+]
