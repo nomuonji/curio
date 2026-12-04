@@ -1,0 +1,194 @@
+[
+  {
+    "id": "oklab-berlin",
+    "name": "OK Lab Berlin",
+    "country": "ドイツ・ベルリン",
+    "category": "hack",
+    "headline": "蚤の市を探せる、住民の地図をつくる",
+    "scene": "Wikibärに集まり、公共データを使って小さな企画を進める。市や蚤の市を見つける地図が実例。",
+    "idea": "市場の営業時間が公開データと現地の掲示で合うかを点検する。",
+    "entry": "月第2月曜が基本。独語・英語、途中退出可。日付は公式を確認。",
+    "duration": "紹介約1時間、共同作業まで約3時間",
+    "cost": "参加費記載なし。無給の市民活動。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://codefor.de/berlin/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://codefor.de/projekte/be-woistmarkt/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "civic-tech-toronto",
+    "name": "Civic Tech Toronto",
+    "country": "カナダ・トロント",
+    "category": "hack",
+    "headline": "週に一晩、街の駐輪の困りごとを直す",
+    "scene": "火曜に公共課題の話を聞き、小グループで制作する。市民が駐輪設備の問題を報告するBikeSpaceなど。",
+    "idea": "使って困った駐輪設備の状況を記録し、報告フォームで拾えないケースを見つける。",
+    "entry": "各回のRSVP。技術職・経験は不要。対面かオンラインか、各回で確認。案内は英語。",
+    "duration": "火曜19〜21時（現地）",
+    "cost": "参加費は各回。通常の参加に報酬の案内なし。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://civictech.ca/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://civictech.ca/get-involved/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "code-for-boston",
+    "name": "Code for Boston",
+    "country": "アメリカ・ボストン",
+    "category": "hack",
+    "headline": "火曜の夜に、市民団体の困りごとを一つ直す",
+    "scene": "行政・非営利団体との制作に、開発だけでなくデザインや分析で関われる。",
+    "idea": "既存サービスを試し、迷ったところを再現できる形で共有する。",
+    "entry": "公式MeetupからRSVP。原則第1・第3火曜は対面枠。要日程確認。英語。",
+    "duration": "火曜19時から",
+    "cost": "参加費の記載なし。ボランティア。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://codeforboston.org/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://www.meetup.com/code-for-boston/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "metadecidim",
+    "name": "Metadecidim",
+    "country": "スペイン・バルセロナ／オンライン",
+    "category": "hack",
+    "headline": "住民投票の投票画面より、投票が始まる前をつくる",
+    "scene": "市民参加ソフトウェアDecidimを作る側に入り、コミュニティ会合や提案フォームで手続きや機能を考える。",
+    "idea": "広場の使い方を題材に、提案が合意や投票に変わる過程を試作する。",
+    "entry": "公式会合を確認。サイトはカタルーニャ語・西語・英語。会合言語、現地開催の有無は各回。開発経験不要。",
+    "duration": "会合1回から",
+    "cost": "ソフトウェアは自由利用。会合参加費・報酬は未確認。",
+    "status": "open",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://decidim.org/faqs"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://meta.decidim.org/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "better-sg",
+    "name": "Better.sg",
+    "country": "シンガポール",
+    "category": "hack",
+    "headline": "名前を知らなくても探せる支援制度にする",
+    "scene": "非営利団体と一緒にサービスを作る。Schemes.sgでは政府・非営利の支援制度を一覧化。",
+    "idea": "制度名を知らない人が入力する言葉を考え、検索の用例を作る。",
+    "entry": "公式Volunteerから役割確認。開発者限定ではない。英語案内、外国居住者の条件は未確認。",
+    "duration": "週2時間程度の役割から",
+    "cost": "無給。企業側の有給ボランティア制度は別。",
+    "status": "open",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://better.sg/volunteer"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://better.sg/projects/schemes-sg"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "wheelmap",
+    "name": "Wheelmap",
+    "country": "ドイツ発・各地",
+    "category": "hack",
+    "headline": "入口の段差を一つ見て、街の地図に足す",
+    "scene": "車いすで入れるか不明な店・公共施設の入口を観察し、地図にアクセシビリティを加える。",
+    "idea": "街角を一周し、観光地図ではわからなかった移動の手がかりを一つ残す。",
+    "entry": "公式マップで未評価地点を探す。多言語、登録不要。",
+    "duration": "1地点から",
+    "cost": "無料、報酬の案内なし",
+    "status": "open",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://news.wheelmap.org/en/mapping/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://news.wheelmap.org/en/organize-a-mapping-event/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "codebridge",
+    "name": "Codebridge",
+    "country": "南アフリカ・ケープタウン／ダーバン",
+    "category": "hack",
+    "headline": "コードを書く人と現場を知る人が、一つの問題を持ち寄る",
+    "scene": "開発者、人権法務、記者、デザイナー、行政などが市民課題の制作で協働する。",
+    "idea": "発表を１つ選び、実際に使う人が迷う用語を持ち帰って検討する。",
+    "entry": "Community Eveningを公式から確認。次の対面日程・費用・使用言語は未確認。",
+    "duration": "イベント単位",
+    "cost": "未確認",
+    "status": "research",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://codebridge.org.za/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://civictech.africa/fat-event/ple-codebridge-hack-for-human-rights/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "restart-project",
+    "name": "The Restart Project",
+    "country": "イギリス・ロンドンほか",
+    "category": "hack",
+    "headline": "家電を買い替える前に、修理の机を囲む",
+    "scene": "Restart Partyで持ち主とボランティアが診断・修理する。修理の成否を記録し、地域の修理を支える制度への提案にも使う。",
+    "idea": "直らなかった理由を記録し、部品価格や設計、近所に修理店があるかを追う。",
+    "entry": "公式カレンダーから、対象品・予約・言語・費用を各回で確認。持ち込み参加とボランティアの入口がある。",
+    "duration": "3時間程度の回あり。実施回ごとに確認。",
+    "cost": "無料の回あり。部品費や寄付は各回。修理で支出を減らせる可能性はあるが報酬ではない。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "修理会の日程",
+        "url": "https://therestartproject.org/parties/"
+      },
+      {
+        "label": "地域の修理店を支えた制度の試行（終了）",
+        "url": "https://therestartproject.org/news/north-london-repair-voucher-trial-results/"
+      }
+    ],
+    "checked": "2026-12-04"
+  }
+]

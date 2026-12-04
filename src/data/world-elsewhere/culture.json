@@ -1,0 +1,218 @@
+[
+  {
+    "id": "la-art-book-fair",
+    "name": "LA Art Book Fair",
+    "country": "アメリカ・ロサンゼルス",
+    "category": "culture",
+    "headline": "自分の言葉を刷って、机一つで売ってみる",
+    "scene": "独立系の本・ZINEを作る人が集まるブックフェア。近作画像などを添えて出展を申し込める。初出展・国際出展も歓迎。",
+    "idea": "対訳の共同語彙を少部数のZINEにして、何が伝わるか値札のある場で試す。",
+    "entry": "2026年12月14日23:59 EST出展締切。応募無料、選考あり。販売前に規則・在留資格等を確認。",
+    "duration": "2027年4月2〜4日",
+    "cost": "ZINE卓の目安US$175。渡航・宿泊・印刷別。売上保証なし。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://printedmatterartbookfairs.org/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://printedmatterartbookfairs.org/faq"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "ZINE卓の目安US$175。渡航・宿泊・印刷別。売上保証なし。"
+    }
+  },
+  {
+    "id": "glasgow-zine-library",
+    "name": "Glasgow Zine Library",
+    "country": "イギリス・グラスゴー",
+    "category": "culture",
+    "headline": "本を売る前に、地域の棚に一冊置いてみる",
+    "scene": "独立出版物を読めるライブラリー。自作ZINEの寄贈や、購入候補の推薦に入口がある。",
+    "idea": "日英で意味がずれる語を一枚にし、ライブラリーで読んだ作品と並べて編集を考える。",
+    "entry": "訪問は金・土12〜18時。寄贈時は閲覧条件を確認。",
+    "duration": "開館時間内",
+    "cost": "購入候補の推薦はできるが、予算は限られ、買い取り保証なし。",
+    "status": "visit",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.glasgowzinelibrary.com/visit-us"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://www.glasgowzinelibrary.com/zine-donations"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "colorama-berlin",
+    "name": "Colorama・Experimentation Station",
+    "country": "ドイツ・ベルリン",
+    "category": "culture",
+    "headline": "色がずれる印刷機で、完璧じゃない本を作る",
+    "scene": "リソ印刷と製本の工房。初回オリエン後、Studio Passで自分の試作に使える。初心者も対象。",
+    "idea": "同じ言葉を二色で刷り、版ずれを意味のずれに見立てた小冊子を試作する。",
+    "entry": "初回オリエンが必要。予約、費用、言語を確認。受託業務には使えない。",
+    "duration": "パスは6カ月内の時間利用",
+    "cost": "予約時に要確認",
+    "status": "open",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://colorama.space/public-program/experimentation-station/"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "melbourne-esperanto",
+    "name": "世界エスペラント大会",
+    "country": "オーストラリア・メルボルン",
+    "category": "culture",
+    "headline": "母語じゃない言葉で、街を案内してもらう",
+    "scene": "講演・音楽だけでなく、エスペラントで案内される街歩きなどがある大会。",
+    "idea": "自分の造語を説明する前に、参加者は普段何の言葉が足りないと感じるか聞いてみる。",
+    "entry": "公式の参加登録と料金区分を確認。企画の条件はプログラム別。",
+    "duration": "2027年7月3〜10日",
+    "cost": "料金区分あり。該当額・渡航宿泊費は要確認。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://uk.esperanto.net/2027/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://uk.esperanto.net/2027/kotizoj"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "ems-stockholm",
+    "name": "Elektronmusikstudion（EMS）",
+    "country": "スウェーデン・ストックホルム",
+    "category": "culture",
+    "headline": "音の作家が、機材のある場所で制作にこもる",
+    "scene": "国外在住の専門的な電子音響作曲家・音響作家向けの制作枠。",
+    "idea": "同じ街の足音やアナウンスを素材に、移動する人と働く人で聞こえ方が違う音を作る。",
+    "entry": "公式は12月1日募集開始と掲載。フォームの受付状況・締切は要確認。専門経験条件あり。",
+    "duration": "対象回の日程要確認",
+    "cost": "スタジオ無償提供。渡航・宿泊・日当なし。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "スタジオ無償提供。渡航・宿泊・日当なし。"
+    }
+  },
+  {
+    "id": "berlin-school-sound",
+    "name": "Berlin School of Sound",
+    "country": "ドイツ・ベルリン",
+    "category": "culture",
+    "headline": "１２週かけて、自分の発振器とマイクを作る",
+    "scene": "初心者可の少人数電子工作。発振器や接触マイクなど、作ったものは持ち帰る。",
+    "idea": "配線に失敗した音と成功した音を採集して、失敗込みの演奏会を企画する。",
+    "entry": "定員8名。空き・使用言語を予約前に確認。",
+    "duration": "2027年1月19日〜4月6日、火曜18〜21時",
+    "cost": "€1,100、材料込みと掲載。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.berlinschoolofsound.com/product/analog-synth-making-course-berlin/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "€1,100、材料込みと掲載。"
+    }
+  },
+  {
+    "id": "risolab-nyc",
+    "name": "RisoLAB Artist Residency",
+    "country": "アメリカ・ニューヨーク",
+    "category": "culture",
+    "headline": "８週間で、自分の本を校正から印刷まで形にする",
+    "scene": "リソ印刷を習い、出版物を制作する。30ページ・230部の刊行例が公式にある。",
+    "idea": "最初の一冊で、どの版・紙・部数なら制作費を回収できるか試算する。",
+    "entry": "次期公募案内は2027年3月。印刷未経験可、関連実務3〜5年等。海外応募可。",
+    "duration": "8週間",
+    "cost": "施設・基礎資材は無償。給付・渡航・宿泊なし。",
+    "status": "research",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://risolab.sva.edu/artist-residency/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "施設・基礎資材は無償。給付・渡航・宿泊なし。"
+    }
+  },
+  {
+    "id": "fruitmarket-books",
+    "name": "Fruitmarket Artists’ Bookmarket",
+    "country": "イギリス・エディンバラ",
+    "category": "culture",
+    "headline": "作品を刷る人が、自分の言葉と値段で本を手渡す",
+    "scene": "アーティストブックのブックマーケット。卓の見学や併催ワークショップから入口を探す。",
+    "idea": "机に並ぶ部数や値付けを観察して、自分の小冊子なら印刷と販売をどう分けるか考える。",
+    "entry": "2027年の販売卓募集は締切済。今回は見学・併催企画、次回公募は別確認。",
+    "duration": "2027年2月13〜14日",
+    "cost": "締切済の卓は£140＋VAT。見学・企画の費用は各案内。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.fruitmarket.co.uk/artists-bookmarket-2027/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "締切済の卓は£140＋VAT。見学・企画の費用は各案内。"
+    }
+  },
+  {
+    "id": "sticky-institute",
+    "name": "Sticky Institute",
+    "country": "オーストラリア・メルボルン",
+    "category": "culture",
+    "headline": "駅の地下で本を刷って、10冊まで売り場に置く",
+    "scene": "コピー機、長いホチキス、断裁機、タイプライターを備えたZINEの作業場。自作の本を1タイトル10冊まで委託できる。",
+    "idea": "エスペラント大会で拾った『その言葉、こっちではこう聞こえる』を小冊子にし、少部数を店頭に置く。両企画の連携ではなく、街で別々にできること。",
+    "entry": "火〜土12〜17時の通常案内。機材利用は予約不要。販売・滞在に必要な条件は事前に確認。",
+    "duration": "1冊から試作。委託の精算期間は別。",
+    "cost": "委託は売価の20%が店手数料。完売時精算、未完売は約6カ月〜1年で売れた分を精算。売上保証なし。印刷等は要確認。",
+    "status": "open",
+    "sources": [
+      {
+        "label": "工房と営業時間",
+        "url": "https://stickyinstitute.com/faq"
+      },
+      {
+        "label": "委託・精算条件",
+        "url": "https://stickyinstitute.com/stock-with-us"
+      }
+    ],
+    "checked": "2026-12-04"
+  }
+]

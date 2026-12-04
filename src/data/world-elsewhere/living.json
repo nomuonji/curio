@@ -1,0 +1,222 @@
+[
+  {
+    "id": "svanholm",
+    "name": "Svanholm Storkollektiv",
+    "country": "デンマーク・スキビー近郊",
+    "category": "living",
+    "headline": "畑と台所の仕事から、所得を分ける暮らしに入る",
+    "scene": "所得共有と自治を掲げる共同体。農業、建物の手入れ、厨房のどれかで住人と週30時間働き、食卓を囲む。",
+    "idea": "同じ野菜が献立・仕事・地域の収入へどうつながるか、公開範囲で図にする。",
+    "entry": "1〜2カ月前を目安に応募。会話できる英語、健康保険と作業事故への備えが必要。空き・退出条件は個別確認。",
+    "duration": "週30時間。滞在期間は個別確認。",
+    "cost": "食事・宿を提供。交通・保険などは要確認。賃金の記載なし。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://svanholm.dk/english/visit-svanholm/volunteering/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://svanholm.dk/english/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "食事・宿を提供。交通・保険などは要確認。賃金の記載なし。"
+    }
+  },
+  {
+    "id": "suderbyn",
+    "name": "Suderbyn",
+    "country": "スウェーデン・ゴットランド島",
+    "category": "living",
+    "headline": "台所と会議に入って、何が仕事に数えられるか知る",
+    "scene": "料理、共用部の掃除、会議も共同体の作業。平均週20時間参加する場合と、手伝わない場合とで短期料金が変わる。",
+    "idea": "何人分の仕事を引き受けたら共同労働なのか。気づいた境界から、小さな『労働の辞典』を作る。",
+    "entry": "英語で滞在相談。短期滞在は会議で審査。堆肥トイレや共用品の条件も確認。",
+    "duration": "日帰り見学または短期14〜30日",
+    "cost": "週平均20時間の共同作業で食住費の割引。賃金ではない。料金と空きは要再確認。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://suderbyn.se/rent-and-food-prices-for-short-term-visitors-under-1-month/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://suderbyn.se/contact/apply-to-visit-and-stay/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "週平均20時間の共同作業で食住費の割引。賃金ではない。料金と空きは要再確認。"
+    }
+  },
+  {
+    "id": "mondragon-otalora",
+    "name": "MONDRAGON・Otalora",
+    "country": "スペイン・バスク州",
+    "category": "living",
+    "headline": "働く人が持ち主になる会社に、赤字の話を聞く",
+    "scene": "協同組合グループの研修施設で、仕組みと事業の説明を聞き、担当者に質問できる。",
+    "idea": "利益が出ない年に誰が何を決め、誰が損を引き受けるか。小さな制作組合に持ち帰れる制度を一つ考える。",
+    "entry": "18歳以上。英語の訪問枠あり、録音・動画撮影不可。12月14日の掲載を確認、残席は未確認。",
+    "duration": "約2時間",
+    "cost": "€30。交通費別。就労を伴わない。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.mondragon-corporation.com/visitas/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "€30。交通費別。就労を伴わない。"
+    }
+  },
+  {
+    "id": "twin-oaks",
+    "name": "Twin Oaks",
+    "country": "アメリカ・バージニア州",
+    "category": "living",
+    "headline": "誰もやりたくない仕事が、どう割り振られるか見る",
+    "scene": "住人と作業しながら会計・健康・労働・意思決定の仕組みを学び、来訪者用の住居で生活する。",
+    "idea": "仕事の配分ルールを図にする。個人の勤務や会計情報は許諾なしに記録しない。",
+    "entry": "事前申込。相部屋の場合あり。語学、外国籍の参加・在留、中途退出時の費用は要確認。",
+    "duration": "原則3週間、週38.5時間の共同作業",
+    "cost": "訪問料US$50〜250の段階制。交通別。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://twinoaks.org/twinoaks-visits-60/visit-tour/visitor-program"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://www.twinoaks.org/visit-tour-intern-join"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "訪問料US$50〜250の段階制。交通別。"
+    }
+  },
+  {
+    "id": "torri-superiore",
+    "name": "Torri Superiore",
+    "country": "イタリア・リグーリア州",
+    "category": "living",
+    "headline": "空き村を再生した宿で、厨房や補修を手伝う",
+    "scene": "住民団体が再生した中世の集落。掃除、料理、農作業や修復を部分的に手伝い、共同宿泊室に滞在する。",
+    "idea": "宿から入ったお金が何に使われるか、公開資料から追う。",
+    "entry": "公式ボランティア窓口の期間・作業・言語条件を確認。プログラム名は就労資格を意味しない。",
+    "duration": "通年型・夏季型。期間は個別確認。",
+    "cost": "通年の短時間協力型は1日€18、共同宿泊室。食事範囲は要確認。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.torri-superiore.org/en/ecovillage/volunteer-work/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://www.torri-superiore.org/en/ecovillage/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "通年の短時間協力型は1日€18、共同宿泊室。食事範囲は要確認。"
+    }
+  },
+  {
+    "id": "erraid-community-week",
+    "name": "Isle of Erraid Community Week",
+    "country": "イギリス・スコットランド",
+    "category": "living",
+    "headline": "灯台守の家から出て、薪と夕飯をみんなで用意する",
+    "scene": "潮で陸との行き来が変わる島。朝の打ち合わせから野菜作り、薪割り、動物の世話、料理へ。",
+    "idea": "お金で買うものと、自分たちの時間でまかなうものを毎日書き分ける。",
+    "entry": "公式日程・部屋を確認。英語の案内。潮位・交通と退出条件は事前確認。有料体験で別掲のボランティアではない。",
+    "duration": "1週間",
+    "cost": "相部屋£350、個室£550。宿・食事込み。",
+    "status": "visit",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://erraid.uk/community-experience-week/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://erraid.uk/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "相部屋£350、個室£550。宿・食事込み。"
+    }
+  },
+  {
+    "id": "det-self-sustaining",
+    "name": "The Self-Sustaining Village",
+    "country": "デンマーク",
+    "category": "living",
+    "headline": "一週間だけ、畑と台所で食住を交換する",
+    "scene": "野菜畑や厨房、ときに建築の手伝いに入る。日帰りではわらの家、共同の庭や排水処理を見られる。",
+    "idea": "育てる・買う・余ったら分ける、の三つで一週間の食料を記録する。",
+    "entry": "WWOOFの公式案内から空き・言語・登録条件を確認。客室または持参テント。退出条件未確認。",
+    "duration": "原則最長1週間から。週30時間。",
+    "cost": "作業に対し食住を提供。交通・保険・登録費は要確認。賃金ではない。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://selvforsyning.dk/become-a-volunteer/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://selvforsyning.dk/visit-us/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "作業に対し食住を提供。交通・保険・登録費は要確認。賃金ではない。"
+    }
+  },
+  {
+    "id": "sadhana-forest-india",
+    "name": "Sadhana Forest India",
+    "country": "インド・オーロヴィル",
+    "category": "living",
+    "headline": "森と食事を作る。持ち込みの仕事はしない",
+    "scene": "森の再生活動や厨房を手伝い、簡素な共同宿舎と植物性の食事で暮らす。運営は寄付が基盤。",
+    "idea": "現金が要る仕事と寄付や自給でまかなえる仕事を、滞在後に地図にする。",
+    "entry": "国外居住者の対象条件を公式で確認。遠隔など他の仕事の持ち込み不可。滞在中禁酒・禁煙等。",
+    "duration": "2027年2月までの一部国外居住枠で年齢により8泊または20泊以上。対象条件を要確認。",
+    "cost": "成人の食費₹600/日、共同宿舎無償、返金型の寝具預り金₹1,000。",
+    "status": "open",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://sadhanaforest.org/volunteer/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://sadhanaforest.org/visit/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "成人の食費₹600/日、共同宿舎無償、返金型の寝具預り金₹1,000。"
+    }
+  }
+]
