@@ -94,3 +94,5 @@ PR #239のX saved posts CI合格・mainマージ済み。本番デプロイは�
 - Stage 75 candidate: giant imoni festival, official excavator preparation and cooking record plus two licensed archival photographs inspected. The origin post's depicted event is not identified as the same festival. Independent editorial review and reader feedback not yet obtained; candidate render verification pending.
 
 - Stage 80 reconciliation (2026-12-05): retain optional mood/format filter and the Bates source quotation; integrate with current reader feedback and navigation. Dopa iframe stays isolated. Current CI and production verification pending.
+
+- Stage 80 follow-up: replace expired KAB coverage with the December 1 TV Asahi report; use the verified Commons 1280px rendering of the same Jingpo Lacus image, retaining original attribution and actual decode validation.
