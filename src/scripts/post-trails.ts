@@ -65,6 +65,12 @@ if(root){
  const cards=[...list.querySelectorAll<HTMLElement>('[data-trail-entry]')];
  const include=root.querySelector<HTMLInputElement>('[data-trail-include]')!;
  const empty=root.querySelector<HTMLElement>('[data-trail-empty]')!;
+ const mood=root.querySelector<HTMLSelectElement>('[data-trail-mood]')!;
+ const moodPanel=root.querySelector<HTMLElement>('[data-trail-mood-panel]')!;
+ const moodToggle=root.querySelector<HTMLButtonElement>('[data-trail-mood-toggle]')!;
+ const clearMood=root.querySelector<HTMLButtonElement>('[data-trail-clear-mood]')!;
+ const emptyMessage=root.querySelector<HTMLElement>('[data-trail-empty-message]')!;
+ const matchesMood=(c:HTMLElement)=>{const media=c.dataset.trailMedia??'text';switch(mood.value){case 'watch':return ['gallery','youtube','film','audio'].includes(media);case 'read':return ['text','quote'].includes(media)&&c.dataset.trailDemo!=='yes';case 'play':return c.dataset.trailDemo==='yes'||['mechanism','avatar','rhythm','monkey','mapgen4','pattern','fireflies'].includes(media);case 'fun':return c.dataset.trailFun==='yes';default:return true;}};
  const controls=root.querySelector<HTMLElement>('[data-trail-controls]')!;
  const position=root.querySelector<HTMLElement>('[data-trail-position]')!;
  const next=root.querySelector<HTMLButtonElement>('[data-trail-next]')!;
@@ -94,7 +100,7 @@ if(root){
    card.hidden=hidden;card.inert=hidden;
   }
   if(active){const mount=active.querySelector<HTMLElement>('[data-embed-url]');if(mount&&mount.dataset.embedState!=='failed')mountFrame(mount);}
-  empty.hidden=queue.length>0;position.textContent=sequential?(queue.length?index+1:0)+' / '+queue.length:queue.length+'件';
+  empty.hidden=queue.length>0;emptyMessage.textContent=mood.value==='all'?'新しい候補はすべて除外されています。':'この気分で表示できる記事がありません。';clearMood.hidden=mood.value==='all';moodToggle.textContent=mood.value==='all'?'気分':(mood.selectedOptions[0]?.textContent??'気分');position.textContent=sequential?(queue.length?index+1:0)+' / '+queue.length:queue.length+'件';
   prev.hidden=next.hidden=pause.hidden=!sequential;
   prev.disabled=index<=0;next.disabled=index>=queue.length-1;
   mode.textContent=sequential?'一覧で読む':'順に流す';mode.setAttribute('aria-pressed',String(!sequential));
@@ -104,7 +110,7 @@ if(root){
  const update=(keep=true)=>{
   const old=keep?queue[index]:undefined,state=reader(),stamp=(c:HTMLElement)=>state.seen?.[c.dataset.trailEntry!]||state.shown?.[c.dataset.trailEntry!]||'';
   cards.sort((a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||Number(b.dataset.edition)-Number(a.dataset.edition)||Number(!!stamp(a))-Number(!!stamp(b))||a.dataset.trailEntry!.localeCompare(b.dataset.trailEntry!));
-  queue=cards.filter(c=>include.checked||!(state.feedback?.[c.dataset.trailEntry!]||[]).some((v:string)=>v==='known'||v==='topic'));
+  queue=cards.filter(c=>matchesMood(c)&&(include.checked||!(state.feedback?.[c.dataset.trailEntry!]||[]).some((v:string)=>v==='known'||v==='topic')));
   index=Math.max(0,queue.indexOf(old!));
   if(!sequential)cards.forEach((card,i)=>{if(list.children[i]!==card)list.insertBefore(card,list.children[i]??null);});
   reset();render();
@@ -116,6 +122,9 @@ if(root){
  update(false);
  controls.dataset.trailReady='yes';
  include.addEventListener('change',()=>update(false));
+ moodToggle.addEventListener('click',()=>{moodPanel.hidden=!moodPanel.hidden;moodToggle.setAttribute('aria-expanded',String(!moodPanel.hidden));});
+ mood.addEventListener('change',()=>update(false));
+ clearMood.addEventListener('click',()=>{mood.value='all';update(false);moodToggle.focus();});
  next.addEventListener('click',()=>step(1,true));prev.addEventListener('click',()=>step(-1,true));
  pause.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('curio.trail.paused',paused?'1':'0');}catch{}reset();render();});
  mode.addEventListener('click',()=>{sequential=!sequential;try{localStorage.setItem('curio.trail.mode',sequential?'stream':'list');}catch{}update();});
@@ -138,7 +147,7 @@ if(root){
   // Network latency must not consume the reader's viewing time. A failed embed still has a readable editorial fallback.
   const embedState=card?.querySelector<HTMLElement>('[data-embed-url]')?.dataset.embedState;
   const loading=embedState==='pending'||embedState==='loading';
-  const canAdvance=readingStart&&!focused&&!interacting&&!frameActive&&!loading;
+  const canAdvance=readingStart&&!focused&&!interacting&&!frameActive&&!loading&&moodPanel.hidden;
   if(sequential&&!paused&&canAdvance&&index<queue.length-1){elapsed+=Math.min(now-last,500);if(elapsed>=duration())step(1);}
   last=now;
   if(sequential&&!paused&&index<queue.length-1)status.textContent=loading?'元投稿を読み込み中':canAdvance?'約'+Math.ceil(Math.max(0,duration()-elapsed)/1000)+'秒で次へ':'操作中・画面外では待ちます';

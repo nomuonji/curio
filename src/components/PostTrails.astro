@@ -20,9 +20,11 @@ const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
   <button type="button" data-trail-next aria-label="次の投稿" hidden={!home}>→</button>
   <button type="button" data-trail-pause aria-pressed="false" hidden={!home}>一時停止</button>
   <button type="button" data-trail-mode aria-pressed={!home}>{home?"一覧で読む":"順に流す"}</button>
+  <button type="button" data-trail-mood-toggle aria-expanded="false" aria-controls="trail-mood-panel">気分</button>
   <span class="trail-player-status" data-trail-status role="status">読み込み中</span>
+   <div id="trail-mood-panel" data-trail-mood-panel hidden><label>今の気分 <select data-trail-mood aria-label="今の気分"><option value="all">すべて（新着順）</option><option value="watch">眺める・聴く</option><option value="read">読む</option><option value="play">遊ぶ</option><option value="fun">笑い</option></select></label></div>
  </div>
- <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()} data-trail-media={e.data.media?.type??"text"}>
+ <div data-trail-list>{entries.map((e,i)=><article class="trail-card" data-trail-entry={e.id} data-entry={e.id} data-edition={e.data.edition} data-date={e.data.date.toISOString()} data-trail-media={e.data.media?.type??"text"} data-trail-kind={e.data.kind} data-trail-fun={e.data.tags.some((t:string)=>t==="笑い"||t==="ユーモア")?"yes":"no"} data-trail-demo={e.data.demo?"yes":"no"}>
  <div class="trail-date"><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time></div>
  <OriginPost post={e.data.originPost} eager={false} jumpTo={'trail-expansion-'+e.id} jumpLabel={e.data.media?"実物・関連作品へ":"記事・関連作品へ"} anchorId={'trail-origin-'+e.id}/>
  <div class="trail-expansion" id={'trail-expansion-'+e.id}>
@@ -36,8 +38,13 @@ const entries=all.filter(e=>!e.data.draft&&e.data.originPost);
  <a class="trail-manage" href={entryUrl(e.id)}>記事と出典を読む ↗</a>
  {edges.some(x=>x.from===e.id||x.to===e.id)&&<details class="trail-further"><summary>さらに関連作品を見る</summary><EditorialConnections entry={e} entries={all}/></details>}
  </div></article>)}</div>
- <p class="empty" data-trail-empty hidden>新しい候補はすべて除外されています。</p>
+ <div class="empty" data-trail-empty hidden><p data-trail-empty-message>新しい候補はすべて除外されています。</p><button type="button" data-trail-clear-mood hidden>すべての気分に戻す</button></div>
  <label class="trail-include" hidden data-trail-filter><input type="checkbox" data-trail-include/> 除外した記事も見る</label>
  {home&&<a class="trail-manage" href="/from-posts/">投稿から広がった記事の一覧 ↗</a>}
 </section>}
 <script>import '../scripts/post-trails';</script>
+
+
+<style>
+[data-trail-mood-panel]{flex:1 0 100%;padding:4px 0}[data-trail-mood-panel][hidden],[data-trail-clear-mood][hidden]{display:none}[data-trail-mood-panel] select{font:inherit;border:1px solid #d1c19a;border-radius:6px;padding:6px;background:#fffdf7;color:#463e34;max-width:100%}[data-trail-empty] p{margin:0 0 8px}[data-trail-clear-mood]{font:inherit;border:1px solid #d1c19a;padding:6px 10px;background:#fffdf7;border-radius:6px}
+</style>
