@@ -96,3 +96,5 @@ PR #239のX saved posts CI合格・mainマージ済み。本番デプロイは�
 - Stage 80 reconciliation (2026-12-05): retain optional mood/format filter and the Bates source quotation; integrate with current reader feedback and navigation. Dopa iframe stays isolated. Current CI and production verification pending.
 
 - Stage 80 follow-up: replace expired KAB coverage with the December 1 TV Asahi report; use the verified Commons 1280px rendering of the same Jingpo Lacus image, retaining original attribution and actual decode validation.
+
+- Stage 80 follow-up: the original Singing iceberg Ogg failed actual playback. Switch to the Commons-generated MP3 rendition of the same CC BY 3.0 recording; retain source, attribution and playback checks.
