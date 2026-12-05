@@ -1,0 +1,184 @@
+[
+  {
+    "id": "floating-berlin",
+    "name": "Floating University Berlin",
+    "country": "ドイツ・ベルリン",
+    "category": "art",
+    "headline": "旧空港の雨水池で種をまいて、持ち帰る種を交換する",
+    "scene": "クロイツベルクの雨水調整池で、生き物を調べ、種をまき、参加者同士で種を交換する。",
+    "idea": "日本で見慣れた雨水設備との違いを、雨の日に歩ける地図にしてみる。",
+    "entry": "区立市民大学の申込へ。英語・ドイツ語訳あり。空席は未確認。",
+    "duration": "2027年5月22日 15〜18時",
+    "cost": "€5、旅費別",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://floating-berlin.org/vhs-tours-and-workshops/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "€5、旅費別"
+    }
+  },
+  {
+    "id": "trama-viseu",
+    "name": "Projecto TRAMA",
+    "country": "ポルトガル・ヴィゼウ",
+    "category": "art",
+    "headline": "古着と紙を、段ボールの織り機にかける",
+    "scene": "亜麻糸や古着を裂いた糸、紙を織り込んで小さな布を作る。主催者は伝統の織りを照明や家具の装飾にも使う。",
+    "idea": "材料代と作業時間も記録し、小さな布を売るとしたらいくら必要か考える。",
+    "entry": "12月31日まで申込。空席・講座の対応言語は要確認。公式案内はポルトガル語。",
+    "duration": "2027年1月10日 10〜13時",
+    "cost": "€31（材料・指導・保険込み）",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.bienalarteseoficios.pt/product-page/tecer-a-mem%C3%B3ria-oficina-de-tecelagem-criativa-e-colagem"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "€31（材料・指導・保険込み）"
+    }
+  },
+  {
+    "id": "casa-wabi-puerto",
+    "name": "Fundación Casa Wabi × ArtReview",
+    "country": "メキシコ・オアハカ州",
+    "category": "art",
+    "headline": "何を作るかより、村と何を交換できるかを考える",
+    "scene": "近隣の住民と相互に意味のある企画を実施し、滞在を振り返る作品を残す。",
+    "idea": "住民が作りたいものを聞いてから、互いの土地の音を編集してみる。",
+    "entry": "掲載の公募は締切済み。国籍・分野・キャリア段階は不問、企画書は英語かスペイン語。次回募集は未確認。",
+    "duration": "過去枠は約5〜6週間",
+    "cost": "実績：個室・制作室・3食・メキシコ国内移動・事前承認制の企画支援。国際旅費は自己負担。賃金ではない。",
+    "status": "research",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://casawabi.org/en/events/fundacion-casa-wabi-artreview-prize-2026/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://casawabi.org/en/artists/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "funded",
+      "detail": "実績：個室・制作室・3食・メキシコ国内移動・事前承認制の企画支援。国際旅費は自己負担。賃金ではない。"
+    }
+  },
+  {
+    "id": "hechale-mexico",
+    "name": "Casa Hechale",
+    "country": "メキシコ・メキシコシティ",
+    "category": "art",
+    "headline": "上演前のまま、音や台詞を持っていく",
+    "scene": "滞在しながら脚本・動き・音を試し、制作チームとの個別セッションを受ける。完成や上演は必須ではない。",
+    "idea": "日本語では笑える台詞を持ち込み、別の言語だとどこで笑いが消えるのか朗読して確かめる。",
+    "entry": "英語かスペイン語で制作。2027年2〜3月枠は12月30日、4〜5月枠は2027年2月28日締切。",
+    "duration": "2週・4週",
+    "cost": "2週US$1,300〜、4週US$2,100〜。4週枠は選考で最大US$700の減免。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.casahechale.com/residency"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "2週US$1,300〜、4週US$2,100〜。4週枠は選考で最大US$700の減免。"
+    }
+  },
+  {
+    "id": "treasure-hill-taipei",
+    "name": "寶藏巖國際藝術村",
+    "country": "台湾・台北",
+    "category": "art",
+    "headline": "暮らす場所と作品を見せる場所が、同じ路地にある",
+    "scene": "保存集落の中に展示と制作拠点がある。屋外公開区画とスタジオは開放条件が別。",
+    "idea": "家・路地・展示の境目を公開区画だけ歩いて1枚のスケッチにする。住居内は撮らない。",
+    "entry": "火〜日の公開区画。これは駐村応募ではない。公式訪問案内は中国語。",
+    "duration": "屋外11〜22時、屋内11〜18時（公開区画）",
+    "cost": "催事による",
+    "status": "visit",
+    "image": {
+      "src": "/media/world/taipei.webp",
+      "alt": "夜の寶藏巖の斜面集落と近くを通る高架道路",
+      "credit": "Photo “寶藏巖-城市之光” by SYHUANG, CC BY-SA 4.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AF%B6%E8%97%8F%E5%B7%96-%E5%9F%8E%E5%B8%82%E4%B9%8B%E5%85%89.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "寶藏巖の実景。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 450
+    },
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.artistvillage.org/visit.php"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "saari-residence",
+    "name": "Saari Residence",
+    "country": "フィンランド・ミュナマキ",
+    "category": "art",
+    "headline": "田舎で一人で作り、週に一度は別分野の作家と昼を食べる",
+    "scene": "田舎の国際レジデンス。任意の昼食や発表会、地域の作家と関わる機会がある。",
+    "idea": "自作の概念を他分野の滞在者に試し、伝わったことより誤解されたことを記録する。",
+    "entry": "2027年分は募集終了。過年度は国籍不問、プロとしての芸術活動が対象、英語使用。",
+    "duration": "過年度は個人等約2カ月、チーム2〜4週間",
+    "cost": "過年度の助成は個人月€2,700〜€3,800、チーム1人週€800。生活・旅費等を含む。",
+    "status": "research",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://koneensaatio.fi/en/news/open-call-for-artists-saari-residence-2027/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://koneensaatio.fi/en/saari-residence/residency-applicants/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "funded",
+      "detail": "過年度の助成は個人月€2,700〜€3,800、チーム1人週€800。生活・旅費等を含む。"
+    }
+  },
+  {
+    "id": "acc-next-gwangju",
+    "name": "ACC NEXT Emerging Asian Artists",
+    "country": "韓国・光州",
+    "category": "art",
+    "headline": "訳しにくい言葉を、触って意味が変わる展示にする",
+    "scene": "アジアの新進作家が芸術と技術を組み合わせた試作品を制作し、展示やピッチに参加する制度。",
+    "idea": "翻訳しにくい語を来場者が別々に定義できる小さな展示を考える。",
+    "entry": "対象回は10月25日締切済。年齢・アジア国籍・展示実績の条件あり。現場言語は未確認。",
+    "duration": "2027年4〜8月は展示予定。滞在期間は別。",
+    "cost": "対象回は謝礼300万ウォン／作品、設置・材料費上限200万ウォン。対象者に渡航・宿泊支援。",
+    "status": "research",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.acc.go.kr/main/board/board.do?PID=0701&action=Read&boardID=NOTICE&idx=2866&pageIndex=1&searchText=&searchType=all"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "funded",
+      "detail": "対象回は謝礼300万ウォン／作品、設置・材料費上限200万ウォン。対象者に渡航・宿泊支援。"
+    }
+  }
+]

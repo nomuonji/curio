@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SourceMedia from '../../components/SourceMedia.astro';
 import PickActions from '../../components/PickActions.astro';
-import PickCard from '../../components/PickCard.astro';
+import ReaderCard from '../../components/ReaderCard.astro';
 import OriginPost from '../../components/OriginPost.astro';
 import TrailBranches from '../../components/TrailBranches.astro';
 import EditorialConnections from '../../components/EditorialConnections.astro';
@@ -28,14 +28,14 @@ const d=entry.data;
  {(d.creator||d.access||d.language||d.originalDate)&&<p class="pick-facts article-facts">{[d.creator,d.originalDate,d.language,d.access].filter(Boolean).join(' · ')}</p>}
  <div class="prose"><Content />{d.sources.length>0 && <section class="source-box"><h2>参照した情報</h2>{d.sources.map(s=><p><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></p>)}</section>}</div>
  <EditorialConnections entry={entry} entries={all}/>
- <PickActions entry={entry}/>{d.verification&&<p class="pick-facts">確認範囲：{d.verification}（{d.checked}）</p>}
+ <PickActions entry={entry} primary={false}/>{d.verification&&<details class="verification"><summary>確認範囲・更新日</summary><p>{d.verification}（{d.checked}）</p></details>}
  <nav class="article-navigation" aria-label="次に読む">
  {previous && <a class="article-step" href={entryUrl(previous.id)}><span>← 前の記事</span><strong>{previous.data.title}</strong></a>}
  {next && <a class="article-step" href={entryUrl(next.id)}><span>次の記事 →</span><strong>{next.data.title}</strong></a>}
  </nav>
  <div class="article-actions"><a class="all-entries" href="/browse/">記事一覧へ</a>{randomUrls.length>0 && <a class="random" id="article-random" data-random-urls={JSON.stringify(randomUrls)} href={randomUrls[0]}>過去から別の寄り道 ↗</a>}</div>
  </article>
- {related.length>0 && <section class="related"><h2 class="notepaper">もうちょっと寄り道。</h2><div class="picks">{related.map(e=><PickCard entry={e}/>)}</div></section>}
+ {related.length>0 && <section class="related"><h2 class="notepaper">もうちょっと寄り道。</h2><div class="reader-card-grid">{related.map(e=><ReaderCard entry={e}/>)}</div></section>}
  <a class="back" href="/browse/">← 記事一覧へ</a>
 </Base>
 

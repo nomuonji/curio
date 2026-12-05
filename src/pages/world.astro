@@ -1,0 +1,533 @@
+---
+import Base from '../layouts/Base.astro';
+import seed from '../data/world-elsewhere/seed.json';
+const economyLabels = {
+ paid:'報酬あり',
+ funded:'助成・制作支援あり',
+ sales:'販売・委託の窓口あり',
+ offset:'食住などの費用を補える',
+ 'out-of-pocket':'参加者負担',
+ unconfirmed:'未確認',
+} as const;
+type Economy = {kind:keyof typeof economyLabels;detail:string};
+type WorldVideo = {id:string;title:string;sourceUrl:string;credit:string};
+type Entry = {id:string;name:string;country:string;category:string;headline:string;scene:string;idea:string;entry:string;duration:string;cost:string;status:string;sources:{label:string;url:string}[];checked:string;economy?:Economy;image?:{src:string;alt:string;credit:string;sourceUrl:string;licenseUrl:string;note?:string;width?:number;height?:number};videos?:WorldVideo[]};
+const themes = [{id:'art',label:'社会芸術'},{id:'thought',label:'思想と宗教'},{id:'living',label:'別の暮らし'},{id:'hack',label:'社会と技術'},{id:'culture',label:'地下文化'},{id:'craft',label:'修行と創作'}];
+const batches=import.meta.glob('../data/world-elsewhere/{art,thought,living,hack,culture}.json',{eager:true,import:'default'});
+const entries:Entry[] = [...seed as Entry[]];
+for (const [path,batch] of Object.entries(batches)) {
+ if (!Array.isArray(batch)) throw new Error('World feature batch must be an array: '+path);
+ entries.push(...batch);
+}
+const statusLabels:Record<string,string>={application:'応募・選考',event:'イベント参加',visit:'訪問',open:'参加方法あり',research:'参加条件未確認'};
+const seen=new Set<string>();
+for(const item of entries){
+ if(!item || typeof item.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || seen.has(item.id) || themes.some(t=>t.id===item.id) || !themes.some(t=>t.id===item.category) || !item.name || !item.country || !item.headline || !item.scene || !item.idea || !item.entry || !item.cost || !item.duration || !/^\d{4}-\d{2}-\d{2}$/.test(item.checked) || !item.sources?.length || item.sources.some(s=>!s.label||!/^https:\/\//.test(s.url))) throw new Error('Invalid world feature entry: '+item?.id);
+ if (!Object.hasOwn(statusLabels,item.status)) throw new Error('Invalid world feature status: '+item.id);
+ if (item.economy !== undefined && (!item.economy || !Object.hasOwn(economyLabels,item.economy.kind) || typeof item.economy.detail !== 'string' || !item.economy.detail.trim())) throw new Error('Invalid world feature economy: '+item.id);
+ if (item.image && (!item.image.src || !item.image.alt || !item.image.credit || !/^https:\/\//.test(item.image.sourceUrl) || !/^https:\/\//.test(item.image.licenseUrl) || !item.image.width || !item.image.height)) throw new Error('World feature image needs dimensions, alt text, source credit and license: '+item.id);
+ if (item.videos && item.videos.some(video=>!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || !video.credit || !/^https:\/\//.test(video.sourceUrl))) throw new Error('World feature video needs a valid id, title, official source and credit: '+item.id);
+ seen.add(item.id);
+}
+const melbournePair = seen.has('melbourne-esperanto') && seen.has('sticky-institute');
+const featuredIds = ['torri-superiore','taize-week','sticky-institute'];
+const featured = featuredIds.map(id=>entries.find(entry=>entry.id===id)).filter((entry):entry is Entry=>!!entry && !!(entry.image || entry.videos?.length));
+const economyKind = (entry:Entry) => entry.economy?.kind ?? 'unconfirmed';
+const categoryLabel = (id:string) => themes.find(theme=>theme.id===id)?.label ?? id;
+const economyGlyph = (entry:Entry) => economyKind(entry)==='funded'?'＋':economyKind(entry)==='sales'?'↗':economyKind(entry)==='offset'?'⇄':economyKind(entry)==='paid'?'¥':economyKind(entry)==='out-of-pocket'?'¥':'？';
+---
+<Base title="世界の入り口 — curio" description="観光ではなく、世界の別の生き方に入り込むための寄り道。">
+<section class="world">
+ <header class="world-intro">
+  <a class="back-link" href="/">← curio 新着</a>
+  <div class="intro-title"><p class="eyebrow">FIELD NOTES / WORLD ELSEWHERE</p><h1>世界の入り口。</h1></div>
+  <div class="hero-note"><p class="intro-copy">参加できる場所を{entries.length}件。活動・時期・費用を見比べられます。</p><a class="quick-list" href="#world-list">一覧へ <span aria-hidden="true">↓</span></a></div>
+ </header>
+ {featured.length>0 && <section class="front-doors" aria-labelledby="front-doors-title">
+  <div class="section-kicker"><h2 id="front-doors-title">場所の写真と記録映像</h2></div>
+  <div class="front-door-list">{featured.map((e,index)=><article class="front-door" data-feature-id={e.id}>
+   {e.image && <figure class="feature-image">
+    <img src={e.image.src} alt={e.image.alt} width={e.image.width} height={e.image.height} loading={index===0?'eager':'lazy'} decoding="async" fetchpriority={index===0?'high':'auto'} referrerpolicy="no-referrer" />
+    <figcaption><span>{e.image.note}</span><small><a href={e.image.sourceUrl} target="_blank" rel="noopener noreferrer">{e.image.credit}</a> · <a href={e.image.licenseUrl} target="_blank" rel="noopener noreferrer">利用条件 ↗</a></small></figcaption>
+   </figure>}
+   {e.videos?.map(video=><figure class="feature-video"><div class="world-video-frame" data-world-video>
+    <div class="video-wait"><span aria-hidden="true">▶</span><p>公式の過去記録映像 · {video.title}</p><button type="button" data-world-play-video data-embed-id={video.id} data-video-title={video.title} aria-label={'公式動画プレーヤーを開く：'+video.title}>動画プレーヤーを開く</button></div>
+   </div><figcaption><span>{video.credit}</span> · <a href={video.sourceUrl} target="_blank" rel="noopener noreferrer">公式動画を直接開く ↗</a></figcaption></figure>)}
+   <div class="door-copy"><p class="door-category">{categoryLabel(e.category)} · {statusLabels[e.status]||'参加条件未確認'}</p>
+    <p class="door-place">{e.country}</p><h3><a href={'#'+e.id}>{e.name}</a></h3><p class="door-action">{e.scene}</p>
+    <dl class="door-facts"><div><dt>時期</dt><dd>{e.duration}</dd></div><div><dt>費用</dt><dd>{e.cost}</dd></div></dl>
+    <p class:list={['economy-badge','kind-'+economyKind(e)]}><span aria-hidden="true">{economyGlyph(e)}</span>{economyLabels[economyKind(e)]}</p>
+    <a class="door-open" href={'#'+e.id}>活動の詳細を見る <span aria-hidden="true">↓</span></a>
+   </div>
+  </article>)}</div>
+ </section>}
+ {melbournePair && <aside class="city-pair" aria-labelledby="melbourne-pair"><div><p class="eyebrow">ひとつの街、ふたつの入口</p><h2 id="melbourne-pair">ことばを話す。ZINEをつくる。</h2><p>どちらもメルボルン。同じ場所を訪れて文化を受け取るだけではなく、会話と小冊子をつくる体験へ。</p></div><ul><li><a href="#melbourne-esperanto">世界エスペラント大会へ <span aria-hidden="true">↘</span></a></li><li><a href="#sticky-institute">Sticky Instituteへ <span aria-hidden="true">↘</span></a></li></ul></aside>}
+ <nav class="themes" aria-label="活動テーマ">{themes.filter(t=>entries.some(e=>e.category===t.id)).map(t=><a href={'#'+t.id}>{t.label}</a>)}</nav>
+ <p class="list-intro" id="world-list">場所・活動・期間・費用区分はカードの表に表示。参加条件と出典を開いて確認できます。</p>
+ {themes.filter(t=>entries.some(e=>e.category===t.id)).map(t=><section class="theme" id={t.id}>
+  <div class="theme-title"><h2>{t.label}</h2><span class="theme-count">{entries.filter(e=>e.category===t.id).length}件</span></div>
+  <div class="world-grid">{entries.filter(e=>e.category===t.id).map(e=><article id={e.id} class="world-card" data-world-card={e.id}>
+   {e.image && <figure class="card-image"><img src={e.image.src} alt={e.image.alt} width={e.image.width} height={e.image.height} loading="lazy" decoding="async" referrerpolicy="no-referrer"/><figcaption><span>{e.image.note}</span> · <a href={e.image.sourceUrl} target="_blank" rel="noopener noreferrer">{e.image.credit}</a> · <a href={e.image.licenseUrl} target="_blank" rel="noopener noreferrer">利用条件</a></figcaption></figure>}
+   {e.videos?.map(video=><figure class="card-video"><div class="world-video-frame" data-world-video><div class="video-wait"><span aria-hidden="true">▶</span><p>公式の過去記録映像 · {video.title}</p><button type="button" data-world-play-video data-embed-id={video.id} data-video-title={video.title} aria-label={'公式動画プレーヤーを開く：'+video.title}>動画プレーヤーを開く</button></div></div><figcaption><span>{video.credit}</span> · <a href={video.sourceUrl} target="_blank" rel="noopener noreferrer">公式動画を直接開く ↗</a></figcaption></figure>)}
+   <div class="card-content">
+    <p class="card-place"><span aria-hidden="true">⌖</span>{e.country}</p>
+    <p class="card-status">{categoryLabel(e.category)} <span aria-hidden="true">/</span> {statusLabels[e.status]||'参加条件未確認'}</p>
+    <h3>{e.headline}</h3><p class="card-name">{e.name}</p>
+    <div class="card-activity"><span>実際の活動</span><p>{e.scene}</p></div>
+    <dl class="card-facts"><div><dt>いつ</dt><dd>{e.duration}</dd></div><div><dt>費用</dt><dd>{e.cost}</dd></div></dl>
+    <p class:list={['economy-badge','kind-'+economyKind(e)]}><span aria-hidden="true">{economyGlyph(e)}</span>{economyLabels[economyKind(e)]}</p>
+    <details><summary>参加条件・提案・詳細</summary><div class="detail-copy"><p><strong>実際の活動</strong><br/>{e.scene}</p><p><strong>ここで何をする？（編集部の提案）</strong><br/>{e.idea}</p><p>{e.entry}</p><dl><dt>期間</dt><dd>{e.duration}</dd><dt>費用</dt><dd>{e.cost}</dd><dt>活動とお金</dt><dd class="economy"><strong>{economyLabels[economyKind(e)]}</strong>{e.economy && <p>{e.economy.detail}</p>}</dd></dl><p class="checked">資料確認：{e.checked} ／ 空席・参加可否の保証なし</p></div></details>
+    <div class="sources">{e.sources.map(s=><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div>
+   </div>
+  </article>)}</div>
+ </section>)}
+ <p class="footnote">「ここで何をする？」は編集部の提案であり、団体の提供プログラムや受入確約ではありません。食事や宿泊の提供は賃金ではなく、販売・委託の機会は売上の保証ではありません。参加条件・費用・渡航資格は各自で最新の公式資料を確認してください。</p>
+</section>
+</Base>
+<style>
+.world {
+  --ink: #252c2e;
+  --edge: #d8d0c4;
+  --accent: #b54a31;
+  max-width: 1160px;
+  margin: auto;
+  padding: clamp(14px, 3.8vw, 48px);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.world * { box-sizing: border-box; }
+.world-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+  column-gap: clamp(16px, 4vw, 46px);
+  align-items: end;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.back-link {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  width: max-content;
+  min-height: 36px;
+  align-items: center;
+  color: inherit;
+  font-size: .88rem;
+  text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.intro-title { padding: 3px 0; }
+.world .eyebrow {
+  margin: 0;
+  color: #56636a;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.world-intro h1 {
+  margin: .25rem 0 .15rem;
+  color: #172a33;
+  font-size: clamp(2rem, 6.5vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+.hero-note { display: flex; align-items: center; gap: 12px; }
+.intro-copy { flex: 1; margin: 0; color: #39464a; font-size: .9rem; }
+.quick-list {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #233c43;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.quick-list:hover { background: #36565c; }
+.front-doors { margin: 10px 0; }
+.section-kicker { margin-bottom: 8px; }
+.section-kicker h2 {
+  margin: .2rem 0 0;
+  color: #172a33;
+  font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.front-door-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.front-door, .world-card {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #dad1c5;
+  border-radius: 14px;
+  background: #fffdfa;
+  box-shadow: 0 3px 12px #2a25150b;
+}
+.feature-image, .feature-video, .card-image, .card-video { margin: 0; }
+.feature-image img, .card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  background: #e6e0d6;
+}
+.feature-image figcaption, .card-image figcaption,
+.feature-video figcaption, .card-video figcaption {
+  padding: 5px 9px 7px;
+  color: #596064;
+  font-size: .64rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.feature-image figcaption span, .card-image figcaption span,
+.feature-video figcaption span, .card-video figcaption span { display: block; color: #343d40; }
+.feature-image a, .card-image a, .feature-video a, .card-video a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.door-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px 13px;
+}
+.door-category { margin: 0; color: #5b6468; font-size: .68rem; font-weight: 700; }
+.door-place { margin: 0; color: var(--accent); font-size: .8rem; font-weight: 800; }
+.door-copy h3 { margin: 0; font-size: 1rem; line-height: 1.25; letter-spacing: -.025em; }
+.door-copy h3 a { color: inherit; text-decoration: none; }
+.door-copy h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.door-action {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 1px 0 0;
+  font-size: .76rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.door-facts { display: grid; gap: 5px; margin: 3px 0 0; }
+.door-facts div { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 7px; align-items: start; }
+.door-facts dt, .door-facts dd { margin: 0; font-size: .68rem; line-height: 1.35; }
+.door-facts dt { color: #596064; font-weight: 800; }
+.door-facts dd {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.economy-badge {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 4px 9px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  font-size: .71rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.economy-badge > span {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--economy-ink);
+  color: #fff;
+  font-size: .65rem;
+}
+.kind-funded { --economy-ink: #296353; color: #296353; background: #eef7f2; }
+.kind-sales { --economy-ink: #87481d; color: #87481d; background: #fff2df; }
+.kind-offset { --economy-ink: #345a78; color: #345a78; background: #edf5fb; }
+.kind-paid { --economy-ink: #5e4a83; color: #5e4a83; background: #f4effa; }
+.kind-out-of-pocket { --economy-ink: #7d4934; color: #7d4934; background: #fff0e8; }
+.kind-unconfirmed { --economy-ink: #5d6568; color: #5d6568; background: #f1f2f2; }
+.door-open {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #233c43;
+  color: #fff;
+  font-size: .74rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.door-open:hover { background: #36565c; }
+.world-video-frame {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2a4851, #385e5d 55%, #916c45);
+  color: white;
+}
+.video-wait {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.video-wait > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #ffffffaa;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+.video-wait p { margin: 0; font-size: .75rem; font-weight: 700; }
+.video-wait button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid white;
+  border-radius: 5px;
+  background: #fff;
+  color: #233c43;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.video-wait button:hover { background: #f2e7d4; }
+.world-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.city-pair {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 13px 16px;
+  border: 1px solid #e8c89b;
+  border-left: 5px solid #b77937;
+  border-radius: 10px;
+  background: #fff8ed;
+}
+.city-pair h2 { margin: .25rem 0; font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.15; }
+.city-pair p:not(.eyebrow) { margin: 0; font-size: .82rem; }
+.city-pair ul { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.city-pair a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #7a451c;
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.city-pair a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.themes { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 5px; }
+.themes a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #9ca7a4;
+  border-radius: 99px;
+  background: #fff;
+  color: #304347;
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.themes a:hover, .themes a:focus-visible { border-color: #233c43; background: #233c43; color: white; }
+.list-intro { margin: 8px 0 0; color: #596064; font-size: .76rem; }
+.theme { scroll-margin-top: 6rem; margin: 26px 0; }
+.theme-title {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #34494d;
+}
+.theme-title h2 { margin: 0; font-size: 1.42rem; line-height: 1.2; letter-spacing: -.04em; }
+.theme-count { margin-left: auto; color: #61696b; font-size: .67rem; font-weight: 800; letter-spacing: .09em; }
+.world-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.world-card { scroll-margin-top: 6rem; }
+.card-content { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 13px; }
+.card-place { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: #34535b; font-size: .75rem; font-weight: 800; line-height: 1.4; }
+.card-place span { color: var(--accent); font-size: 1rem; line-height: 1; }
+.card-status { margin: 0; color: #737b7d; font-size: .65rem; font-weight: 700; letter-spacing: .02em; }
+.world-card h3 { margin: 0; font-size: 1.06rem; line-height: 1.35; letter-spacing: -.02em; }
+.card-name { margin: -4px 0 0; color: #676f70; font-size: .73rem; font-weight: 700; }
+.card-activity {
+  width: 100%;
+  padding: 8px 9px;
+  border-left: 3px solid #bd6c47;
+  border-radius: 0 6px 6px 0;
+  background: #f8eee4;
+}
+.card-activity > span { display: block; margin-bottom: 3px; color: #87513a; font-size: .64rem; font-weight: 900; letter-spacing: .08em; }
+.card-activity p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: .77rem;
+  line-height: 1.46;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.card-facts { display: grid; gap: 5px; width: 100%; margin: 0; }
+.card-facts div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 7px; padding-bottom: 5px; border-bottom: 1px solid #ebe5dc; }
+.card-facts dt, .card-facts dd { margin: 0; font-size: .73rem; line-height: 1.4; }
+.card-facts dt { color: #596064; font-weight: 800; }
+.card-facts dd {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.world-card details { width: 100%; border-top: 1px solid #e0d8cd; }
+.world-card summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  font-size: .78rem;
+  font-weight: 800;
+  list-style: none;
+}
+.world-card summary::-webkit-details-marker { display: none; }
+.world-card summary:after { content: '＋'; margin-left: auto; color: #8f4d34; font-size: 1rem; }
+.world-card details[open] summary:after { content: '−'; }
+.world-card summary:focus-visible, .world a:focus-visible, .world button:focus-visible {
+  outline: 3px solid #397892;
+  outline-offset: 3px;
+}
+.detail-copy p { margin: 0 0 8px; font-size: .78rem; }
+.detail-copy dl { display: grid; grid-template-columns: 53px minmax(0, 1fr); gap: 5px 8px; margin: 0; }
+.detail-copy dt, .detail-copy dd { margin: 0; font-size: .75rem; }
+.detail-copy dt { color: #626b6d; font-weight: 800; }
+.detail-copy dd { overflow-wrap: anywhere; }
+.detail-copy .economy p { margin: 3px 0 0; font-size: .73rem; }
+.checked { margin: 8px 0 10px !important; color: #6a7375; font-size: .65rem !important; }
+.sources { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: auto; }
+.sources a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid #9eaca7;
+  border-radius: 5px;
+  color: #31574d;
+  font-size: .7rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.sources a:hover { background: #edf3ee; text-decoration: underline; text-underline-offset: 2px; }
+.footnote { max-width: 62rem; margin: 24px auto 8px; padding: 12px; border-top: 1px solid var(--edge); color: #596064; font-size: .75rem; }
+@media (max-width: 760px) {
+  .world-intro { display: grid; grid-template-columns: 1fr; gap: 3px; padding-bottom: 9px; }
+  .back-link { grid-column: 1; grid-row: 1; min-height: 32px; font-size: .78rem; }
+  .intro-title { grid-column: 1; grid-row: 2; padding: 0; }
+  .intro-title .eyebrow { display: none; }
+  .world-intro h1 { margin: 0; font-size: clamp(1.9rem, 8vw, 2.2rem); line-height: 1; white-space: nowrap; }
+  .hero-note { grid-column: 1; grid-row: 3; gap: 7px; }
+  .intro-copy { font-size: .72rem; line-height: 1.25; }
+  .quick-list { min-height: 40px; padding: 0 9px; font-size: .68rem; }
+  .front-doors { margin: 7px 0; }
+  .section-kicker { margin-bottom: 6px; }
+  .section-kicker h2 { font-size: 1.2rem; }
+  .front-door-list {
+    grid-auto-columns: minmax(75%, 300px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0 0 7px;
+    scrollbar-width: thin;
+  }
+  .front-door { scroll-snap-align: start; }
+  .door-copy { gap: 4px; padding: 9px 10px 10px; }
+  .door-copy h3 { font-size: .94rem; }
+  .door-action { -webkit-line-clamp: 2; }
+  .door-facts dd { -webkit-line-clamp: 2; }
+  .city-pair { grid-template-columns: 1fr; gap: 2px; padding: 11px 13px; }
+  .city-pair ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+  .city-pair a { min-height: 44px; font-size: .7rem; }
+  .themes { gap: 6px; margin-top: 12px; }
+  .themes a { min-height: 40px; padding: 0 10px; font-size: .73rem; }
+  .theme { margin: 20px 0; }
+  .world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card-content { gap: 6px; padding: 10px; }
+  .world-card h3 { font-size: .94rem; }
+  .card-place { font-size: .68rem; }
+  .card-status { font-size: .59rem; }
+  .card-activity { padding: 7px; }
+  .card-activity p { font-size: .7rem; -webkit-line-clamp: 3; }
+  .card-facts div { grid-template-columns: 31px minmax(0, 1fr); gap: 5px; }
+  .card-facts dt, .card-facts dd { font-size: .67rem; }
+  .economy-badge { gap: 4px; padding: 3px 7px; font-size: .65rem; }
+  .economy-badge > span { width: 15px; height: 15px; font-size: .58rem; }
+  .sources a { min-height: 42px; padding: 0 6px; font-size: .64rem; }
+}
+@media (max-width: 410px) {
+  .world { padding: 12px; }
+  .world-intro h1 { font-size: 2.08rem; }
+  .front-door-list { grid-auto-columns: minmax(82%, 286px); }
+  .world-grid { grid-template-columns: 1fr; gap: 10px; }
+  .world-card { display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+  .card-image, .card-video { grid-column: 1 / -1; }
+  .card-content { grid-column: 1 / -1; }
+  .card-activity p { -webkit-line-clamp: 3; }
+  .feature-image img { aspect-ratio: 1.75; }
+}
+@media (min-width: 1000px) {
+  .world-card:hover, .front-door:hover {
+    border-color: #8b9b98;
+    box-shadow: 0 7px 20px #2a251512;
+    transform: translateY(-1px);
+    transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+<script>
+// Isolated selector: global ReaderState intentionally autoplays other selected sources.
+document.addEventListener('click',event=>{
+ const button=(event.target as HTMLElement).closest<HTMLButtonElement>('[data-world-play-video]');
+ if(!button||!button.dataset.embedId)return;
+ const host=button.closest<HTMLElement>('[data-world-video]');
+ if(!host||host.querySelector('iframe'))return;
+ const iframe=document.createElement('iframe');
+ iframe.src='https://www.youtube-nocookie.com/embed/'+button.dataset.embedId+'?rel=0';
+ iframe.title=button.dataset.videoTitle||'公式動画';
+ iframe.loading='lazy';
+ iframe.allow='encrypted-media; picture-in-picture; fullscreen';
+ iframe.referrerPolicy='strict-origin-when-cross-origin';
+ iframe.allowFullscreen=true;
+ host.replaceChildren(iframe);
+ iframe.focus({preventScroll:true});
+});
+</script>

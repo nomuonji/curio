@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import PickCard from '../components/PickCard.astro';
+import ReaderCard from '../components/ReaderCard.astro';
 import {getEntries} from '../lib/entries';
 const entries=await getEntries();
 ---
 <Base title="保存したもの | curio" noindex={true}>
- <section data-saved-page><div class="section-head"><h1 class="notepaper">あとで見る。</h1><span data-saved-count>0件</span></div><p>保存・評価はこの端末内だけにあります。エージェントに渡すときは評価ファイルをダウンロードできます。</p>
- <div class="pick-actions"><button type="button" class="station-read" data-export>評価・保存データを書き出す</button><a class="pick-open" href="/history/">最近の寄り道を見る ↗</a></div>
- <div class="picks saved-grid">{entries.map(entry=><div data-saved-item={entry.id} hidden><PickCard entry={entry}/></div>)}</div>
+ <section data-saved-page><div class="section-head"><h1 class="notepaper">あとで見る。</h1><span data-saved-count>0件</span></div><nav class="reader-library-nav" aria-label="自分のライブラリ"><a href="/saved/" aria-current="page">保存</a><a href="/history/">履歴</a></nav>
+ <p class="reader-library-note">気に入った作品を、また好きなときに。</p>
+ <div class="reader-card-grid saved-grid">{entries.map(entry=><div data-saved-item={entry.id} hidden><ReaderCard entry={entry}/></div>)}</div>
  <p class="empty" data-saved-empty>まだ保存されたものはありません。<a href="/">拾いものを見る ↗</a></p>
- <noscript>保存機能はJavaScriptが必要です。</noscript></section>
+ <details class="reader-data"><summary>端末データの管理</summary><p>保存・評価・履歴はこの端末だけにあります。エージェントに渡す場合のみファイルを書き出してください。</p><button type="button" class="station-read" data-export>評価・保存データを書き出す</button></details><noscript>保存機能はJavaScriptが必要です。</noscript></section>
 </Base>

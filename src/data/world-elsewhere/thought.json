@@ -1,0 +1,218 @@
+[
+  {
+    "id": "iona-abbey-work",
+    "name": "Iona Abbey・住み込みボランティア",
+    "country": "イギリス・スコットランド アイオナ島",
+    "category": "thought",
+    "headline": "祈りの場に泊まって、台所や売店を回す側に入る",
+    "scene": "修道院の滞在施設を厨房・客室・売店などで支える住み込み枠。共同体がどう成り立つか、実際の仕事に入って見られる。",
+    "idea": "礼拝とは別に、この場所を毎日開けるための仕事を一日の順序で書き出す。",
+    "entry": "主募集は11月16日に終了。公式は後着応募も検討と案内。空き・仕事内容・在留要件は個別確認。",
+    "duration": "2027年の枠は6〜12週",
+    "cost": "宿・食事と、英本土の出発地点から島までの交通費を領収書に基づき支援。賃金ではない。",
+    "status": "application",
+    "image": {
+      "src": "/media/world/iona.webp",
+      "alt": "補修足場のある塔を含むアイオナ修道院の石造りの建物",
+      "credit": "Photo “Iona Abbey” by Mike Beltzner, CC BY-SA 2.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IonaAbbey.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "アイオナ修道院の実景。塔に補修足場が見えます。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 600
+    },
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://iona.org.uk/about/volunteer/"
+      },
+      {
+        "label": "別枠の有給職",
+        "url": "https://iona.org.uk/about/vacancies/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "offset",
+      "detail": "宿・食事と、英本土の出発地点から島までの交通費を領収書に基づき支援。賃金ではない。 同団体に有給職の募集もあるが別枠で、信仰・就労条件あり。"
+    }
+  },
+  {
+    "id": "grandchamp-retreat",
+    "name": "Communauté de Grandchamp",
+    "country": "スイス・グランシャン",
+    "category": "thought",
+    "headline": "静かな食卓に座って、言葉を使わない時間を持つ",
+    "scene": "礼拝・静かな食事・ひとりで考える時間のある、キリスト教共同体のゲスト滞在。",
+    "idea": "議論したい問いを一つだけ持って行き、人と話さない時間にどう変わるか記録する。",
+    "entry": "公式のゲスト案内で申込・日程・言語を確認。空きと退出条件は未確認。",
+    "duration": "泊まり方は個別確認",
+    "cost": "1泊3食CHF70〜90の目安。所得が少ない人向けの目安CHF30〜40。",
+    "status": "visit",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.grandchamp.org/en/guest-in-grandchamp/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "1泊3食CHF70〜90の目安。所得が少ない人向けの目安CHF30〜40。"
+    }
+  },
+  {
+    "id": "waterperry-economics",
+    "name": "Waterperry・Economics with Justice",
+    "country": "イギリス・オックスフォードシャー",
+    "category": "thought",
+    "headline": "正義の話を、お金の配分から始める",
+    "scene": "Waterperry Houseで開かれる、法・正義・経済の関係を考える滞在型ゼミ。",
+    "idea": "共同体で赤字が出たとき誰が被るかという具体例を持ち込み、どんな答えが返るかメモする。",
+    "entry": "開催元への申込導線から空きと費用、滞在形式を確認。案内は英語。",
+    "duration": "2027年2月1〜4日",
+    "cost": "宿食込み£260、2週間超前の申込みは£240と掲載。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.waterperrygardens.co.uk/event/economics-with-justice/"
+      },
+      {
+        "label": "主催者の予約と料金",
+        "url": "https://www.schoolofphilosophy.org/retreats/summer-retreat-waterperry-2026"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "宿食込み£260、2週間超前の申込みは£240と掲載。 仕事紹介・報酬はない。"
+    }
+  },
+  {
+    "id": "taize-week",
+    "name": "Communauté de Taizé",
+    "country": "フランス・テゼ",
+    "category": "thought",
+    "headline": "旅の途中で座る側から、食事を配る側に移る",
+    "scene": "共同の祈りや小グループ、食事、日常の共同作業に加わる滞在。滞在方法は年齢や時期で異なる。",
+    "idea": "自分の宗教観を説明するより、初対面の人と日課を一緒に回してから、違いを話す。",
+    "entry": "公式の訪問案内で年齢別の条件と申込、滞在費を確認。",
+    "duration": "対象期・年齢別。週単位の案内あり。",
+    "cost": "参加者の寄付・負担と連帯基金で運営。金額は対象区分別。賃金ではない。",
+    "status": "application",
+    "image": {
+      "src": "/media/world/taize-church.webp",
+      "alt": "テゼ共同体の和解の教会の外観",
+      "credit": "Photo “Taizé.Eglise.Monastère” by Klodo6975, CC BY-SA 4.0, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taiz%C3%A9.Eglise.Monast%C3%A8re.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "テゼの会場の実景。表示時にトリミング。元写真を縮小・WebP変換しています。",
+      "width": 800,
+      "height": 600
+    },
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.taize.fr/en/"
+      },
+      {
+        "label": "開催・参加の補足",
+        "url": "https://www.taize.fr/zh_Hant/financial-contribution/en"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "参加者の寄付・負担と連帯基金で運営。金額は対象区分別。賃金ではない。"
+    }
+  },
+  {
+    "id": "pluscarden",
+    "name": "Pluscarden Abbey",
+    "country": "イギリス・スコットランド",
+    "category": "thought",
+    "headline": "講師のいない修道院で、鐘に生活を合わせる",
+    "scene": "読書とひとりの時間を自分で組み、祈りやミサ、可能なら日常作業に加わる。指導付き講座ではない。",
+    "idea": "時計ではなく、共同の祈りを目印に同じ本を読み続けてみる。",
+    "entry": "泊まる条件と言語は個別確認。宿・食事の方式が男女で異なる。",
+    "duration": "最短2泊、4日以上推奨。初回最長2週間。",
+    "cost": "定額なし、任意寄付。",
+    "status": "application",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.pluscardenabbey.org/retreats"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "wat-pah-nanachat",
+    "name": "Wat Pah Nanachat",
+    "country": "タイ・ウボンラーチャターニー",
+    "category": "thought",
+    "headline": "森でまず半日、泊まるなら生活の規律に入る",
+    "scene": "英語で教える森林僧院。午前中は教えを聞く入口があり、宿泊では八戒を守り午後の食事は控える。",
+    "idea": "泊まる前に、午前だけ訪ねて日課が自分に合うか見る。",
+    "entry": "日帰りは公式案内上6〜18時。宿泊は事前申請、具体的な資格・滞在費は要確認。",
+    "duration": "日帰り可。宿泊は最初3日、延長は許可制。",
+    "cost": "要確認",
+    "status": "visit",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.watpahnanachat.org/about"
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  {
+    "id": "plum-village-day",
+    "name": "Plum Village",
+    "country": "フランス・ドルドーニュ周辺",
+    "category": "thought",
+    "headline": "森をゆっくり歩き、昼は同じ広間で食べる",
+    "scene": "一般公開の一日。歩行瞑想、法話、ヴィーガンの昼食、少人数の対話がある。",
+    "idea": "いきなり長く泊まらず、歩く速さや食事の取り方を一日だけ変えてみる。",
+    "entry": "3地区の会場を巡回。最新日程と会場、仏・英・越の法話に応じた通訳を確認。",
+    "duration": "日帰り。宿泊は原則1週間から別予約。",
+    "cost": "推奨寄付€20〜35。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://plumvillage.org/retreats/days-of-mindfulness"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "推奨寄付€20〜35。"
+    }
+  },
+  {
+    "id": "dechen-writing",
+    "name": "Dechen Chöling",
+    "country": "フランス・リムーザン",
+    "category": "thought",
+    "headline": "座禅と執筆を行き来して、書きかけを一つ終わらせる",
+    "scene": "野外実習、個人執筆、講師との面談がある年越しの執筆リトリート。瞑想・執筆経験は不要と案内。",
+    "idea": "私生活を取材対象にせず、書きかけを持ち込み一稿だけ仕上げる。",
+    "entry": "仏語、申込時希望で英語通訳。空席・取消条件は未確認。",
+    "duration": "2026年12月26日〜2027年1月2日",
+    "cost": "標準€736.54（7泊・食事・受講料等込み）。奨学金案内あり。",
+    "status": "event",
+    "sources": [
+      {
+        "label": "公式案内",
+        "url": "https://www.dechencholing.org/program/into-the-turning-a-winter-meditation-and-writing-retreat-26-12-2026/"
+      }
+    ],
+    "checked": "2026-12-04",
+    "economy": {
+      "kind": "out-of-pocket",
+      "detail": "標準€736.54（7泊・食事・受講料等込み）。奨学金案内あり。"
+    }
+  }
+]

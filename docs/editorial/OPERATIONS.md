@@ -35,3 +35,15 @@ My Portal `curio-editorial-supply` はpaused rev2、読み戻し済み。定期�
 第49段階: 正規DB未取得・公開起点未確認の場合は候補探索または既存作品の原典確認に留め、新規主フィードへの掲載を行わない。旧作品の処理・確認深度は `STAGE-47-ARCHIVE-REVIEW.md` を更新する。編集経路は個人的な保存履歴と区別する。
 
 同一リポジトリのPRタイトルに `[check-links]` / `[inspect-embeds]` を明示した場合も、既存監査を実施できる。通常PRと定期起動は変更しない。
+
+## Private review handoff
+Optional local inputs: run `npm run editorial -- plan` after the build to identify unprocessed origins and explicit-feedback label overlap. Do not equate ready-for-editorial-review with approval. After independent editorial review, `npm run editorial -- review-run <private-run.json>` records actual source and comparison evidence, next experiment and any verified catalog match. See ARCHITECTURE.md for the schema. For chat/MCP-only operation retain the equivalent evidence in the private My Portal Context. The CLI does not contact external sources or publish.
+
+Batch 2: use the private queue to inspect blockers and choose actual tasks; review-run requires candidate evidence from two distinct routes, not merely two route labels. Do not assume any source has been viewed or judge quality from the queue. Write equivalent private Context evidence for connector-only runs. No automatic scheduling or public export.
+
+チャット/MCPのみで作業する場合は非公開 `curio-editorial-workflow` Context の構造化候補・採否・次回実験を開始前に読み、作業後に更新。実物未確認・別担当未審査・本人評価未提供を別々の未達として残す。既存関心研究Context、X saved正本、公開台帳との役割を混同しない。
+
+既存Context出力をローカルで明示的に渡せる場合は `npm run editorial -- plan dist/catalog.json /private/exported-context.json` とし、過去の保留・棄却・次回実験を実キューへ反映。仮採用を独立審査済みに変えない。末尾取得と全文・意味分析の完了を分ける。旧スナップショットの欠損は権限内で復元できた場合のみ再評価し、本文断片から本人の好みを断定しない。
+
+### 独立審査・評価循環
+ビルド後 `npm run editorial -- review-packet <entry-id> <editor>` で公開記事と出典だけの審査資料を作り、別担当に渡す。自己評価や本人の保存履歴は渡さない。返答はpacket内responseContractに従い、実際の審査出所・原典観察・確認限界を記録し `npm run editorial -- review-result <response.json>` で版照合する。名前だけで独立性は認定しない。評価ファイルを本人が明示提供したら既存feedbackコマンド→plan。plan.learning.actionsの実行後、実際の新規掲載に `npm run editorial -- learn-link <action-id> <entry-id> '<探索変更の根拠>'` を記録し、次の評価取込→planで観測する。本人評価なしは観測待ち、品質と題材を混同しない。定期化なし。

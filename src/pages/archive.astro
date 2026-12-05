@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PickCard from '../components/PickCard.astro';
+import DiscoveryStream from '../components/DiscoveryStream.astro';
+import { collections } from '../data/collections';
+import { getEntries, entryUrl, shelfUrl, tone, diverseEntries, archiveEntries } from '../lib/entries';
+const entries=await getEntries();
+const older=archiveEntries(entries);
+const kinds=[...new Map(entries.map(e=>[e.data.kind,{label:e.data.kind,color:tone(e.data.art,e.data.color)}])).values()];
+const draftOnly=entries.length===0||entries.every(e=>e.data.draft);
+// Media and brief items alternate rather than making a wall of one format.
+const visual=diverseEntries(older.filter(e=>e.data.media));
+// Start the magazine with a different work from the on-air opener, without changing the channel order.
+if(visual.length>1&&visual[0].id===diverseEntries(older)[0]?.id)visual.splice(1,0,visual.shift()!);
+const brief=diverseEntries(older.filter(e=>!e.data.media));
+const front=[];while(front.length<18&&(visual.length||brief.length)){if(visual.length)front.push(visual.shift());for(let i=0;i<2&&brief.length&&front.length<18;i++)front.push(brief.shift());}
+const archive=[...visual,...brief];
+---
+<Base title="過去の寄り道 | curio" noindex={draftOnly}>
+ <header class="reader-page-heading"><h1>過去の寄り道</h1><p>気分に合わせて、以前の拾いものをもう一度。</p></header>
+ <DiscoveryStream entries={older}/>
+ <nav class="home-shortcuts" aria-label="別の寄り道">{entries.length>0&&<a class="random" id="random" data-random-urls={JSON.stringify(older.map(e=>entryUrl(e.id)))} href={entryUrl((older[0]??entries[0]).id)}>過去からなんか見る ↗</a>}<a class="browse-link" href="/browse/">全部見る ↗</a><a class="browse-link" href="/from-posts/">新着の一覧 ↗</a></nav>
+ <section id="new" class="issue"><div class="section-head"><h2 class="notepaper">過去の作品棚。</h2><a class="text-link" href="/browse/">すべて見る ↗</a></div>
+ <p class="empty" data-magazine-empty hidden>新しく紹介できる作品がありません。下の一覧から過去の作品も見られます。</p><div class="picks home-feed">{front.map(entry=><PickCard entry={entry}/>)}</div>
+ {entries.length>0&&<details class="archive-feed" hidden={archive.length===0}><summary>ほかの拾いものも見る（{archive.length}件）</summary><div class="picks">{archive.map(entry=><PickCard entry={entry}/>)}</div></details>}
+ {entries.length===0&&<p class="empty">まだ拾いものがありません。</p>}
+ <a class="all-entries" href="/browse/">もっと見る ↗</a></section>
+ <section class="curated-groups" aria-label="小さな特集"><details class="archive-explore"><summary><h2>小さな特集</h2></summary><div class="collection-grid">{collections.map(group=>{const picks=group.entries.flatMap(id=>{const e=entries.find(e=>e.id===id);return e?[e]:[]});return picks.length>1&&<article class="collection-card"><h3>{group.title}</h3><p>{group.note}</p><ul>{picks.map(e=><li><a href={entryUrl(e.id)}>{e.data.title} ↗</a></li>)}</ul></article>})}</div></details></section>
+ <section id="shelves" class="shelves"><h2><span>カテゴリから探す</span></h2><div class="chips">{kinds.map(k=><a class={k.color} href={shelfUrl(k.label)}>{k.label} ↗</a>)}</div></section>
+</Base>

@@ -8,7 +8,7 @@ const server=spawn('node',['node_modules/astro/astro.js','preview','--host','127
 let browser;
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break}catch{} await new Promise(r=>setTimeout(r,500));if(i===59)throw new Error('preview failed');}
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({headless:true,...(process.env.CURIO_CHROMIUM_EXECUTABLE ? {executablePath:process.env.CURIO_CHROMIUM_EXECUTABLE} : {})});
  await mkdir('screenshots',{recursive:true});
  for(const [name,width,height] of [['desktop',1440,1056],['mobile',390,844]]){
    const context=await browser.newContext({viewport:{width,height}});const page=await context.newPage();
@@ -17,7 +17,7 @@ try{
    await page.clock.install();
    await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('h1').innerText(),'投稿から、寄り道。');
-   const firstTrail=await page.locator('.trail-card').first().boundingBox();assert.ok(firstTrail&&firstTrail.y<240,'first post-led article begins near top');const start=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(start&&start.y>firstTrail.y,'station follows editorial feed');assert.ok(shortcut&&shortcut.y>=start.y+start.height,'optional shortcuts follow first work');console.log(name+' first work starts at '+start.y+'px');
+   const firstTrail=await page.locator('.trail-card').first().boundingBox();assert.ok(firstTrail&&firstTrail.y<240,'first post-led article begins near top');assert.equal(await page.locator('[data-discovery],.home-feed').count(),0,'home has only one feed');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+name);await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'寄り道',exact:true}).click();assert.equal(new URL(page.url()).pathname,'/archive/');assert.equal(await page.locator('.trail-card').count(),0,'archive has no new feed');const stationStart=await page.locator('.station-stage').boundingBox();const shortcut=await page.locator('.home-shortcuts').boundingBox();assert.ok(stationStart&&shortcut&&shortcut.y>=stationStart.y+stationStart.height,'optional shortcuts follow first work');
    if(name==='mobile'){
     const placement=await page.locator('.station-card:visible').evaluate(card=>{const media=card.querySelector('.source-media'),copy=card.querySelector('.station-copy');const c=card.getBoundingClientRect(),m=media.getBoundingClientRect(),t=copy.getBoundingClientRect();return {cardTop:c.top,mediaTop:m.top,mediaBottom:m.bottom,copyTop:t.top};});
     assert.ok(placement.mediaTop>=placement.cardTop-1&&placement.mediaBottom<=placement.copyTop+1,'mobile gallery fully starts within channel and does not overlap copy: '+JSON.stringify(placement));console.log('mobile station geometry '+JSON.stringify(placement));
@@ -31,7 +31,7 @@ try{
    await page.evaluate(async()=>{const imgs=[...document.images].filter(i=>!i.hasAttribute('data-external-image'));imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));});
    assert.equal(await page.locator('img:not([data-external-image])').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+name);
-   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=unai-toys] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=lathe-patterns] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=phenakistoscope] .gallery-image img').count(),3);assert.equal(await page.locator('.home-feed .pick').count(),18);assert.equal(await page.locator('.home-feed .pick').nth(1).getAttribute('class').then(s=>s.includes('text-pick')),true);assert.equal(await page.locator('.station-card[data-entry=netsuke-rats] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('.station-card iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);if(name==='mobile'){const bounds=await page.locator('.station-stage').boundingBox();assert.ok(bounds.y>firstTrail.y,'station follows editorial feed on mobile');const filter=await page.locator('.station-moods').boundingBox();assert.ok(filter.y>=bounds.y+bounds.height,'secondary controls follow current work');}await page.screenshot({path:'screenshots/'+name+'-home.png',fullPage:true});
+   assert.ok(await page.locator('.pick-open').first().getAttribute('href').then(x=>x.startsWith('https://')));assert.ok(await page.locator('.station-card:visible .station-read').getAttribute('href').then(x=>x.startsWith('https://')));assert.equal(await page.locator('.home-feed [data-pick=cats-1911] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=unai-toys] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=lathe-patterns] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=phenakistoscope] .gallery-image img').count(),3);assert.equal(await page.locator('.home-feed .pick').count(),18);assert.equal(await page.locator('.home-feed .pick').nth(1).getAttribute('class').then(s=>s.includes('text-pick')),true);assert.equal(await page.locator('.station-card[data-entry=netsuke-rats] .gallery-image img').count(),3);assert.equal(await page.locator('.station-card[data-entry=manzai] [data-play-video]').count(),1);assert.equal(await page.locator('.station-card iframe').count(),0);assert.ok(await page.locator('.station-card audio').count()>=1);if(name==='mobile'){const bounds=await page.locator('.station-stage').boundingBox();assert.ok(bounds.y<300,'archive station begins near top on mobile');const filter=await page.locator('.station-moods').boundingBox();assert.ok(filter.y>=bounds.y+bounds.height,'secondary controls follow current work');}await page.screenshot({path:'screenshots/'+name+'-archive.png',fullPage:true});
    if(process.env.CURIO_MEDIA_CHECK==='1'){const firstGallery=page.locator('.home-feed [data-pick=auto-salute-hat] .gallery-image img');await firstGallery.first().scrollIntoViewIfNeeded();await firstGallery.evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));});assert.ok(await firstGallery.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)),'scrolled real gallery images decoded');await page.screenshot({path:'screenshots/'+name+'-scrolled-gallery.png'});await page.evaluate(()=>scrollTo(0,0));}
    // The real game must be the first actionable destination, not its explanatory page.
    const game=page.locator('.station-card[data-entry=pippin-office]');assert.equal(await game.locator('.station-links a').first().getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.equal(await game.locator('.station-source-secondary').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/info/');
@@ -61,7 +61,7 @@ try{
    const shownBefore=await page.locator('.station-card:visible').getAttribute('data-entry');await page.reload();assert.equal(await page.locator('[data-pause]').innerText(),'自動再生');assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),shownBefore);await page.locator('#station-mood').selectOption('笑いたい');assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-kind'),'笑いたい');await page.locator('#station-mood').selectOption('すべて');
    const current=page.locator('.station-card:visible');const knownId=await current.getAttribute('data-entry');await current.locator('[data-feedback=known]').click();assert.equal(await current.locator('[data-feedback=known]').getAttribute('aria-pressed'),'true');await page.locator('[data-next]').click();assert.notEqual(await current.getAttribute('data-entry'),knownId);await page.locator('[data-prev]').click();assert.notEqual(await current.getAttribute('data-entry'),knownId);await page.reload();assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),knownId);
    await page.locator('#station-mood').selectOption('眺めたい');for(let i=0;i<total&&await page.locator('.station-card:visible').getAttribute('data-entry')!=='netsuke-rats';i++)await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),'netsuke-rats');assert.ok((await page.locator('.station-card:visible img').first().getAttribute('src')).startsWith('https://'));
-   const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('[data-feedback-panel] summary').click();await saved.locator('[data-feedback=quality]').click();assert.equal(await saved.locator('[data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.goto(base);
+   const save=page.locator('.pick [data-save]').first();const saveId=await save.getAttribute('data-save');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await page.goto(base+'/saved/');assert.equal(await page.locator('[data-saved-item]:visible').count(),1);assert.equal(await page.locator('[data-saved-item]:visible').getAttribute('data-saved-item'),saveId);const saved=page.locator('[data-saved-item]:visible');await saved.locator('[data-feedback-panel] summary').click();await saved.locator('[data-feedback=quality]').click();assert.equal(await saved.locator('[data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.reload();assert.equal(await page.locator('[data-saved-item]:visible [data-feedback=quality]').getAttribute('aria-pressed'),'true');await page.goto(base+'/archive/');
    await page.evaluate(()=>localStorage.removeItem('curio.station.paused'));
    await page.clock.resume();
    const gamePage=await context.newPage();await gamePage.goto(base+'/p/pippin-office/');assert.equal(await gamePage.locator('.article-source [data-demo-link]').getAttribute('href'),'https://pippinbarr.com/itisasifyouweredoingwork/');assert.ok(await gamePage.locator('.article-source [data-demo-link]').isVisible());assert.ok(await gamePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await gamePage.close();
@@ -86,23 +86,23 @@ try{
    await page.goto(shelves[0]);assert.ok(await page.locator('.shelf-title h1').isVisible());
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'shelf overflow '+name);
    await page.screenshot({path:'screenshots/'+name+'-shelf.png',fullPage:true});
-   await page.goto(base);
-   await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();
-   assert.ok(await page.locator('.browse-item:visible').count()>=total);assert.equal(await page.locator('#browse-results .source-media').count(),0);
-   await page.locator('#query').fill('Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
+   await page.goto(base+'/archive/');
+   await page.getByRole('navigation',{name:'メイン'}).getByRole('link',{name:'記事一覧'}).click();await page.locator('#browse-results[data-ready=yes]').waitFor();
+   assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));assert.equal(await page.locator('#browse-results .source-media').count(),0);await page.locator('#more-results').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));await page.reload();await page.locator('#browse-results[data-ready=yes]').waitFor();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(48,catalog.length));
+   await page.locator('#query').fill('Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.ok(await page.locator('#more-results').isHidden());assert.equal(await page.locator('.browse-item:visible').count(),1);
    assert.match(await page.locator('#result-count').innerText(),/1件/);
    await page.reload();assert.equal(await page.locator('#query').inputValue(),'Jingpo');await page.waitForFunction(()=>document.querySelectorAll('.browse-item:not([hidden])').length===1);assert.equal(await page.locator('.browse-item:visible').count(),1);
    await page.locator('#query').fill('not-a-real-query-000');assert.ok(await page.locator('#no-results').isVisible());
-   await page.locator('#reset-filters').click();assert.ok(await page.locator('.browse-item:visible').count()>=total);
+   await page.locator('#reset-filters').click();assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));
    await page.locator('#category').selectOption('変なもの');assert.ok(await page.locator('.browse-item:visible').count()>=1);
    await page.locator('.browse-item:visible .pick-detail').first().click();assert.ok(await page.locator('.article h1').isVisible());
    await page.goBack();assert.equal(await page.locator('#category').inputValue(),'変なもの');assert.ok(await page.locator('.browse-item:visible').count()>=1);
-   await page.locator('#category').selectOption('');assert.ok(await page.locator('.browse-item:visible').count()>=total);
+   await page.locator('#category').selectOption('');assert.equal(await page.locator('.browse-item:visible').count(),Math.min(24,catalog.length));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'browse overflow '+name);
    await page.screenshot({path:'screenshots/'+name+'-browse.png',fullPage:true});
    await page.goto(urls[0]);await page.locator('.article-step').first().click();assert.notEqual(page.url(),urls[0]);const previousUrl=page.url();
    await page.locator('#article-random').click();assert.notEqual(page.url(),previousUrl);
-   await page.goto(base+'/p/tixy-dots/');const pattern=page.locator('[data-pattern]').first();const circle=pattern.locator('circle').nth(7);const radius=await circle.getAttribute('r');await pattern.locator('[data-pattern-mode=rings]').click();assert.notEqual(await circle.getAttribute('r'),radius);assert.equal(await pattern.locator('[data-pattern-mode=rings]').getAttribute('aria-pressed'),'true');await page.goto(base+'/history/');assert.ok(await page.locator('[data-history-item]:visible').count()>=1);await page.goto(base);assert.ok(await page.locator('.collection-card').count()>=2);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
+   await page.goto(base+'/p/tixy-dots/');const pattern=page.locator('[data-pattern]').first();const circle=pattern.locator('circle').nth(7);const radius=await circle.getAttribute('r');await pattern.locator('[data-pattern-mode=rings]').click();assert.notEqual(await circle.getAttribute('r'),radius);assert.equal(await pattern.locator('[data-pattern-mode=rings]').getAttribute('aria-pressed'),'true');await page.goto(base+'/history/');assert.ok(await page.locator('[data-history-item]:visible').count()>=1);await page.goto(base+'/archive/');await page.locator('.archive-explore summary').click();assert.ok(await page.locator('.collection-card:visible').count()>=2);await Promise.all([page.waitForURL(/\/p\//),page.locator('#random').click()]);assert.ok(urls.includes(page.url()));
    // Random discovery must prefer unread eligible work, including after direct article visits.
    await page.goto(base+'/p/tixy-dots/');
    const directSeen=await page.evaluate(()=>JSON.parse(localStorage.getItem('curio.reader.v1')).seen['tixy-dots']);assert.ok(directSeen);
@@ -110,11 +110,11 @@ try{
    const targetId=new URL(target).pathname.slice(3,-1);
    await page.evaluate(({ids,targetId})=>{const state=JSON.parse(localStorage.getItem('curio.reader.v1'));state.feedback=Object.fromEntries(ids.filter(id=>id!==targetId).map(id=>[id,['known']]));delete state.seen[targetId];delete state.shown[targetId];localStorage.setItem('curio.reader.v1',JSON.stringify(state));},{ids:urls.map(u=>new URL(u).pathname.slice(3,-1)),targetId});
    await page.reload();await Promise.all([page.waitForURL(target),page.locator('#article-random').click()]);
-   await page.goto(base);await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
+   await page.goto(base+'/archive/');await Promise.all([page.waitForURL(target),page.locator('#random').click()]);
    // A session with two nonadjacent unshown items must consume both before repeats.
    const ids=urls.map(u=>new URL(u).pathname.slice(3,-1));
    const fresh=[ids[2],ids[7]];
-   await page.goto(base);
+   await page.goto(base+'/archive/');
    await page.evaluate(({ids,fresh})=>{const shown=Object.fromEntries(ids.filter(id=>!fresh.includes(id)).map(id=>[id,'2020-01-01T00:00:00Z']));localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown}));localStorage.setItem('curio.station.paused','1');},{ids,fresh});
    await page.reload();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[0]);
    await page.locator('[data-next]').click();assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),fresh[1]);
@@ -127,7 +127,7 @@ try{
    assert.ok(await page.locator('[data-exhausted-notice]').isVisible());
    // Real catalog text, audio, and video each have distinct dwell times, checked with the UI clock.
    const cases=[['vending-bottle',null],['singing-saw',18000],['fantasmagorie-cohl',35000]];
-   for(const [id,ms] of cases){await page.goto(base);await page.evaluate(({ids,id})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown:Object.fromEntries(ids.filter(x=>x!==id).map(x=>[x,'2020-01-01T00:00:00Z']))}));localStorage.setItem('curio.station.paused','1');},{ids,id});await page.reload();await page.locator('.station-stage').scrollIntoViewIfNeeded();await page.mouse.move(1,1);await page.waitForTimeout(150);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);const dwell=ms??await page.locator('.station-card:visible .station-teaser').evaluate(e=>Math.max(12000,Math.min(25000,e.textContent.length*120+7000)));await page.locator('[data-pause]').click();await page.clock.runFor(dwell-1000);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);await page.clock.runFor(2000);assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),id);}
+   for(const [id,ms] of cases){await page.goto(base+'/archive/');await page.evaluate(({ids,id})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{},seen:{},shown:Object.fromEntries(ids.filter(x=>x!==id).map(x=>[x,'2020-01-01T00:00:00Z']))}));localStorage.setItem('curio.station.paused','1');},{ids,id});await page.reload();await page.locator('.station-stage').scrollIntoViewIfNeeded();await page.mouse.move(1,1);await page.waitForTimeout(150);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);const dwell=ms??await page.locator('.station-card:visible .station-teaser').evaluate(e=>Math.max(12000,Math.min(25000,e.textContent.length*120+7000)));await page.locator('[data-pause]').click();await page.clock.runFor(dwell-1000);assert.equal(await page.locator('.station-card:visible').getAttribute('data-entry'),id);await page.clock.runFor(2000);assert.notEqual(await page.locator('.station-card:visible').getAttribute('data-entry'),id);}
    // Restore a valid current slide before the dated feedback tests.
    await page.evaluate(()=>localStorage.setItem('curio.station.paused','1'));await page.reload();
    // New feedback is dated, undo removes its date, legacy flags retain no invented timestamp.
@@ -150,7 +150,7 @@ try{
    const first=page.locator('[data-save][data-save="'+ids[7]+'"]').first();const second=tab.locator('[data-save][data-save="'+ids[2]+'"]').first();
    await first.click();await second.click();
    await page.goto(base+'/saved/');
-   const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));
+   const savedIds=await page.locator('[data-saved-item]:visible').evaluateAll(els=>els.map(e=>e.dataset.savedItem));assert.equal(await page.locator('[data-embed-url],iframe,.source-media').count(),0,'saved library is lightweight');
    assert.ok(savedIds.includes(ids[2])&&savedIds.includes(ids[7]),'cross-tab saves preserved');
    await tab.close();
    await page.goto(base+'/p/fireflies-case/');
@@ -244,7 +244,7 @@ try{
      assert.deepEqual(mediaFailures,[],'external audio playback');
    }
    // A return visit prioritizes genuinely unexposed works, without deleting the archive.
-   await page.goto(base);
+   await page.goto(base+'/archive/');
    const allMagazine=await page.locator('#new .pick[data-pick]').evaluateAll(cards=>cards.map(c=>c.dataset.pick));
    const excluded=allMagazine[0],unexposed=allMagazine.slice(-4);
    await page.evaluate(({allMagazine,excluded,unexposed})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],feedback:{[excluded]:['known']},seen:{},shown:{},magazineShown:Object.fromEntries(allMagazine.filter(id=>!unexposed.includes(id)).map(id=>[id,'2020-01-01T00:00:00Z']))}));},{allMagazine,excluded,unexposed});
@@ -279,7 +279,7 @@ try{
   await p.mouse.move(0,0);
   await p.locator('[data-trail-pause]').click();const pausedId=await p.locator('.trail-card:visible').getAttribute('data-trail-entry');await p.clock.runFor(95000);assert.equal(await p.locator('.trail-card:visible').getAttribute('data-trail-entry'),pausedId);
   await p.locator('[data-trail-mode]').click();assert.equal(await p.locator('.trail-card:visible').count(),trails.length);
-  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
+  await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item').first().getAttribute('data-id'),newest.id);assert.equal(await p.locator('.browse-item').first().locator('[data-origin-post]').count(),1);assert.equal(await p.locator('[data-embed-url],iframe,.source-media').count(),0,'search results do not instantiate media');await p.goto(base);await first.locator('.trail-heading a').click();assert.equal(await p.locator('.article [data-origin-post]').count(),1);assert.equal(await p.locator('.article .trail-branch').count(),newest.originPost.branches.length);
   await p.goto(base+'/from-posts/');assert.ok(await p.locator('.trail-card').count()>=3);assert.equal(await p.locator('input[type=file]').count(),0);
   assert.equal(await p.evaluate(()=>localStorage.getItem('curio.private.trails.v1')),null);
   await p.evaluate(id=>localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{[id]:'2026-11-30T07:00:00Z'},feedback:{[id]:['known']}})),newest.id);await p.reload();assert.ok(await p.locator('[data-trail-entry="'+newest.id+'"]').isHidden());await p.locator('[data-trail-include]').check();assert.equal(await p.locator('.trail-card:visible').first().getAttribute('data-trail-entry'),newest.id);
@@ -368,4 +368,20 @@ try{
    console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true,moodFilter:true}));
   }finally{await rc.close();}
  }
+ // Dedicated route/keyboard/viewport acceptance; do not use screenshots as a substitute for assertions.
+ for(const width of [320,768]){
+  const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+  try{await ctx.route('https://platform.twitter.com/embed/Tweet.html?*',r=>r.abort());const p=await ctx.newPage();
+   for(const path of ['/','/archive/','/browse/','/saved/','/history/',newest.path]){
+    await p.goto(base+path);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'route overflow '+width+' '+path);
+    if(['/browse/','/saved/','/history/'].includes(path))assert.equal(await p.locator('[data-embed-url],iframe,.source-media').count(),0);
+   }
+   await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.keyboard.press('Tab');assert.ok(await p.locator('.skip').evaluate(e=>document.activeElement===e));
+   assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
+  }finally{await ctx.close();}
+ }
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
 }finally{await browser?.close();server.kill();}
+
+// Verify the independent world feature via the same build's public entry point.
+await import('./world-browser-smoke.mjs');
