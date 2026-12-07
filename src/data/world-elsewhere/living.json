@@ -228,5 +228,33 @@
       "kind": "offset",
       "detail": "成人の食費₹600/日、共同宿舎無償、返金型の寝具預り金₹1,000。"
     }
+  },
+  {
+    "id": "timebank-auckland",
+    "name": "Timebank Auckland",
+    "country": "ニュージーランド・オークランド",
+    "category": "living",
+    "headline": "技能と時間を交換する会員制ネットワーク",
+    "scene": "会員が専用ソフトに提供・希望する技能を登録して時間や支援を交換する。サンドリンガムのGribblehirst Hubで毎月第1火曜日に交流する仕組みがある。",
+    "idea": "最初に公開できる範囲の募集と交換の仕組みを調査し、交流会への参加条件を確認する。現地に暮らす人が提供する技能と、貨幣以外の交換が生活をどこまで支えるかを見たい。",
+    "entry": "公式フォームから加入申請。既存会員との関係または照会先が必要。公式では通常約1週間の加入手続き。短期旅行者の受入・次回交流会の時間は個別確認。",
+    "duration": "加入手続き通常約1週間。定例交流会は毎月第1火曜日。",
+    "cost": "会費・渡航費・滞在費は未確認。",
+    "status": "open",
+    "economy": {
+      "kind": "unconfirmed",
+      "detail": "時間・技能の相互交換。現金賃金や現金収益と同一視しない。旅行者の交換資格や実際の利用額は未確認。"
+    },
+    "sources": [
+      {
+        "label": "公式加入・交流方法",
+        "url": "https://timebankauckland.nz/timebank/"
+      },
+      {
+        "label": "公式タイムバンクの説明",
+        "url": "https://timebankauckland.nz/about-timebanking/"
+      }
+    ],
+    "checked": "2026-12-04"
   }
 ]
