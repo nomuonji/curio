@@ -1219,6 +1219,217 @@
       ],
       "verification": "2026年12月16日の研究記録で編集者記録、カレンダー報道、販売案内、指導プログラム取材を照合。実際の写真・同意書・契約・販売数量・純所得・現在の運営権限は未確認。図解は架空の編集机と工程で第三者作品や人物写真を転載していない。",
       "relatedIds": []
+    },
+    {
+      "id": "mumbai-dabbawala",
+      "subjectKey": "mumbai-dabbawala",
+      "intentKey": "mumbai-dabbawala-logistics",
+      "primaryKeyword": "ダッバーワーラー 仕組み",
+      "relatedKeywords": [
+        "ムンバイ 弁当配達",
+        "Dabbawala 配送"
+      ],
+      "aliases": [
+        "ダッバーワーラー"
+      ],
+      "title": "昼には職場へ、夕方には家庭へ｜ムンバイの弁当を運ぶ人たち",
+      "description": "家庭の弁当を職場に届け、空の容器を戻すダッバーワーラー。容器に書かれた記号、駅での仕分け、人から人への引継ぎと仕事の変化をたどる。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "生活技術",
+      "sources": [
+        {
+          "title": "EL PAÍS｜2025年ムンバイの弁当配送取材",
+          "url": "https://english.elpais.com/eps/2025-03-30/the-dabbawala-network-a-near-failsafe-food-delivery-system-that-has-been-feeding-mumbai-for-a-century.html?outputType=amp"
+        },
+        {
+          "title": "Adventure.com｜ダッバーワーラーの取材",
+          "url": "https://adventure.com/dabbawalas-mumbai-india/"
+        },
+        {
+          "title": "Sara Roncaglia｜Feeding the City（2013年、第3章）",
+          "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/46/77/99/2019467799/2019467799.pdf"
+        },
+        {
+          "title": "RICS Modus｜2023年掲載の現地写真と物流取材",
+          "url": "https://ww3.rics.org/uk/en/modus/business-and-skills/better-business/mumbai-dabbawalas-logistics.html"
+        },
+        {
+          "title": "Mid-Day｜2026年6月の配送需要取材",
+          "url": "https://www.mid-day.com/amp/mumbai/mumbai-news/article/mumbai-dabbawalas-face-drop-in-deliveries-amid-work-from-home-trend-23633529"
+        },
+        {
+          "title": "New Indian Express / PTI｜2026年6月の団体・配達員取材",
+          "url": "https://www.newindianexpress.com/amp/story/states/maharashtra/2026/Jun/07/mumbais-iconic-dabbawalas-confident-of-revival-after-pandemic-leaves-bad-taste-in-the-mouth"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "料理ではなく、家庭と職場を結ぶ仕事",
+          "paragraphs": [
+            "ムンバイのダッバーワーラーは、家庭で用意された弁当を職場へ運び、空になった容器を家庭へ戻す。2025年のEL PAÍSの取材には、家庭の料理を職場で食べたいという利用者や、容器を受け渡す配達員の姿がある。注文を受けて料理を作るサービスとは異なり、食べる人と家庭の台所の関係を保つ配送である。",
+            "日本の出前機が料理を載せた車体と荷台の動きを分ける道具だとすれば、こちらで注目したいのは複数の人が容器を次の担当者へ渡す仕組みだ。二つの文化を同一の起源や技術として扱うわけではない。"
+          ],
+          "sourceIndexes": [
+            0
+          ]
+        },
+        {
+          "heading": "一人で全行程を運ぶ必要はない",
+          "paragraphs": [
+            "2025年の取材では、弁当を駅別にまとめ、行き先に着いた後に配送路別に仕分ける過程が紹介されている。鉄道を利用した移動と、家庭や職場への集配は異なる作業である。食後には空の容器を戻すため、往路で荷物を渡した関係が帰路でも必要になる。",
+            "図は家庭、駅での仕分け、職場への配達、回収という役割を説明した架空の経路である。実際の路線、所要時間、全組織共通の手順を示したものではない。"
+          ],
+          "sourceIndexes": [
+            0,
+            2
+          ]
+        },
+        {
+          "heading": "容器の記号は、次の担当者への情報になる",
+          "paragraphs": [
+            "Adventure.comの取材には、文字、数字、色を使って担当者や集配先を区別する方法が説明されている。2013年に刊行された民族誌『Feeding the City』は、色の付いた紐から図形や英数字へと変化した記号や、グループ独自の表記と仕分け地点で共有される規則の関係を記録している。",
+            "2023年のRICSの写真記事では、弁当容器のカバー上に大きな手書きの記号や文字が見える。ただし写真だけで個々の記号の意味を確定することはできない。記号体系は誰もが読める一般的な住所表記ではなく、担当者同士が仕事を通じて覚える情報でもある。"
+          ],
+          "sourceIndexes": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "配送する人の技能と、収入を考える",
+          "paragraphs": [
+            "民族誌には実地での仕事の習得、欠員への対応、配送路を取得する際の資金上の障壁が記録されている。これは刊行以前の調査に基づくものであり、現在の全団体の規則とみなすことはできない。",
+            "2025年の取材では、ある配達員の給与が月1万5000ルピー、別の仕事の収入が5000ルピー、家賃が9000ルピーと紹介された。個人の家計についての報道であって、配達員全体の平均収入でも事業の純利益でもない。配送の正確さを語る宣伝上の数値についても、独立した検証は今回行っていない。"
+          ],
+          "sourceIndexes": [
+            0,
+            2
+          ]
+        },
+        {
+          "heading": "職場で昼食をとる人が減れば、経路も変わる",
+          "paragraphs": [
+            "2026年6月のMid-DayとNew Indian Expressの取材では、在宅勤務などを背景に配送需要が変化したと関係者が説明している。ただし両記事が扱う団体、集計範囲、配送数は同じではないため、一つの最新統計に合算しない。料金や収入についても当事者の申告と実際の支払いを区別する。",
+            "容器の記号や受け渡しの仕組みは、日々の食事の需要と、働く人が担う作業の上に成り立っている。技術の合理性だけでなく、その仕事を必要とする生活の条件がどう変わるかにも目を向けたい。"
+          ],
+          "sourceIndexes": [
+            4,
+            5
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で2025年・2026年の取材、民族誌の抽出本文、2023年掲載写真の観察記録を照合。実地配送、個々の記号の解読、精度、現行の団体別統計・実収支は未確認。模式図は架空の経路と容器を独自制作し、写真・民族誌図版は転載していない。",
+      "relatedIds": [
+        "demaeki"
+      ]
+    },
+    {
+      "id": "assisted-self-portraits",
+      "subjectKey": "assisted-self-portraits",
+      "intentKey": "assisted-self-portraits",
+      "primaryKeyword": "アンソニー・ルヴェラ 共同肖像",
+      "relatedKeywords": [
+        "Anthony Luvera",
+        "Assisted Self-Portraits"
+      ],
+      "aliases": [
+        "アンソニー・ルヴェラ"
+      ],
+      "title": "自分の写真を、誰が決めるのか｜アンソニー・ルヴェラの共同肖像",
+      "description": "撮影される人自身が構図やシャッター、画像の選択に関わる共同肖像。制作・展示・撤回・保存・二次利用という異なる判断を、写真家の実践から考える。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "写真文化",
+      "sources": [
+        {
+          "title": "Anthony Luvera｜Photographs and Assisted Self-Portraits",
+          "url": "https://www.luvera.com/project/photographs-and-assisted-self-portraits/"
+        },
+        {
+          "title": "Riding the Dragon｜写真家へのインタビュー（2021年）",
+          "url": "https://ridingthedragon.life/2021/05/26/a-determination-to-co-produce-an-interview-with-anthony-luvera/"
+        },
+        {
+          "title": "Karen Downey・Anthony Luvera｜A Public Archive? 共同論考",
+          "url": "https://www.luvera.com/project/downey-karen-and-anthony-luvera-photographs-and-assisted-self-portraits-a-public-archive-footnotes/"
+        },
+        {
+          "title": "Art on the Underground｜2005年展示記録",
+          "url": "https://art.tfl.gov.uk/projects/anthony-luvera/"
+        },
+        {
+          "title": "Royal Photographic Society｜Constructの制作と出版（2024年）",
+          "url": "https://rps.org/news/journal/2024/december/anthony-luvera-gives-a-voice-to-people-experiencing-homelessness/"
+        },
+        {
+          "title": "It's Nice That｜Constructの取材（2024年）",
+          "url": "https://www.itsnicethat.com/articles/anthony-luvera-construct-photography-project-130824"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "写真を撮られる人が、シャッターを押す",
+          "paragraphs": [
+            "写真家アンソニー・ルヴェラのAssisted Self-Portraitsでは、参加者自身が撮影場所や構図、シャッターの操作などに関わり、写真家は機材の使用を補助する。作者の説明によれば、制作した画像も本人と一緒に選ぶ。誰かが写真を撮られるだけでなく、どのような自分の写真を作るかに関わる方法である。",
+            "2005年の地下鉄展示について、主催者Art on the Undergroundは12駅に30点の写真を展示し、関連する共同活動に200人超が参加したと紹介している。共同活動の参加者数と肖像の展示人数は同じではない。展示された作品数から全参加者の選択の範囲を推定しない。"
+          ],
+          "sourceIndexes": [
+            0,
+            3
+          ]
+        },
+        {
+          "heading": "同意した後に、気持ちが変わることもある",
+          "paragraphs": [
+            "2021年のインタビューでルヴェラは、2005年の展示で、署名による同意を得た後に参加者から撤去の希望を受け、直ちに作品を撤去した事例を語っている。その後、本人から再掲の希望があったものの、資源の不足によって実現できなかったという。",
+            "ここで見えるのは、撮影時に承諾したことと、実際の公開を続けたいことが必ずしも一致しないという問題だ。さらに、一度撤去したものを再び公開できるかは、意思だけでなく会場や予算にも左右される。作者の回顧であり、当事者の独立証言や契約の原本は確認していない。"
+          ],
+          "sourceIndexes": [
+            1
+          ]
+        },
+        {
+          "heading": "撮影、編集、展示、保存は別の判断である",
+          "paragraphs": [
+            "DowneyとLuveraの共同論考には、参加者が選んだ写真を許可を得てスキャンして保存すること、許可が得られない場合はその意思を尊重することが説明されている。また、外部からの商用利用や別の文脈での利用依頼を、アーカイブの方針を定めるまで断る、あるいは保留するという判断も記されている。",
+            "図解は制作とその後の利用を分けるための概念図である。撮影に参加したからといって、すべての二次利用を承認したことにはならない。一方、個々の契約、著作権の帰属、最終決定権や法的な撤回の範囲については、これらの公開資料だけで確定できない。"
+          ],
+          "sourceIndexes": [
+            0,
+            2
+          ]
+        },
+        {
+          "heading": "本になると、また新しい編集が始まる",
+          "paragraphs": [
+            "別のシリーズConstructでは、2018年から2022年にかけて共同制作が進められた。2024年のRoyal Photographic Societyの取材によると、2020年から2021年には郵送したカメラや遠隔連絡を使って活動を続け、2022年の展示では21点の肖像が紹介された。その後の出版に向けたワークショップでも参加者の意見をデザイン草稿に反映したという。",
+            "It's Nice Thatの取材は、書籍収益を協力した慈善団体へ寄付する予定も紹介している。寄付予定と実際の支払額、出版に関わった参加者への個別対価は別の問題であり、この記事から実績を確定することはできない。"
+          ],
+          "sourceIndexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "heading": "共同制作の価値を、完成した写真だけで判断しない",
+          "paragraphs": [
+            "共同肖像を見るときには、出来上がった表現の魅力だけでなく、誰が撮影場所を選んだか、画像を選んだか、展示の継続や別の用途への利用について何を判断できるかにも注目したい。参加の機会と最終決定権、写真の販売と個人への利益は、それぞれ異なる論点である。",
+            "この記事は写真家と展示主催者による公開説明や取材に基づくものであり、参加者全体の評価や契約の履行を調査したものではない。図解には実際の肖像、参加者の氏名や生活上の個別情報を使用していない。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で作者の方法説明・共同論考・2005年主催者記録・2024年取材を照合。契約現物、独立参加者証言、最終編集権、個別対価、寄付実績は未確認。図解は架空の人物と機材で、実作品を転載・翻案していない。",
+      "relatedIds": [
+        "hope-in-shadows"
+      ]
     }
   ]
 }
