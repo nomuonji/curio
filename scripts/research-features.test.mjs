@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateFeatures,sourceKey} from '../src/lib/research-feature-guard.mjs';
+import {readFileSync} from 'node:fs';
+const registry=JSON.parse(readFileSync(new URL('../src/data/research-features.json',import.meta.url),'utf8'));
+const original=registry.items[0];
+const check=(items,old=[])=>validateFeatures({version:1,items},old);
+const another=()=>({...structuredClone(original),id:'another',subjectKey:'another',intentKey:'another-overview',primaryKeyword:'別の題材',relatedKeywords:[],aliases:[],title:'別の題材を読む',sources:original.sources.map((s,i)=>({title:'fixture '+i,url:'https://example.com/source-'+i}))});
+test('real registry passes',()=>assert.equal(check(registry.items).length,registry.items.length));
+test('duplicate id',()=>assert.throws(()=>check([original,original]),/duplicate id/));
+test('same subject with different keyword',()=>assert.throws(()=>check([original,{...another(),subjectKey:original.subjectKey}]),/subject/));
+test('same search intent with different subject',()=>assert.throws(()=>check([original,{...another(),intentKey:original.intentKey}]),/intent/));
+test('Japanese spacing and aliases cannot reserve second URL',()=>assert.throws(()=>check([original,{...another(),primaryKeyword:'団地　団'}]),/keyword/));
+test('tracking URLs cannot hide duplicated primary source',()=>assert.throws(()=>check([original,{...another(),sources:[{title:'a',url:original.sources[0].url+'?utm_source=x'},{title:'b',url:'https://example.com/b'}]}]),/primary source/));
+test('existing post/world source or name collision',()=>{assert.throws(()=>check([original],[{id:'legacy',title:'旧記事',sources:[original.sources[0]]}]),/existing article/);assert.throws(()=>check([original],[{id:'legacy',title:'団地団の活動紹介',sources:[]}]),/existing article/);});
+test('duplicate body under different topic and URL',()=>assert.throws(()=>check([original,another()]),/near-duplicate body/));
+test('private source and broken provenance',()=>{assert.throws(()=>sourceKey('https://chatgpt.com/space/page_secret'),/private/i);assert.throws(()=>check([{...structuredClone(original),sections:[{heading:'a',paragraphs:['a'],sourceIndexes:[999]},original.sections[0]]}]),/source indexes/);assert.throws(()=>check([{...original,relatedIds:['missing']}]),/broken related/);});
+test('update one canonical record remains valid',()=>assert.equal(check([{...original,updated:'2026-12-16'}])[0].id,original.id));

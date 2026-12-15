@@ -347,7 +347,7 @@ try{
    const galleryId='checker-shadow-illusion',monkeyId='monkey-typewriter';
    const older=trails.find(t=>!selected.includes(t.id)&&trails.indexOf(t)>trails.findIndex(x=>x.id===galleryId));
    assert.ok(older);selected.push(older.id);
-   await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
+   await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{},shown:{},magazineShown:{},feedbackAt:{},feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
    await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture()}));await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
    const readSeconds=async()=>{await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');await p.clock.runFor(500);const s=await status();assert.match(s,/^約[0-9]+秒で次へ$/);return Number(s.match(/[0-9]+/)[0]);};
    assert.equal(await current(),'cloud-pass-ride');const textSeconds=await readSeconds();
@@ -363,7 +363,7 @@ try{
    await toggle.click();await mood.selectOption('watch');const watch=trails.filter(t=>['gallery','youtube','film','audio'].includes(t.media?.type));assert.ok(watch.length>1);
    for(let i=0;i<watch.length;i++){assert.equal(await current(),watch[i].id);if(i<watch.length-1)await p.locator('[data-trail-next]').click();}
    await mood.selectOption('fun');const fun=await p.locator('[data-trail-entry][data-trail-fun=yes]').evaluateAll(cards=>cards.map(c=>c.getAttribute('data-trail-entry')));assert.ok(fun.length>0);assert.equal(await current(),fun[0]);
-   await p.evaluate(ids=>localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.map(id=>[id,['known']]))})),fun);await mood.selectOption('all');await mood.selectOption('fun');assert.ok(await p.locator('[data-trail-empty]').isVisible());await p.locator('[data-trail-clear-mood]').click();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),trails.find(t=>!fun.includes(t.id)).id);
+   await p.evaluate(ids=>{const next=JSON.stringify({saved:[],seen:{},shown:{},magazineShown:{},feedbackAt:{},...JSON.parse(localStorage.getItem('curio.reader.v1')||'{}'),feedback:Object.fromEntries(ids.map(id=>[id,['known']]))});localStorage.setItem('curio.reader.v1',next);window.dispatchEvent(new StorageEvent('storage',{key:'curio.reader.v1',newValue:next}));},fun);await mood.selectOption('all');await mood.selectOption('fun');assert.ok(await p.locator('[data-trail-empty]').isVisible());await p.locator('[data-trail-clear-mood]').click();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),trails.find(t=>!fun.includes(t.id)).id);
    await p.evaluate(()=>localStorage.removeItem('curio.reader.v1'));await p.reload();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),newest.id);
    console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true,moodFilter:true}));
   }finally{await rc.close();}

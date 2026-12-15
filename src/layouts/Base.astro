@@ -4,14 +4,16 @@ import '@fontsource/zen-maru-gothic/900.css';
 import '../styles/global.css';
 import '../styles/reader-navigation.css';
 import Art from '../components/Art.astro';
-const { title = 'curio ✳ なんか気になる。', description = 'インターネットの寄り道。', noindex = false } = Astro.props;
+const { title = 'curio ✳ なんか気になる。', description = 'インターネットの寄り道。', noindex = false, ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname,'https://curio-elq.pages.dev').href;
 ---
 <!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={new URL(Astro.url.pathname,"https://curio-elq.pages.dev").href}/><meta property="og:site_name" content="curio"/>
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content={ogType}/><meta property="og:url" content={new URL(Astro.url.pathname,"https://curio-elq.pages.dev").href}/><meta property="og:site_name" content="curio"/>
     {noindex && <meta name="robots" content="noindex,follow" />}
     <meta name="theme-color" content="#fffaf0" /><title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
