@@ -2048,6 +2048,209 @@
       ],
       "verification": "2026年12月16日の研究記録で自治体・出版社・文化庁の記録、原作者と作画者の取材を照合。元SNS、漫画原頁、収集現場、実売の原票、制作費・契約は未確認。独自図解は観察から出版への工程を示す架空の構成で、漫画や投稿の転載を行っていない。",
       "relatedIds": []
+    },
+    {
+      "id": "notting-hill-sound-systems",
+      "subjectKey": "notting-hill-sound-systems",
+      "intentKey": "notting-hill-sound-systems",
+      "primaryKeyword": "ノッティングヒル サウンドシステム",
+      "relatedKeywords": [
+        "Notting Hill Carnival Sound Systems",
+        "サウンドシステム 文化"
+      ],
+      "aliases": [
+        "ノッティングヒルのサウンドシステム"
+      ],
+      "title": "音楽を選ぶ前に、音をつくる｜ノッティングヒルのサウンドシステム",
+      "description": "ノッティングヒル・カーニバルのサウンドシステムを、機材製作、選曲、聴かせたい音、技能の継承から読む。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "音楽文化",
+      "sources": [
+        {
+          "title": "Notting Hill Carnival｜Sound Systemsの歴史",
+          "url": "https://nhcarnival.org/sound-systems"
+        },
+        {
+          "title": "The National Archives｜戦後のカリブ地域からの移民",
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/postwar-caribbean-migration/"
+        },
+        {
+          "title": "Journal of Social History｜McGrawの研究（2018年、要旨）",
+          "url": "https://academic.oup.com/jsh/article-abstract/52/2/353/5107854"
+        },
+        {
+          "title": "Condé Nast Traveller｜Channel Oneへの取材（2025年）",
+          "url": "https://www.cntraveller.com/article/meet-mikey-dread-the-man-making-notting-hill-carnival-revellers-move-since-1983"
+        },
+        {
+          "title": "MusicRadar｜カーニバルの演者への取材（2026年）",
+          "url": "https://www.musicradar.com/music-industry/events/i-was-playing-a-reggae-cover-of-the-beatles-song-this-boy-and-king-charles-was-really-interested-in-it-i-had-to-relax-and-answer-his-questions-we-speak-to-the-djs-behind-the-legendary-sound-systems-of-londons-notting-hill-carnival"
+        },
+        {
+          "title": "Huck｜カーニバルの口述史（2023年）",
+          "url": "https://www.huckmag.com/article/50-years-of-notting-hill-carnival"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "スピーカーだけでは、サウンドシステムにならない",
+          "paragraphs": [
+            "音楽を再生する機材は、誰かの選曲と、それを聴く人が集まる場の一部である。ノッティングヒル・カーニバルの公式説明は、ジャマイカでの機材製作や音楽制作、英国への移動、1973年のカーニバルへの正式参加という歴史を紹介している。",
+            "戦後のカリブ地域から英国への移住を扱う公文書館資料や2018年の歴史研究の要旨は、差別や余暇の場の制約と、音楽や踊りを通じた共同体形成を考える背景になる。ただし研究本文は確認できておらず、現在の参加者全員の動機をこの歴史から説明することはできない。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "木工の技能が、音楽文化の一部になる",
+          "paragraphs": [
+            "2025年のChannel Oneへの取材でMikey Dreadは、父親の音響活動と木工の技能を引き継ぎ、機材を自作してきたことを振り返っている。レコードを選ぶ技能だけではなく、音を出す設備を維持し、組み立てる仕事もある。",
+            "同じ取材には、世代を超えて訪れる聴き手や、運営上の負担で活動を続けられなくなったサウンドシステムについての回顧もある。これは本人の経験であり、活動全体の継続率や維持費の調査ではない。"
+          ],
+          "sourceIndexes": [
+            3
+          ]
+        },
+        {
+          "heading": "音が大きいことと、聴きたい音であることは違う",
+          "paragraphs": [
+            "2026年のMusicRadarの取材では、演者によって音響に求めるものが異なる。Gladdy Waxは低音の強さだけではなく個々の楽器が聞き取れることを重視し、Killerwattは新しい技術を使って伝統的な音の個性を保つことを語っている。Channel Oneの取材ではアナログの音への愛着が述べられている。",
+            "図解は木工、選曲、音響に関する判断、技能の継承を分けて考えるためのものである。描いた波形は説明用であり、実機の周波数応答や音質の比較測定を示したものではない。"
+          ],
+          "sourceIndexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "heading": "誰が機材を使い、誰が練習できるか",
+          "paragraphs": [
+            "2023年のHuckの口述史では、ある女性DJがユースクラブの女性限定の練習で技能を身につけ、男性の仲間との摩擦を経験した後に女性中心のサウンドを組織したと振り返っている。演奏の場に出られることと、技能を習得できる環境があることは別である。",
+            "個別の経験は、音楽文化の継承に参加機会や人間関係の条件があることを示す。ただし選択された口述史であり、参加者全体の構成や他の当事者の認識は今回確認していない。"
+          ],
+          "sourceIndexes": [
+            5
+          ]
+        },
+        {
+          "heading": "機材と人の関係まで聴いてみる",
+          "paragraphs": [
+            "サウンドシステムを見るときは、曲の好みだけでなく、機材を誰が作り、どの音を聴かせようとしているか、どのような人が運営に関わるかにも注目したい。メキシコのソニデーロにも設備と選曲を組み合わせる実践があるが、歴史や参加の仕組みを同一視することはできない。",
+            "本記事は実演や録音の聴取、機器の測定、出演契約、修理費や収支を確認したものではない。図解も実在の設備や催事を再現したものではなく、役割の違いを示す独自の概念画である。"
+          ],
+          "sourceIndexes": [
+            0,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で公式史、移民史資料、学術要旨、演者の取材・口述史を照合。論文本文、音源、実機性能、費用、個別契約、観客全体の評価は未確認。独自SVGは架空の音響設備・人物・波形であり、写真・音源の転載なし。",
+      "relatedIds": [
+        "cultura-sonidera",
+        "jazzspot-intro"
+      ]
+    },
+    {
+      "id": "realeza-samba-workshop",
+      "subjectKey": "realeza-samba-workshop",
+      "intentKey": "realeza-samba-workshop",
+      "primaryKeyword": "サンバ学校 衣装 山車 制作",
+      "relatedKeywords": [
+        "ポルトアレグレ サンバ学校",
+        "Escola de Samba Realeza"
+      ],
+      "aliases": [
+        "Realeza サンバ学校"
+      ],
+      "title": "一つの物語を、何百もの造形に変える｜サンバ学校の工房",
+      "description": "ブラジル・ポルトアレグレのRealezaを中心に、カーニバルの題材が衣装、山車、隊列に変わる制作の仕事を追う。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "祝祭文化",
+      "sources": [
+        {
+          "title": "Rio Grande do Sul州｜Realezaの2023年公演計画",
+          "url": "https://www.procultura.rs.gov.br/ver_projeto.php?cod=23837"
+        },
+        {
+          "title": "Porto Alegre市｜2023年公演実施報告",
+          "url": "https://prefeitura.poa.br/smc/noticias/nega-lu-foi-o-tema-da-realeza-no-encerramento-do-carnaval-2023"
+        },
+        {
+          "title": "PUCRS学生報道｜2026年の衣装・物語の準備取材",
+          "url": "https://labjornalismo.pucrs.br/conteudo/moda-e-enredo-por-tras-das-fantasias-das-escolas-de-samba/"
+        },
+        {
+          "title": "Diário Gaúcho｜地域の衣装制作と技能育成の取材（2025年）",
+          "url": "https://diariogaucho.clicrbs.com.br/dia-a-dia/noticia/2025/02/da-orgulho-de-ver-mao-de-obra-das-comunidades-torna-possiveis-os-desfiles-das-escolas-de-samba-de-porto-alegre-50223362.html"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "踊りを見る前に、物語が作られている",
+          "paragraphs": [
+            "カーニバルで一つの隊列が通り過ぎるまでには、衣装、山車、音楽など別々の表現を一つの題材に合わせる仕事がある。ポルトアレグレ市の2023年の実施報告によると、サンバ学校Realezaは地域の芸能者を題材に、15の隊列と3台の山車を用いた公演を行った。",
+            "これは市が報告した当年の実施内容であり、すべてのサンバ学校の規模や、観客による評価を示す数字ではない。公演を理解するため、舞台に現れた造形をその制作の仕事へとさかのぼってみたい。"
+          ],
+          "sourceIndexes": [
+            1
+          ]
+        },
+        {
+          "heading": "計画書の衣装と、実際に完成した衣装は区別する",
+          "paragraphs": [
+            "州の公開する2023年の企画書には、山車3台と衣装750着の製作、地域の参加者への衣装配布、工房や専門職への発注が計画されている。練習場所の不足についても団体側の説明がある。",
+            "市の実施報告によって山車3台の公演は確認できる。一方、衣装750着がすべて完成し配布されたことや、計画どおりの発注・支払いがあったことまでは確認できない。申請書と実績を分けて読む必要がある。"
+          ],
+          "sourceIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "題材を決める仕事と、色や形にする仕事",
+          "paragraphs": [
+            "2026年の別年度の準備を取材したPUCRSの学生報道には、Realezaの工房でメンバーが手作業で衣装や山車を作る様子が紹介される。服飾を学ぶ学生は、物語に合わせて色や帽子などの要素を選ぶことを説明している。カーニバルの題材や造形を設計する役割についても述べられている。",
+            "図解の物語、設計、製作、隊列は、この分業を見分けるための区分である。2026年の準備段階の取材を2023年の制作現場の記録として扱うことはできず、2026年の完成や実演もこの資料だけでは確認できない。"
+          ],
+          "sourceIndexes": [
+            2
+          ]
+        },
+        {
+          "heading": "公演に出ない人も、祝祭を作っている",
+          "paragraphs": [
+            "2025年のDiário Gaúchoの取材では、別のサンバ学校Filhos de Mariaが地域で通年の技能講習を行い、代表が衣装のおよそ8割を内部で技能を育てた人が制作すると説明している。衣装職人は観客の反応を誇りに思う一方、直前まで修正作業があるため自分は踊れないと語っている。",
+            "同記事には別団体Unidos da Vila Mapaの有償作業についての代表の説明もある。これらはRealezaの雇用や収支を示す資料ではない。舞台で踊る役割と、舞台を支える制作の役割を分けて見るための比較例である。"
+          ],
+          "sourceIndexes": [
+            3
+          ]
+        },
+        {
+          "heading": "完成した衣装に、制作の過程を重ねて見る",
+          "paragraphs": [
+            "山車や衣装の華やかさを楽しむだけでなく、何を表現するためにその色や形が選ばれ、誰が作業し、どのように複数の隊列を一つの公演にまとめるのかを考えてみたい。地域の技能を育てる機会があることと、個人が十分な対価を得ていることは別の問題である。",
+            "北九州の成人式衣装にも注文と制作を結びつける分業がある。ただし個人の式典衣装と集団の公演制作では、決定の単位も資金の条件も異なる。本記事は実演映像、衣装の実物、個別の契約や支払、工房の収支を検証したものではない。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で2023年企画書・市の実施報告、2026年準備取材、2025年の別学校取材を照合。衣装の配布実績、2026年公演結果、発注履行、実支払・原価は未確認。図解は架空の衣装・山車・工程で、既存意匠や写真を転載していない。",
+      "relatedIds": [
+        "kitakyushu-seijin-costumes"
+      ]
     }
   ]
 }
