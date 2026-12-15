@@ -4,7 +4,7 @@ import ResearchFeatureArt from '../../components/ResearchFeatureArt.astro';
 import {getResearchFeatures,featureUrl} from '../../lib/research-features';
 export async function getStaticPaths(){return (await getResearchFeatures()).map(item=>({params:{id:item.id},props:{item}}));}
 const {item}=Astro.props;
-const extendedArt=['notting-hill-sound-systems','realeza-samba-workshop'].includes(item.id);
+const extendedArt=['notting-hill-sound-systems','realeza-samba-workshop','sacramento-lowrider','community-cinema-upp'].includes(item.id);
 if(!extendedArt&&!['demaeki','danchi-dan','factory-moe','manhole-night','kitakyushu-seijin-costumes','fukuoka-yatai-design','komataisen','jazzspot-intro','repair-cafe','maimai-walk','cultura-sonidera','hope-in-shadows','mumbai-dabbawala','assisted-self-portraits','sento-succession','obachaaan','singapore-dekotora','local-afternoon-tea','passage-bookshelf','garbage-collector-essay'].includes(item.id)) throw new Error('Research feature requires original editorial visuals: '+item.id);
 ---
 <Base title={item.title+' | curio'} description={item.description} ogType="article">
