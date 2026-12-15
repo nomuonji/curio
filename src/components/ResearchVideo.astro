@@ -1,0 +1,34 @@
+---
+import videos from '../data/research-videos.json';
+const {id}=Astro.props;
+const video=videos[id];
+if(video&&!/^[A-Za-z0-9_-]{11}$/.test(video.id))throw new Error('Invalid YouTube ID: '+id);
+---
+{video&&<aside class="research-video" data-research-video>
+ <p class="eyebrow">WATCH / 実物に触れる</p>
+ <h2>{video.title}</h2>
+ <p>{video.note}</p>
+ <div class="video-slot" data-video-slot>
+  <button type="button" data-video-play data-video-id={video.id} data-video-title={video.title}><span aria-hidden="true">▶</span> YouTube動画を再生</button>
+  <p>再生するとYouTubeに接続します。</p>
+ </div>
+ <p class="credit">公開元：{video.publisher} · <a href={video.source} target="_blank" rel="noopener noreferrer">掲載元 ↗</a> · <a href={'https://www.youtube.com/watch?v='+video.id} target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a></p>
+</aside>}
+<script>
+ document.querySelectorAll('[data-video-play]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const id=button.getAttribute('data-video-id')??'';
+   const slot=button.closest('[data-video-slot]');
+   if(!/^[A-Za-z0-9_-]{11}$/.test(id)||!slot)return;
+   const frame=document.createElement('iframe');
+   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+   frame.title=button.getAttribute('data-video-title')??'YouTube video';
+   frame.setAttribute('allow','accelerometer; encrypted-media; gyroscope; picture-in-picture; autoplay; fullscreen');
+   frame.setAttribute('allowfullscreen','');frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+   slot.replaceChildren(frame);frame.focus();
+  },{once:true});
+ });
+</script>
+<style>
+.research-video{padding:1.1rem 1.2rem;border:1px solid #9a896c;border-radius:14px;margin:2rem 0}.research-video .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:bold}.research-video h2{font-size:1.25rem;line-height:1.5;margin:.5rem 0}.video-slot{aspect-ratio:16/9;background:#263e43;color:#fff4db;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;gap:8px}.video-slot button{font:inherit;font-weight:800;color:#263e43;background:#f2ce6e;border:0;border-radius:100px;padding:12px 20px}.video-slot button span{margin-right:6px}.video-slot p{font-size:.75rem;margin:0}.video-slot :global(iframe){display:block;width:100%;height:100%;border:0}.credit{font-size:.8rem}.credit a{text-decoration:underline;text-underline-offset:3px}
+</style>
