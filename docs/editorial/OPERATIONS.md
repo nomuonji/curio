@@ -47,3 +47,7 @@ Batch 2: use the private queue to inspect blockers and choose actual tasks; revi
 
 ### 独立審査・評価循環
 ビルド後 `npm run editorial -- review-packet <entry-id> <editor>` で公開記事と出典だけの審査資料を作り、別担当に渡す。自己評価や本人の保存履歴は渡さない。返答はpacket内responseContractに従い、実際の審査出所・原典観察・確認限界を記録し `npm run editorial -- review-result <response.json>` で版照合する。名前だけで独立性は認定しない。評価ファイルを本人が明示提供したら既存feedbackコマンド→plan。plan.learning.actionsの実行後、実際の新規掲載に `npm run editorial -- learn-link <action-id> <entry-id> '<探索変更の根拠>'` を記録し、次の評価取込→planで観測する。本人評価なしは観測待ち、品質と題材を混同しない。定期化なし。
+
+
+## 研究由来の文化特集（2026-12-15 本人追加指示）
+既存の投稿起点主フィード・旧作品・世界の入り口を維持し、公開原典を読んだ研究の独立した文化特集を /features/ に制作できる。架空の originPost は付けない。非公開研究台帳を開始点とし、記事ID・研究ID・検索意図・公開結果の対応は非公開のまま保持する。公開データは src/data/research-features.json の必要な公開項目のみ。検索意図と主題を優先して既存記事を改稿・統合し、類似KWのページ量産を禁止。公開原典・権利・独自の発見を要し、検索需要は品質の代替にしない。詳細は docs/editorial/RESEARCH-PUBLICATION.md。起動は手動のみ、既存停止ジョブ・費用・他の制作権限は変更しない。
