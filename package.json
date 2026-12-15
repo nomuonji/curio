@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test:browser": "node scripts/browser-smoke.mjs && node scripts/research-browser-smoke.mjs",
+    "test:browser": "node scripts/research-browser-smoke.mjs && node scripts/browser-smoke.mjs",
     "editorial": "node scripts/editorial.mjs",
     "verify:catalog": "node scripts/verify-catalog.mjs",
     "check:links": "node scripts/check-links.mjs",
