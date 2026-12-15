@@ -24,6 +24,8 @@ try{
     assert.equal(await page.locator('meta[name=description]').getAttribute('content'),item.description);
     assert.equal(await page.locator('article .chapter').count(),item.sectionCount);
     assert.ok(await page.locator('article .sources a').count()>=2);
+    const visual=page.locator('article [data-editorial-visual="hero"] svg[role="img"]');assert.equal(await visual.count(),1,'missing hero illustration '+item.id);assert.ok(await visual.isVisible(),'hidden hero illustration '+item.id);assert.ok((await visual.boundingBox()).height>100,'collapsed hero '+item.id);
+    const comparisons=page.locator('article [data-editorial-visual="comparison"] svg[role="img"]');assert.ok(await comparisons.count()>=2,'missing explanatory diagrams '+item.id);assert.ok(await comparisons.first().isVisible());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'feature overflow '+width);
     if(width===390||width===1440)await page.screenshot({path:'screenshots/research-'+item.id+'-'+width+'.png',fullPage:true});
     await page.goto(base+'/features/');
