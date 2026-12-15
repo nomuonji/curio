@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const registry=JSON.parse(readFileSync(new URL('../src/data/research-features.json',import.meta.url),'utf8'));
 const original=registry.items[0];
 const check=(items,old=[])=>validateFeatures({version:1,items},old);
-const another=()=>({...structuredClone(original),id:'another',subjectKey:'another',intentKey:'another-overview',primaryKeyword:'別の題材',relatedKeywords:[],aliases:[],title:'別の題材を読む',sources:[{title:'a',url:'https://example.com/a'},{title:'b',url:'https://example.com/b'}]});
+const another=()=>({...structuredClone(original),id:'another',subjectKey:'another',intentKey:'another-overview',primaryKeyword:'別の題材',relatedKeywords:[],aliases:[],title:'別の題材を読む',sources:original.sources.map((s,i)=>({title:'fixture '+i,url:'https://example.com/source-'+i}))});
 test('real registry passes',()=>assert.equal(check(registry.items).length,registry.items.length));
 test('duplicate id',()=>assert.throws(()=>check([original,original]),/duplicate id/));
 test('same subject with different keyword',()=>assert.throws(()=>check([original,{...another(),subjectKey:original.subjectKey}]),/subject/));
