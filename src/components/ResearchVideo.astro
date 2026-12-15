@@ -2,6 +2,7 @@
 import videos from '../data/research-videos.json';
 const {id}=Astro.props;
 const video=videos[id];
+const watchUrl=video?'https://www.youtube.com/watch?v='+video.id:'';
 if(video&&!/^[A-Za-z0-9_-]{11}$/.test(video.id))throw new Error('Invalid YouTube ID: '+id);
 ---
 {video&&<aside class="research-video" data-research-video>
@@ -12,7 +13,7 @@ if(video&&!/^[A-Za-z0-9_-]{11}$/.test(video.id))throw new Error('Invalid YouTube
   <button type="button" data-video-play data-video-id={video.id} data-video-title={video.title}><span aria-hidden="true">▶</span> YouTube動画を再生</button>
   <p>再生するとYouTubeに接続します。</p>
  </div>
- <p class="credit">公開元：{video.publisher} · <a href={video.source} target="_blank" rel="noopener noreferrer">掲載元 ↗</a> · <a href={'https://www.youtube.com/watch?v='+video.id} target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a></p>
+ <p class="credit">公開元：{video.publisher} · {video.source!==watchUrl&&<><a href={video.source} target="_blank" rel="noopener noreferrer">掲載元 ↗</a> · </>}<a href={watchUrl} target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a></p>
 </aside>}
 <script>
  document.querySelectorAll('[data-video-play]').forEach(button=>{
