@@ -4,10 +4,11 @@ import LegacyResearchHero from '../../components/LegacyResearchHero.astro';
 import ResearchFeatureArt from '../../components/ResearchFeatureArt.astro';
 import ResearchFeatureArtBatch03 from '../../components/ResearchFeatureArtBatch03.astro';
 import ResearchFeatureArtBatch04 from '../../components/ResearchFeatureArtBatch04.astro';
+import ResearchFeatureArtBatch05 from '../../components/ResearchFeatureArtBatch05.astro';
 import videos from '../../data/research-videos.json';
 import {getResearchFeatures,featureUrl} from '../../lib/research-features';
 const items=await getResearchFeatures();
-const artFor=(id)=>['egg-magazine-revival','manx-language-revival'].includes(id)?ResearchFeatureArtBatch04:['minna-de-honkoku','heritage-craft-transmission'].includes(id)?ResearchFeatureArtBatch03:['notting-hill-sound-systems','realeza-samba-workshop','sacramento-lowrider','community-cinema-upp'].includes(id)?ResearchFeatureArt:LegacyResearchHero;
+const artFor=(id)=>['game-preservation-work','kasoh-taisho-making'].includes(id)?ResearchFeatureArtBatch05:['egg-magazine-revival','manx-language-revival'].includes(id)?ResearchFeatureArtBatch04:['minna-de-honkoku','heritage-craft-transmission'].includes(id)?ResearchFeatureArtBatch03:['notting-hill-sound-systems','realeza-samba-workshop','sacramento-lowrider','community-cinema-upp'].includes(id)?ResearchFeatureArt:LegacyResearchHero;
 ---
 <Base title="リサーチ特集 | curio" description="世界の面白さを、ひとつの文化から掘り下げる。実在する活動・作品・人々の視点を原典とともに紹介。">
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>リサーチ特集</span></nav>
