@@ -1,16 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import LegacyResearchHero from '../../components/LegacyResearchHero.astro';
+import ResearchFeatureArt from '../../components/ResearchFeatureArt.astro';
+import ResearchFeatureArtBatch03 from '../../components/ResearchFeatureArtBatch03.astro';
+import ResearchFeatureArtBatch04 from '../../components/ResearchFeatureArtBatch04.astro';
+import videos from '../../data/research-videos.json';
 import {getResearchFeatures,featureUrl} from '../../lib/research-features';
 const items=await getResearchFeatures();
+const artFor=(id)=>['egg-magazine-revival','manx-language-revival'].includes(id)?ResearchFeatureArtBatch04:['minna-de-honkoku','heritage-craft-transmission'].includes(id)?ResearchFeatureArtBatch03:['notting-hill-sound-systems','realeza-samba-workshop','sacramento-lowrider','community-cinema-upp'].includes(id)?ResearchFeatureArt:LegacyResearchHero;
 ---
-<Base title="文化の特集 | curio" description="世界の面白さを、ひとつの文化から掘り下げる。実在する活動・作品・人々の視点を原典とともに紹介。">
- <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>文化の特集</span></nav>
+<Base title="リサーチ特集 | curio" description="世界の面白さを、ひとつの文化から掘り下げる。実在する活動・作品・人々の視点を原典とともに紹介。">
+ <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>リサーチ特集</span></nav>
  <section class="feature-index">
+  <nav class="origin-switch" aria-label="記事の読み方"><a href="/from-posts/"><b>投稿から</b><span>SNSの投稿をきっかけに</span></a><a href="/features/" aria-current="page"><b>リサーチ特集</b><span>原典から文化を掘り下げる</span></a></nav>
   <header><p class="kicker">CURIO / FIELD NOTES</p><h1>いつもの世界、<br/>違う見方。</h1><p>生活のなかで育った文化や、自分たちの尺度で世界を見る人々。ひとつの発見から、原典へ寄り道する。</p></header>
-  <div class="feature-grid">{items.map(item=><article><span class="label">{item.category} · <time datetime={item.date}>{item.date}</time></span><h2><a href={featureUrl(item.id)}>{item.title}</a></h2><p>{item.description}</p><a class="read" href={featureUrl(item.id)}>特集を読む ↗</a></article>)}</div>
+  <div class="feature-grid">{items.map(item=>{const Hero=artFor(item.id);return <article data-research-card={item.id}><a class="feature-cover" href={featureUrl(item.id)} aria-label={item.title}><Hero id={item.id} item={item}/></a><div class="feature-card-copy"><span class="label">{item.category} · <time datetime={item.date}>{item.date}</time></span><h2><a href={featureUrl(item.id)}>{item.title}</a></h2><p>{item.description}</p>{videos[item.id]&&<span class="video-label">▶ 関連動画あり</span>}<a class="read" href={featureUrl(item.id)}>特集を読む ↗</a></div></article>})}</div>
   <p><a href="/world/">世界の入り口：実際の活動を探す ↗</a></p>
  </section>
 </Base>
 <style>
 .feature-index{max-width:1100px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}.feature-index header{max-width:780px;margin-bottom:2.3rem}.kicker,.label{font-size:.8rem;letter-spacing:.08em;font-weight:bold}.feature-index h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.18;margin:.6rem 0}.feature-index header p:last-child{line-height:1.8}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem;margin-bottom:2rem}.feature-grid article{border:1px solid currentColor;border-radius:1rem;padding:clamp(1rem,3vw,2rem)}.feature-grid h2{font-size:1.4rem;line-height:1.45}.feature-grid p{line-height:1.8}.read{font-weight:bold;display:inline-block;padding:.5rem 0}
-</style>
+.origin-switch{display:flex;gap:8px;margin:0 0 1.4rem}.origin-switch a{flex:1;min-width:0;display:grid;gap:3px;padding:10px 13px;border:1px solid currentColor;border-radius:10px}.origin-switch a[aria-current=page]{background:#f2ce6e;color:#28251f}.origin-switch span{font-size:.78rem}.feature-grid article{padding:0;overflow:hidden;display:flex;flex-direction:column}.feature-cover{display:block;aspect-ratio:16/9;background:#e9e1cb;overflow:hidden}.feature-cover :global(figure){margin:0}.feature-cover :global(svg){display:block;width:100%;height:auto;max-height:100%;border-radius:0}.feature-cover :global(figcaption){display:none}.feature-card-copy{padding:clamp(1rem,3vw,1.5rem);display:flex;flex:1;flex-direction:column}.feature-card-copy h2{margin:.65rem 0}.feature-card-copy .read{margin-top:auto}.video-label{font-size:.8rem;font-weight:bold;display:block;margin-bottom:.4rem}</style>
