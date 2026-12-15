@@ -1013,6 +1013,212 @@
       ],
       "verification": "2026年12月16日の研究記録で主催者資料、取材、学術発表要旨を照合。個別ツアーの実地参加、現行収支、契約、住民評価、学習効果は未確認。図解は架空の街路と役割分担を示す独自制作。",
       "relatedIds": []
+    },
+    {
+      "id": "cultura-sonidera",
+      "subjectKey": "cultura-sonidera",
+      "intentKey": "cultura-sonidera-overview",
+      "primaryKeyword": "メキシコ ソニデーロ 文化",
+      "relatedKeywords": [
+        "Cultura Sonidera",
+        "ソニデーロ 音楽文化"
+      ],
+      "aliases": [
+        "Cultura Sonidera"
+      ],
+      "title": "踊る人の名前が、スピーカーから聞こえる｜メキシコのソニデーロ文化",
+      "description": "街角の音響、家族への挨拶、踊りのクラブ、手描きの広告。メキシコシティのソニデーロを、音楽ジャンルだけでは説明できない共同制作の文化として読む。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "音楽文化",
+      "sources": [
+        {
+          "title": "メキシコシティ文化遺産局｜Cultura Sonidera",
+          "url": "https://repospatrimonio.cultura.cdmx.gob.mx/declaratorias-de-patrimonio-cdmx/cultura-sonidera/"
+        },
+        {
+          "title": "メキシコシティ人権委員会｜ソニデーロ文化",
+          "url": "https://cdhcm.org.mx/2023/06/los-sonideros-forman-parte-del-patrimonio-cultural-inmaterial-de-la-ciudad-de-mexico/"
+        },
+        {
+          "title": "Revista de la Universidad de México｜Supervivencia sonidera",
+          "url": "https://www.revistadelauniversidad.mx/articles/40a134cf-eb6b-4a52-ba03-19ec8e31179b/supervivencia-sonidera"
+        },
+        {
+          "title": "ZonaDocs｜Sonideros en tierra de chintololos",
+          "url": "https://www.zonadocs.mx/2025/02/19/sonideros-en-tierra-de-chintololos/"
+        },
+        {
+          "title": "Gráfica Sonidera｜展覧会記録",
+          "url": "https://graficasonidera.wordpress.com/"
+        },
+        {
+          "title": "Gráfica Sonidera｜看板職人Francisco Gutiérrezへの取材",
+          "url": "https://graficasonidera.wordpress.com/portfolio/francisco-gutierrez-rotulista-entrevista-por-eliana-patino/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "音楽だけでは説明できない街の催し",
+          "paragraphs": [
+            "メキシコシティのソニデーロ文化には、音響を持ち込む演者、音楽に合わせて踊る人、照明を作る人、催しを知らせる広告の描き手がいる。市の文化遺産資料は1950年代末の街区に起源を求め、2023年10月6日に無形文化遺産として指定したことを記録している。",
+            "市の人権委員会は、婚礼や十五歳の祝い、近隣の祭り、日曜の踊りなどとの関係も説明している。ここでいうソニデーロは特定の曲調だけを指すのではなく、音楽を人が集まる場へ持ち込む活動でもある。市の認定や説明は、参加者全員の評価を示すものではない。"
+          ],
+          "sourceIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "スピーカーから、家族や仲間への挨拶を送る",
+          "paragraphs": [
+            "2017年のメキシコ国立自治大学の雑誌に掲載された取材では、客が紙に書いた挨拶を演者へ渡し、演者が読み上げ、その録音を家族へ送るという事例が紹介されている。スペイン語でsaludosと呼ばれる挨拶が、音楽を聴くだけではない参加の経路になる。",
+            "演者は曲を選ぶだけでなく、観客から受け取った言葉を音響の中に取り込む。これは取材された事例についての説明であり、現在の催しすべてが同じ方法を用いることや、録音の権利処理を確認したわけではない。"
+          ],
+          "sourceIndexes": [
+            2
+          ]
+        },
+        {
+          "heading": "一つの催しに、四つの異なる表現がある",
+          "paragraphs": [
+            "2025年のZonaDocsの取材には、照明・音響を改良してきた演者や、親や友人から踊りを学び、仲間とステップを考えてきた踊り手の説明がある。音響設備の制作と踊りの制作は別の技能であり、同じ催しの中で接続する。",
+            "さらに告知の文字や図像を制作する文化もある。Gráfica Sonideraの企画者は、2013年にその展示を行ったことを記録している。図解はこうした役割の区分を示す独自の概念図で、特定の演者、広告作品、実際の振付を描き直したものではない。"
+          ],
+          "sourceIndexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "heading": "広告を書く人にも、注文と制作上の判断がある",
+          "paragraphs": [
+            "看板職人Francisco Gutiérrezへの取材では、下描きと色を塗る作業を分ける方法や、遠くから見える色、顧客の注文と職人自身の提案との関係が語られている。手描きとデジタルの仕事を併用することや、移動・天候・道具・報酬の問題にも触れている。",
+            "催しの広告は単に音楽の内容を知らせるだけでなく、どのように文字を配置し、色や図像を選ぶかという制作の仕事でもある。ただし職人の取材にはソニデーロ以外の看板業務も含まれ、全ての広告が同じ分業で作られるわけではない。"
+          ],
+          "sourceIndexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "heading": "音楽の好みと商売の条件は、同じではない",
+          "paragraphs": [
+            "2017年の取材では、結婚式などの有償依頼を受け、自ら設備を作る演者が紹介される一方、音楽需要の変化や機材費を理由に活動をやめようと考えた経験も語られている。踊りのクラブについても、仲間との共同制作だけでなく、技量や所属をめぐる摩擦が報告されている。",
+            "文化を知るには、音楽だけでなく、誰が言葉を届け、誰が踊りを作り、誰が設備や告知を維持するかを見るとよい。この記事は実際の催しや音源を視聴した記録ではなく、参加者全体の評価や個々の取引・収支を確認したものでもない。"
+          ],
+          "sourceIndexes": [
+            2,
+            3
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で市の文化遺産資料、取材、展示記録を照合。実演・楽曲・広告原物・現在の個別収支は未確認。同名飲食店を含む検索量は文化の需要として採用していない。図解は独自制作、写真・音源・図像の転載なし。",
+      "relatedIds": []
+    },
+    {
+      "id": "hope-in-shadows",
+      "subjectKey": "hope-in-shadows",
+      "intentKey": "hope-in-shadows-calendar",
+      "primaryKeyword": "Hope in Shadows カレンダー",
+      "relatedKeywords": [
+        "Hope in Shadows 写真",
+        "地域 写真 カレンダー"
+      ],
+      "aliases": [
+        "Hope in Shadows"
+      ],
+      "title": "街を撮る人と、写真を売る人｜Hope in Shadowsのカレンダー",
+      "description": "バンクーバーの地域住民による写真をカレンダーにする企画。撮影、地域審査、公衆投票、掲載同意、街頭販売を分けて見ていく。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "自主出版文化",
+      "sources": [
+        {
+          "title": "Megaphone｜Hope in Shadows制作の舞台裏（2024年）",
+          "url": "https://megaphonemagazine.com/2024/10/hope-in-shadows-behind-the-scenes/"
+        },
+        {
+          "title": "Miss604｜2027年版カレンダー紹介（2026年）",
+          "url": "https://miss604.com/2026/10/hope-in-shadows-calendar-2027/"
+        },
+        {
+          "title": "Megaphone｜販売者プログラム",
+          "url": "https://megaphonemagazine.com/vendor-program/"
+        },
+        {
+          "title": "CityNews｜2025年版カレンダーの取材（2024年）",
+          "url": "https://vancouver.citynews.ca/2024/10/10/vancouver-downtown-eastside-calendar/"
+        },
+        {
+          "title": "Langara Voice｜販売指導プログラムの取材（2024年）",
+          "url": "https://www.langaravoice.ca/new-mentorship-program-aims-to-support-marginalized-communities/"
+        },
+        {
+          "title": "The Philanthropist Journal｜写真を使った活動の取材（2024年）",
+          "url": "https://thephilanthropist.ca/2024/10/you-have-to-prepare-to-be-bold-how-three-charities-harnessed-visual-campaigns/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "街の写真を、生活の中に置ける商品にする",
+          "paragraphs": [
+            "バンクーバーのHope in Shadowsは、地域住民が撮影した写真を選び、カレンダーとして制作・販売する企画である。2024年のCityNewsの取材では、2025年版の表紙を撮影した人が、地域に根付く文化を伝えたいという自身の撮影について語っている。",
+            "ここで着目したいのは、外部の記者や写真家が街を撮影するだけでなく、その街に関わる人自身が何を写真にするかを決める仕組みである。ただし撮影する権限と、完成した媒体の編集・販売を決める権限は同じではない。"
+          ],
+          "sourceIndexes": [
+            0,
+            3
+          ]
+        },
+        {
+          "heading": "何千枚もの写真から、掲載する作品を選ぶ",
+          "paragraphs": [
+            "Megaphoneの2024年の制作記録では、地域審査で30点を選び、公衆投票を経て13点を選抜する過程が説明されている。2026年に掲載された2027年版の紹介記事では、100人超から1500点超の写真が寄せられ、30点から公衆投票で12点を選んだと報じている。",
+            "選抜数は年度によって異なり、集計の範囲も記事ごとに異なる。これらは各時点の制作記録と報道値であり、原票を照合した数字ではない。図解では撮影、選考、掲載同意、販売という異なる役割を分けた。実際にはそれぞれの工程が重なることもある。"
+          ],
+          "sourceIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "撮られた人にも、掲載についての意思がある",
+          "paragraphs": [
+            "2024年の制作記録では、撮影者と被写体双方の掲載同意を得ることが説明されている。連絡に地域の関係が必要な場合があり、写真に写った人が詳細な取材を望まなかった事例も述べられている。写真の掲載に同意することと、生活について詳しく語ることに同意することは別である。",
+            "この記録は編集担当者による説明であり、全参加者の同意書や、掲載を辞退した人の数を確認したわけではない。公開後の撤回の扱いや、二次利用の権限もこの資料だけでは確定できない。"
+          ],
+          "sourceIndexes": [
+            0,
+            5
+          ]
+        },
+        {
+          "heading": "写真を選ぶ活動と、販売して得る収入をつなぐ",
+          "paragraphs": [
+            "Megaphoneの販売者プログラムには、カレンダーを10カナダドルで仕入れ、20カナダドル以上で販売し、その差額を販売者が保持する条件が記載されている。表示条件どおりの一冊の販売なら差額は10カナダドル以上になるが、売れ残り、移動費、販売時間を引いた所得ではない。",
+            "2024年のLangara Voiceの取材では、経験者が新人の販売に同行し、双方に時給20カナダドルと販売による差額を提供する指導プログラムが紹介されている。これは当時の報道であり、現行の時給や実際の支払い、長期的な所得を確認したものではない。"
+          ],
+          "sourceIndexes": [
+            2,
+            4
+          ]
+        },
+        {
+          "heading": "写真の価値と、作る人への対価は分けて考える",
+          "paragraphs": [
+            "写真を撮る、掲載作品を選ぶ、被写体から同意を得る、編集する、販売する。カレンダーという一つの商品には複数の人の役割が重なる。2024年のThe Philanthropist Journalの取材は選抜者と次点の人への賞金についても述べているが、個別の支払原票や純所得は確認されていない。",
+            "この活動を理解する際には、作品の内容と、誰がどの判断に参加できるのか、どの役割にどのような対価があるのかを別々に見る必要がある。本記事のイラストには実際の写真作品や個人の情報を使用していない。"
+          ],
+          "sourceIndexes": [
+            0,
+            2,
+            5
+          ]
+        }
+      ],
+      "verification": "2026年12月16日の研究記録で編集者記録、カレンダー報道、販売案内、指導プログラム取材を照合。実際の写真・同意書・契約・販売数量・純所得・現在の運営権限は未確認。図解は架空の編集机と工程で第三者作品や人物写真を転載していない。",
+      "relatedIds": []
     }
   ]
 }
