@@ -28,7 +28,9 @@ const canonical = new URL(Astro.url.pathname,'https://curio-elq.pages.dev').href
 </html>
 <style is:global>
 .mast nav a[href="/features/"]{font-weight:900}.mast nav a[href="/features/"]:after{background:#7acbed}.mast nav a[href="/"]:after{background:#f7d13c}
-@media(max-width:760px){.mast{gap:8px}.mast nav{flex-wrap:wrap;justify-content:flex-end;gap:0 10px;line-height:1.2}.mast nav a{min-height:44px;padding:5px 0}.mast nav .nav-search{min-height:44px;padding:4px 6px}.mast .nav-search-label{display:none}.mast .logo{flex-shrink:0}.mast nav a:after{bottom:3px}}
+@media(max-width:760px){.mast{gap:8px}.mast nav{flex-wrap:nowrap;gap:0 8px;line-height:1.2}.mast nav a{min-height:44px;padding:5px 0}.mast nav .nav-search{min-height:44px;padding:4px 6px}.mast .nav-search-label{display:none}.mast .logo{flex-shrink:0}.mast nav a:after{bottom:3px}}
+@media(max-width:640px){.mast nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0;gap:0 4px;font-size:11px}.mast nav a{justify-content:center;min-height:44px;padding:0 2px}.mast nav .nav-search{justify-self:stretch;min-height:44px}.mast .logo{font-size:30px}.post-trails[data-trail-home="yes"]{margin-top:6px}.post-trails[data-trail-home="yes"] .trail-intro{margin-bottom:6px}.post-trails[data-trail-home="yes"] .trail-player{margin-bottom:4px}}
+@media(max-width:345px){.mast nav{font-size:10px;gap:0 2px}.mast .logo{font-size:27px}}
 </style>
 
 <script>import '../scripts/reader-state';</script>
