@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import PostTrails from '../components/PostTrails.astro';
 ---
 <Base>
+ <nav class="origin-switch" aria-label="記事の読み方"><a href="/from-posts/" aria-current="page"><b>投稿から</b><span>SNSの投稿をきっかけに</span></a><a href="/features/"><b>リサーチ特集</b><span>調べた文化・活動を深く読む</span></a></nav>
  <PostTrails home={true}/>
  <nav class="reader-secondary" aria-label="ほかの楽しみ方">
-  <a href="/features/"><strong>文化の特集</strong><span>いつもの世界を違う見方で読む</span></a>
+  <a href="/features/"><strong>リサーチ特集</strong><span>いつもの世界を違う見方で読む</span></a>
   <a href="/world/"><strong>世界の入り口</strong><span>別の生き方に入り込む</span></a>
   <a href="/archive/"><strong>過去の寄り道</strong><span>気分で作品を発掘する</span></a>
   <a href="/saved/"><strong>保存したもの</strong><span>あとで見たかった作品へ</span></a>
   <a href="/history/"><strong>閲覧履歴</strong><span>流れていった作品を探す</span></a>
  </nav>
 </Base>
+
+<style>.origin-switch{display:flex;gap:8px;margin:10px 0 4px;max-width:780px}.origin-switch a{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #b1a38a;border-radius:10px;font-size:13px}.origin-switch a[aria-current=page]{background:#f2ce6e;color:#28251f;border-color:#28251f}.origin-switch span{font-size:11px;line-height:1.25}@media(max-width:640px){.origin-switch a{display:grid;gap:2px;padding:5px 8px}.origin-switch span{font-size:10px}}</style>
