@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getResearchFeatures,featureUrl} from '../../lib/research-features';
+export async function getStaticPaths(){return (await getResearchFeatures()).map(item=>({params:{id:item.id},props:{item}}));}
+const {item}=Astro.props;
+---
+<Base title={item.title+' | curio'} description={item.description} ogType="article">
+ <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/features/">文化の特集</a></nav>
+ <article class="feature">
+  <header><p class="label">CURIO / FIELD NOTES · {item.category}</p><h1>{item.title}</h1><p class="lead">{item.description}</p><p class="date">公開 <time datetime={item.date}>{item.date}</time>{item.updated!==item.date&&<> · 更新 <time datetime={item.updated}>{item.updated}</time></>}</p></header>
+  <aside class="primary"><span>まずは原典へ</span><a href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].title} ↗</a></aside>
+  <nav class="toc" aria-label="特集の目次"><h2>目次</h2><ol>{item.sections.map((s,i)=><li><a href={'#section-'+(i+1)}>{s.heading}</a></li>)}</ol></nav>
+  {item.sections.map((section,i)=><section class="chapter" id={'section-'+(i+1)}><h2>{section.heading}</h2>{section.paragraphs.map(p=><p>{p}</p>)}<p class="section-source">参照：{section.sourceIndexes.map(j=><a href={item.sources[j].url} target="_blank" rel="noopener noreferrer">{item.sources[j].title} ↗</a>)}</p></section>)}
+  <section class="sources"><h2>原典・さらに読む</h2><ul>{item.sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a></li>)}</ul><details><summary>確認範囲</summary><p>{item.verification}</p></details></section>
+  <a href="/features/">← 文化の特集一覧</a> · <a href="/world/">世界の入り口 ↗</a>
+ </article>
+</Base>
+<style>
+.feature{max-width:790px;margin:0 auto;padding:clamp(1rem,4vw,3rem);line-height:1.9;overflow-wrap:anywhere}.feature header{margin-bottom:2rem}.label,.date,.section-source{font-size:.82rem}.label{letter-spacing:.08em;font-weight:bold}.feature h1{font-size:clamp(1.9rem,5.5vw,3.2rem);line-height:1.35;margin:.65rem 0}.lead{font-size:1.08rem;line-height:1.85}.primary,.toc,.sources{border:1px solid currentColor;border-radius:.8rem;padding:1.1rem;margin:1.5rem 0}.primary{display:grid;gap:.35rem}.primary span{font-size:.82rem;font-weight:bold}.chapter{margin:2.5rem 0;scroll-margin-top:2rem}.chapter h2,.sources h2{font-size:clamp(1.3rem,3vw,1.65rem);line-height:1.5}.section-source{display:flex;gap:.7rem;flex-wrap:wrap}.toc ol,.sources ul{padding-left:1.3rem}
+</style>
