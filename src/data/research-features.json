@@ -3183,6 +3183,106 @@
         "egg-magazine-revival",
         "minna-de-honkoku"
       ]
+    },
+    {
+      "id": "enshittification",
+      "subjectKey": "enshittification",
+      "intentKey": "enshittification-meaning",
+      "primaryKeyword": "enshittification",
+      "relatedKeywords": [
+        "enshittification 意味",
+        "エンシティフィケーション",
+        "エンシッティフィケーション",
+        "エンシット化"
+      ],
+      "aliases": [],
+      "title": "Enshittification（クソ化）とは？ サービスが劣化する三段階を見分ける",
+      "description": "コリイ・ドクトロウのプラットフォーム劣化論を、2022年の検索広告批判、三段階の架空市場図、辞書に収録された広い語義から理解する。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "言葉とインターネット",
+      "sources": [
+        {
+          "title": "Cory Doctorow：How monopoly enshittified Amazon（2022年11月28日）",
+          "url": "https://pluralistic.net/2022/11/28/enshittification/"
+        },
+        {
+          "title": "Cory Doctorow：TikTok’s enshittification（2023年2月20日）",
+          "url": "https://craphound.com/news/2023/02/20/tiktoks-enshittification/"
+        },
+        {
+          "title": "DCHP-3：enshittification（2025年4月）",
+          "url": "https://dchp.arts.ubc.ca/entries/enshittification"
+        },
+        {
+          "title": "American Dialect Society：2023 Word of the Year（2024年1月5日）",
+          "url": "https://americandialect.org/2023-word-of-the-year-is-enshittification/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "使いにくくなった、だけでは説明しきれない",
+          "paragraphs": [
+            "Enshittificationは、利益を得るための変更によってデジタルサービスが使いにくくなる過程を指すくだけた英語だ。日本語では「クソ化」「エンシット化」などと訳される。作家コリイ・ドクトロウが2022年末から広めた言葉で、2023年には米国方言学会の年の言葉に選ばれた。",
+            "元の議論では、単に画面が使いづらくなることではなく、買い手と売り手の両方を集めたサービスで、誰に利益を配分するかが変わる過程を扱う。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "架空の中古品市場で三段階を比べる",
+          "paragraphs": [
+            "例えば、無料で商品を探しやすい中古品サイトを想像してみよう。利用者が集まると、出品者にとっても魅力が増す。次に運営が出品者向けの優遇や有料表示を増やすと、買い手の見える商品が変わる。最後に出品者からも手数料や表示料金を多く得られる仕組みに移れば、双方の負担が増える。",
+            "図はドクトロウの三段階の考え方を架空の市場に置き換えたもの。現実の会社の売上・広告比率・ユーザー満足度を測った図ではない。料金を設けること自体を悪化と決めつけるものでもない。"
+          ],
+          "sourceIndexes": [
+            1
+          ]
+        },
+        {
+          "heading": "2022年の問題提起は商品検索だった",
+          "paragraphs": [
+            "ドクトロウの2022年11月の記事は、他の記者によるAmazonの検索広告の調査を引いている。猫用ベッドを探した画面でも犬用品の広告が出る例を取り上げ、出品者が検索上の目立つ位置を買う構造と、利用者がその市場から離れにくいことを結び付けた。",
+            "これは当時の取材を踏まえた著者の批判であり、本稿が同じ検索結果を再現したわけではない。広告の存在、広告と自然な検索結果の関係、他店に移る費用は別々に検討する必要がある。"
+          ],
+          "sourceIndexes": [
+            0
+          ]
+        },
+        {
+          "heading": "辞書にはデジタル以外の意味も載っている",
+          "paragraphs": [
+            "2025年4月のカナダ英語歴史辞典DCHP-3は、デジタルサービスで利益を最大化するために利用上の障壁を増やす過程と、以前は役立っていた道具や仕組みが損なわれる広い意味を区別して掲載している。後者には2023年のスーパーマーケットへの使用例も載る。",
+            "米国方言学会の2023年の語の選出には300人を超える参加者が討議・投票に参加したと報告されている。選出された事実と、一般人口での語の使用頻度とは異なる。"
+          ],
+          "sourceIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "同じ不満でも、何を確認すれば区別できるか",
+          "paragraphs": [
+            "架空の例で、検索ボタンの位置が変わっただけなら操作上の改悪かもしれない。出品者が新しい利用者へ届くための追加料金を要求され、買い手が広告を避けづらくなるなら、価値配分の変化という見方が可能になる。さらに他サービスへ移れない事情があるかを調べれば、元のモデルとの対応を検討できる。",
+            "下の比較図は、この三つの疑問を区別する読者向けの整理であって診断基準ではない。実際の事業を評価するには、変更前後の料金・表示・選択肢を記録し、費用の内訳や別の説明も確認する必要がある。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "verification": "2022年・2023年の提唱者原文、DCHP-3の語義・用例、American Dialect Societyの選出発表を確認。具体例は原文の著者による紹介と明記し、独自の実測・因果検証ではない。図は架空の市場・独自整理で実画面やロゴ、辞書図表の転載なし。",
+      "relatedIds": [
+        "egg-magazine-revival",
+        "game-preservation-work",
+        "ao3-open-doors"
+      ]
     }
   ]
 }
