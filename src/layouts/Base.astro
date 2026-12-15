@@ -21,10 +21,13 @@ const canonical = new URL(Astro.url.pathname,'https://curio-elq.pages.dev').href
   <body>
     <a class="skip" href="#content">本文へ</a>
     <header class="mast"><a class="logo" href="/" aria-label="curio ホーム"><span class="logo-rays" aria-hidden="true"></span>curio<span class="asterisk">✱</span></a>
-    <nav aria-label="メイン"><a href="/" aria-current={(Astro.url.pathname==='/'||Astro.url.pathname.startsWith('/from-posts'))?'page':undefined}>新着</a><a href="/archive/" aria-current={Astro.url.pathname.startsWith('/archive')?'page':undefined}>寄り道</a><a href="/browse/" aria-current={Astro.url.pathname.startsWith('/browse')||Astro.url.pathname.startsWith('/shelf')?'page':undefined}>記事一覧</a><a href="/saved/" aria-current={Astro.url.pathname.startsWith('/saved')?'page':undefined}>保存</a><a class="nav-search" href="/browse/#search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="nav-search-label">検索</span></a></nav></header>
+    <nav aria-label="メイン"><a href="/" aria-current={(Astro.url.pathname==='/'||Astro.url.pathname.startsWith('/from-posts'))?'page':undefined}>投稿から</a><a href="/features/" aria-current={Astro.url.pathname.startsWith('/features/')?'page':undefined}>リサーチ特集</a><a href="/archive/" aria-current={Astro.url.pathname.startsWith('/archive')?'page':undefined}>寄り道</a><a href="/browse/" aria-current={Astro.url.pathname.startsWith('/browse')||Astro.url.pathname.startsWith('/shelf')?'page':undefined}>記事一覧</a><a href="/saved/" aria-current={Astro.url.pathname.startsWith('/saved')?'page':undefined}>保存</a><a class="nav-search" href="/browse/#search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="nav-search-label">検索</span></a></nav></header>
     <main id="content"><slot /></main>
     <footer><a class="logo mini" href="/">curio<span class="asterisk">✱</span></a><span>よそ見して帰ろう。</span><a href="/about/">ここは何？</a><Art art="cat" class="footer-cat"/></footer>
   </body>
 </html>
+<style is:global>
+@media(max-width:760px){.mast{gap:8px}.mast nav{flex-wrap:wrap;justify-content:flex-end;gap:0 10px;line-height:1.2}.mast nav a{min-height:32px;padding:5px 0}.mast nav .nav-search{min-height:30px;padding:4px 6px}.mast .nav-search-label{display:none}.mast .logo{flex-shrink:0}.mast nav a:after{bottom:3px}}
+</style>
 
 <script>import '../scripts/reader-state';</script>
