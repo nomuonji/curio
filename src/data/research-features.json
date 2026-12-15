@@ -3084,6 +3084,106 @@
         "obachaaan",
         "realeza-samba-workshop"
       ]
+    },
+    {
+      "id": "ao3-open-doors",
+      "subjectKey": "ao3-open-doors",
+      "intentKey": "ao3-open-doors-archive-preservation",
+      "primaryKeyword": "AO3 Open Doors",
+      "relatedKeywords": [
+        "AO3 アーカイブ 移行",
+        "AO3 二次創作 保存",
+        "AO3 ファン作品 保存"
+      ],
+      "aliases": [
+        "オープンドアプロジェクト"
+      ],
+      "title": "AO3のOpen Doorsとは？ 閉鎖する二次創作サイトを引き継ぐ仕事",
+      "description": "ファン作品を移すだけで終わらない。保存先の設計、作者への通知、公開範囲と削除の選択、何年もかかる移行を公式記録から読む。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "インターネット文化",
+      "sources": [
+        {
+          "title": "Open Doors：公式FAQ（日本語）",
+          "url": "https://opendoors.transformativeworks.org/ja/faq/"
+        },
+        {
+          "title": "Open Doors：公式FAQ（英語・移行手順）",
+          "url": "https://opendoors.transformativeworks.org/en/faq/"
+        },
+        {
+          "title": "Open Doors：既存作品の作者向け案内",
+          "url": "https://opendoors.transformativeworks.org/en/group/fans/"
+        },
+        {
+          "title": "Open Doors：移行アーカイブ一覧",
+          "url": "https://opendoors.transformativeworks.org/en/online-archives/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "閉鎖するサイトを丸ごと維持するのではない",
+          "paragraphs": [
+            "個人や少人数で運営していたファン作品サイトは、維持する時間や人手がなくなると作品ごと失われかねない。非営利団体OTWのOpen Doorsは、そうした作品をArchive of Our Own（AO3）などに移して保存する取り組みだ。",
+            "旧サイトのソフトウェアやサーバーを個別に維持する代わりに、AO3の共通基盤の中でそれぞれのアーカイブを別のコレクションとして扱う。作品は検索・閲覧できても、旧サイトのデザインや交流の場まで同じ状態で残るとは限らない。"
+          ],
+          "sourceIndexes": [
+            0,
+            2
+          ]
+        },
+        {
+          "heading": "作品の一覧だけでなく、作者の希望も整理する",
+          "paragraphs": [
+            "公式FAQでは、旧管理者との合意、作品・作者の一覧作成、タグの対応付けを移行前の作業として説明している。旧タグをAO3の標準タグに対応させることも、元のタグを保持することもできる。",
+            "連絡先が古くなっている場合や、すでに作者自身がAO3に掲載している場合もある。移行前の照合は同じ作品の二重登録を避けるための作業であり、完全に防げるわけではない。"
+          ],
+          "sourceIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "保存することと、作者が管理できることを分ける",
+          "paragraphs": [
+            "移行方式は旧管理者との合意によって異なる。作者の明示的な許可を要する場合もあり、拒否を申し出ない限り移す方式もある。移行先に自分の作品がある作者は、条件に応じて自分のアカウントに引き取る、削除を求める、管理者に預けるなどの選択ができる。",
+            "orphanは作品を残したままアカウントとの管理関係を切る選択で、削除とは異なる。作者名を外すこととも区別する必要がある。公式の選択肢があることは、通知がすべての作者へ届いたことや削除がすべて履行されたことを意味しない。"
+          ],
+          "sourceIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "告知から完了まで、何年もかかる場合がある",
+          "paragraphs": [
+            "公式の移行一覧ではLibrary of Moriaの掲載が2022年3月、完了報告は2026年6月。Snow Landsは2023年8月掲載、2025年4月完了。Elusive Loverは2018年10月掲載、2022年12月完了と記録されている。",
+            "日付の間隔は公開された告知と完了報告の間であり、実際に作業した日数ではない。サイトごとの規模や休止期間も不明なので、作業速度を順位付けすることはできない。"
+          ],
+          "sourceIndexes": [
+            3
+          ]
+        },
+        {
+          "heading": "作品・サイト・関係を別々に考える",
+          "paragraphs": [
+            "古いサイトを訪れたときの記憶には、作品そのものだけでなく、コメントやページの見た目、運営者とのやり取りも含まれる。Open Doorsの仕組みは、作品の保存と作者の選択肢を共通基盤で支えるための具体的な方法として読める。",
+            "本稿では公開された制度説明と移行一覧を確認した。個別作品、通知の到達率、同意の実績、削除の履行、旧サイトの全内容、交流の復元は確認していない。作者自身の作品に関する手続きは公式案内を参照してほしい。"
+          ],
+          "sourceIndexes": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "verification": "公式FAQ・作者向け案内・移行一覧を取得。図解は制度と公開された日付の独自整理で、実サイトUI・作品・個人名・投稿を転載しない。個別サイトの全作品・実移行・通知到達・同意率・削除履行・交流復元は未検証。",
+      "relatedIds": [
+        "game-preservation-work",
+        "egg-magazine-revival",
+        "minna-de-honkoku"
+      ]
     }
   ]
 }
