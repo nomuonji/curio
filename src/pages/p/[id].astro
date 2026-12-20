@@ -39,3 +39,15 @@ const d=entry.data;
  <a class="back" href="/browse/">← 記事一覧へ</a>
 </Base>
 
+
+<script>
+ if(document.referrer){
+  const from=new URL(document.referrer);
+  if(from.origin===location.origin && from.pathname==='/browse/' && from.search){
+   for(const a of document.querySelectorAll<HTMLAnchorElement>('a.back,a.all-entries,.breadcrumb a[href="/browse/"]')){
+    a.href=from.href;
+    a.textContent='検索結果へ戻る';
+   }
+  }
+ }
+</script>

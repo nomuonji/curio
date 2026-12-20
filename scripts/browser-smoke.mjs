@@ -369,7 +369,7 @@ try{
   }finally{await rc.close();}
  }
  // Dedicated route/keyboard/viewport acceptance; do not use screenshots as a substitute for assertions.
- for(const width of [320,768]){
+ for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
   try{await ctx.route('https://platform.twitter.com/embed/Tweet.html?*',r=>r.abort());const p=await ctx.newPage();
    for(const path of ['/','/archive/','/browse/','/saved/','/history/',newest.path]){
@@ -378,6 +378,20 @@ try{
    }
    await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.keyboard.press('Tab');assert.ok(await p.locator('.skip').evaluate(e=>document.activeElement===e));
    assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
+   await p.locator('.mast .nav-search').click();
+   await p.locator('#query').fill('押見修造');
+   await p.locator('#extra-results a[href="/culture/#cur-01"]').click();
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target').waitFor({state:'visible'});
+   await p.locator('#culture-results').getByText(/件表示中/).waitFor();
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'culture overflow '+width);
+   await p.locator('#cur-01 [data-culture-save]').click();
+   await p.locator('.mast a[href="/saved/"]').click();
+   await p.locator('[data-stock-id="cur-01"]').click();
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target [data-culture-save][aria-pressed=true]').waitFor({state:'visible'});
+   await p.locator('#culture-query').fill('押見修造');
+   assert.equal(await p.locator('[data-culture-card]:visible').count(),1);
   }finally{await ctx.close();}
  }
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
