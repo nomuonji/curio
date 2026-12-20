@@ -5,6 +5,7 @@ import PostTrails from '../components/PostTrails.astro';
 <Base>
 
  <PostTrails home={true}/>
+ <section class="personal-discovery-entry" aria-label="文化の発掘"><a href="/culture/"><span class="personal-discovery-label">CURIO / DISCOVERY</span><strong>まだ知らない、好きなもの。</strong><span>漫画・映画・文学・アートを横断する20件の発掘棚。気になるものはストックできます。</span><span class="personal-discovery-arrow">文化の発掘へ ↗</span></a></section>
  <nav class="reader-secondary" aria-label="ほかの楽しみ方">
   <a href="/features/"><strong>リサーチ特集</strong><span>いつもの世界を違う見方で読む</span></a>
   <a href="/world/"><strong>世界の入り口</strong><span>別の生き方に入り込む</span></a>
@@ -13,4 +14,5 @@ import PostTrails from '../components/PostTrails.astro';
   <a href="/history/"><strong>閲覧履歴</strong><span>流れていった作品を探す</span></a>
  </nav>
 </Base>
+<style>.personal-discovery-entry{margin:22px 0 30px}.personal-discovery-entry>a{display:grid;gap:8px;background:#e5ead9;border:2px solid #29251e;border-radius:16px;padding:clamp(18px,4vw,34px)}.personal-discovery-entry strong{font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:-.035em}.personal-discovery-label{font-size:.75rem;font-weight:900;letter-spacing:.1em}.personal-discovery-arrow{font-weight:900;margin-top:7px}</style>
 
