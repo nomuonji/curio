@@ -378,6 +378,17 @@ try{
    }
    await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.keyboard.press('Tab');assert.ok(await p.locator('.skip').evaluate(e=>document.activeElement===e));
    assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
+   await p.locator('.mast .nav-search').click();
+   await p.locator('#query').fill('押見修造');
+   await p.locator('#extra-results a[href="/culture/#cur-01"]').click();
+   assert.ok(await p.locator('#cur-01:target').isVisible());
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'culture overflow '+width);
+   await p.locator('#cur-01 [data-culture-save]').click();
+   await p.locator('.mast a[href="/saved/"]').click();
+   await p.locator('[data-stock-id="cur-01"]').click();
+   assert.equal(await p.locator('#cur-01 [data-culture-save]').getAttribute('aria-pressed'),'true');
+   await p.locator('#culture-query').fill('押見修造');
+   assert.equal(await p.locator('[data-culture-card]:visible').count(),1);
   }finally{await ctx.close();}
  }
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}
