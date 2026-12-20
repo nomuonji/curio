@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import catalog from '../../data/culture-library.json';
+const items=catalog.items;
+const categories=['すべて',...new Set(items.map(i=>i.kind))];
+---
+<Base title="文化の発掘 | curio" description="映画、漫画、文学、アート。気になる作品と人物をジャンルをまたいで発掘する。" noindex={true}>
+<section class="culture">
+ <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span>/</span><span>文化の発掘</span></nav>
+ <header class="culture-hero"><p class="kicker">CURIO / CULTURAL DISCOVERY</p><h1>まだ知らない、<br/>好きなもの。</h1><p>映画から文学へ。漫画から現代美術へ。ひとつの好きから、別の世界へ寄り道する。</p><p class="caution">これは公開資料の候補棚です。掲載されたことは鑑賞済み・本人のお気に入りを意味しません。</p></header>
+ <div class="feature-shortcuts"><a href="/features/">リサーチ特集を読む ↗</a><a href="/world/">文化の現場を歩く ↗</a><a href="/saved/">既存記事の保存へ ↗</a></div>
+ <section aria-labelledby="theme-heading"><h2 id="theme-heading">気分で横断する。</h2><div class="thread-list">{[...new Set(items.map(i=>i.thread))].map(t=><a href={'#items'} data-thread-link={t}>{t}</a>)}</div></section>
+ <section aria-labelledby="items-heading" id="items"><div class="culture-heading"><div><h2 id="items-heading">発掘した20件</h2><p>ジャンルで絞る。気になったら「ストック」して、あとで取り出す。</p></div><a href="#stock" class="stock-jump">ストックを見る <span data-culture-count>0</span></a></div>
+ <div class="controls"><label>種類 <select id="culture-kind"><option value="">すべて</option>{categories.filter(x=>x!=='すべて').map(t=><option value={t}>{t}</option>)}</select></label><label>検索 <input id="culture-query" type="search" placeholder="作品・作家・キーワード" /></label><button id="culture-clear" type="button">解除</button></div>
+ <p id="culture-results" role="status" aria-live="polite"></p><div class="culture-grid">{items.map((item,index)=><article class="culture-card" data-culture-card data-kind={item.kind} data-thread={item.thread} data-search={[item.title,item.creator,item.description,item.reason,item.thread].join(' ')}><div class="card-meta"><span>{String(index+1).padStart(2,'0')} / {item.kind}</span><span>未検証候補</span></div><h3>{item.title}</h3><p class="creator">{item.creator}</p><p>{item.description}</p><div class="reason"><span>接続のヒント</span><p>{item.reason}</p></div><div class="card-footer"><span>{item.thread}</span><button type="button" data-culture-save={item.id} aria-pressed="false">＋ ストック</button></div></article>)}</div></section>
+ <section id="stock" class="stock-section" aria-labelledby="stock-heading"><h2 id="stock-heading">あとで会いたいもの。</h2><p>ストックはこの端末のブラウザに保存。アカウント連携やサーバーへの送信は行いません。</p><p data-stock-empty>まだストックはありません。上の作品から選んでください。</p><ol id="culture-stock-list"></ol><button type="button" id="culture-export">ストックをJSONで書き出す</button></section>
+</section>
+</Base>
+<script>
+ const key='curio:culture-stock:v1';
+ const cards=[...document.querySelectorAll<HTMLElement>('[data-culture-card]')];
+ const savedButtons=[...document.querySelectorAll<HTMLButtonElement>('[data-culture-save]')];
+ const search=document.querySelector<HTMLInputElement>('#culture-query')!;
+ const kind=document.querySelector<HTMLSelectElement>('#culture-kind')!;
+ const count=document.querySelector<HTMLElement>('#culture-results')!;
+ const stockList=document.querySelector<HTMLOListElement>('#culture-stock-list')!;
+ const empty=document.querySelector<HTMLElement>('[data-stock-empty]')!;
+ const stockCount=document.querySelector<HTMLElement>('[data-culture-count]')!;
+ const normalize=(x:string)=>x.normalize('NFKC').toLowerCase();
+ let saved:string[]=[];
+ try{const raw=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(raw))saved=raw.filter(x=>typeof x==='string'&&savedButtons.some(b=>b.dataset.cultureSave===x));}catch{}
+ const updateStock=()=>{
+  const known=new Map(cards.map(c=>[c.querySelector<HTMLButtonElement>('[data-culture-save]')?.dataset.cultureSave,c.querySelector('h3')?.textContent||'']));
+  savedButtons.forEach(b=>{const active=saved.includes(b.dataset.cultureSave||'');b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓ ストック済み':'＋ ストック';});
+  stockCount.textContent=String(saved.length);
+  stockList.replaceChildren();
+  for(const id of saved){const li=document.createElement('li'),span=document.createElement('span'),button=document.createElement('button');span.textContent=known.get(id)||id;button.type='button';button.textContent='削除';button.addEventListener('click',()=>{saved=saved.filter(x=>x!==id);persist()});li.append(span,button);stockList.append(li)}
+  empty.hidden=saved.length>0;
+ };
+ const persist=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}updateStock()};
+ savedButtons.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.cultureSave!;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist()}));
+ const filter=()=>{const q=normalize(search.value.trim()),k=kind.value;let n=0;cards.forEach(c=>{const visible=(!k||c.dataset.kind===k)&&normalize(c.dataset.search||'').includes(q);c.hidden=!visible;if(visible)n++});count.textContent=n+'件表示中';};
+ search.addEventListener('input',filter);kind.addEventListener('change',filter);
+ document.getElementById('culture-clear')?.addEventListener('click',()=>{search.value='';kind.value='';filter()});
+ document.querySelectorAll<HTMLAnchorElement>('[data-thread-link]').forEach(a=>a.addEventListener('click',()=>{kind.value='';search.value=a.dataset.threadLink||'';filter()}));
+ document.getElementById('culture-export')?.addEventListener('click',()=>{const data=JSON.stringify({version:1,exportedAt:new Date().toISOString(),saved},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='curio-culture-stock.json';a.click();URL.revokeObjectURL(url)});
+ updateStock();filter();
+</script>
+<style>
+.culture{max-width:1100px;margin:0 auto;padding:clamp(18px,4vw,45px) 0 55px}.culture-hero{padding:clamp(20px,5vw,55px);background:#f5e4b5;border-radius:24px 10px 35px 12px;border:2px solid #27231e}.kicker{font-size:.76rem;font-weight:900;letter-spacing:.1em}.culture h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.15;letter-spacing:-.08em;margin:.45em 0}.culture-hero>p:not(.kicker){max-width:640px;line-height:1.8}.caution{font-size:.8rem;color:#65563b}.feature-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 40px}.feature-shortcuts a,.thread-list a,.stock-jump{border:2px solid #27231e;border-radius:30px;padding:9px 15px;font-weight:900;background:#fffaf0}.culture h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.5rem}.thread-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 45px}.thread-list a:nth-child(odd){background:#c9e9de}.thread-list a:nth-child(even){background:#e7d7fb}.culture-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}.culture-heading p{line-height:1.6}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:20px 0}.controls label{font-size:.8rem;font-weight:900;display:grid;gap:6px}.controls input,.controls select{font:inherit;background:white;border:2px solid #302a25;border-radius:10px;padding:10px;min-height:44px}.controls button,.card-footer button,#culture-export,.stock-section button{border:2px solid #302a25;background:#ffe274;border-radius:10px;padding:9px 13px;font-weight:900;min-height:44px}.culture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px}.culture-card{border:2px solid #332c24;border-radius:14px;background:#fffdf6;padding:21px;display:flex;flex-direction:column;gap:8px}.culture-card:nth-child(3n){background:#e9f3ed}.culture-card:nth-child(3n + 2){background:#f7e9ee}.culture-card[hidden]{display:none}.card-meta{font-size:.75rem;display:flex;justify-content:space-between;color:#60564c}.culture-card h3{font-size:1.65rem;line-height:1.3;margin:8px 0 0}.creator{font-weight:900;color:#594c41;font-size:.86rem}.culture-card>p:not(.creator){line-height:1.8}.reason{border-top:1px dashed #766a5c;padding-top:12px;margin-top:auto}.reason>span{font-size:.75rem;font-weight:900}.reason p{margin:7px 0;line-height:1.75}.card-footer{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.75rem;font-weight:900}.card-footer button[aria-pressed=true]{background:#b6eac8}.stock-section{border-top:3px solid #302a25;margin-top:60px;padding-top:20px}.stock-section>p{line-height:1.7}.stock-section li{padding:8px 0;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #c9c2b5}.stock-section li button{background:#fffaf0}.stock-section #culture-export{margin-top:20px}@media(max-width:640px){.culture-heading{display:block}.stock-jump{display:inline-block;margin:12px 0}.culture-hero{border-radius:15px}.controls label{flex:1;min-width:140px}.controls input{width:100%}}
+</style>
