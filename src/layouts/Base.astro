@@ -23,7 +23,7 @@ const canonical = new URL(Astro.url.pathname,'https://curio-elq.pages.dev').href
     <header id="top" class="mast"><a class="logo" href="/" aria-label="curio ホーム"><span class="logo-rays" aria-hidden="true"></span>curio<span class="asterisk">✱</span></a>
     <nav aria-label="メイン"><a href="/culture/" aria-current={Astro.url.pathname.startsWith('/culture/')?'page':undefined}>発掘棚</a><a href="/features/" aria-current={Astro.url.pathname.startsWith('/features/')?'page':undefined}>特集</a><a href="/archive/" aria-current={Astro.url.pathname.startsWith('/archive')?'page':undefined}>寄り道</a><a href="/browse/" aria-current={Astro.url.pathname.startsWith('/browse')||Astro.url.pathname.startsWith('/shelf')?'page':undefined}>記事一覧</a><a href="/saved/" aria-current={Astro.url.pathname.startsWith('/saved')?'page':undefined}>保存</a><a class="nav-search" aria-label="検索" href="/browse/#search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="nav-search-label">検索</span></a></nav></header>
     <main id="content"><slot /></main>
-    <nav class="end-links" aria-label="次に読む"><a href="/">投稿から</a><a href="/world/">世界の入り口</a><a href="/history/">閲覧履歴</a><a href="#top">先頭へ ↑</a></nav>
+    <nav class="end-links" aria-label="サイト内の移動"><a href="/">投稿から</a><a href="/world/">世界の入り口</a><a href="/history/">閲覧履歴</a><a href="#top">先頭へ ↑</a></nav>
     <footer><a class="logo mini" href="/">curio<span class="asterisk">✱</span></a><span>よそ見して帰ろう。</span><a href="/about/">ここは何？</a><Art art="cat" class="footer-cat"/></footer>
   </body>
 </html>

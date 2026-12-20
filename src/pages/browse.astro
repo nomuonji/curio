@@ -4,25 +4,29 @@ import ReaderCard from '../components/ReaderCard.astro';
 import { getEntries, entryUrl, shelfUrl } from '../lib/entries';
 import culture from '../data/culture-library.json';
 import {getResearchFeatures,featureUrl} from '../lib/research-features';
+import seed from '../data/world-elsewhere/seed.json';
+const batches=import.meta.glob('../data/world-elsewhere/{art,thought,living,hack,culture}.json',{eager:true,import:'default'});
+const world=[...seed,...Object.values(batches).flat() as typeof seed];
 const extra=[
  ...culture.items.map(i=>({title:i.title,label:i.kind,url:'/culture/#'+i.id,terms:[i.creator,i.thread,i.description,i.reason]})),
- ...(await getResearchFeatures()).map(i=>({title:i.title,label:'特集',url:featureUrl(i.id),terms:[i.category,i.description]}))
+ ...(await getResearchFeatures()).map(i=>({title:i.title,label:'特集',url:featureUrl(i.id),terms:[i.category,i.description]})),
+ ...world.map(i=>({title:i.name,label:"世界",url:"/world/#"+i.id,terms:[i.country,i.headline,i.scene]}))
 ];
 const entries=await getEntries();
 const kinds=[...new Set(entries.map(e=>e.data.kind))];
 ---
 <Base title="記事一覧 | curio" noindex={entries.length===0||entries.every(e=>e.data.draft)}>
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><span>記事一覧</span></nav>
- <header class="reader-page-heading"><h1>記事一覧</h1><p>タイトルや内容から、気になるものを探す。 <a href="/features/">文化の特集へ ↗</a></p></header>
+ <header class="reader-page-heading"><h1>記事一覧</h1><p>キーワードで全体を検索。カテゴリを選ぶと記事だけに絞れます。 <a href="/features/">文化の特集へ ↗</a></p></header>
  <p data-exhausted-notice class="exhausted-notice" hidden>新しい候補はすべて除外済みです。ここでは全作品を選べます。<a href="/archive/">寄り道便に戻る ↗</a></p>
 
  <form class="browse-search" id="search" role="search" hidden>
-  <div class="search-field"><label for="query">記事・特集・作品を検索</label><div class="search-input-wrap"><input id="query" name="q" type="search" placeholder="AI、アイス、読書…" autocomplete="off"/><button type="button" id="clear-search" class="search-clear">クリア</button></div></div>
+  <div class="search-field"><label for="query">サイト内を検索</label><div class="search-input-wrap"><input id="query" name="q" type="search" placeholder="作品名、作家、国名…" autocomplete="off"/><button type="button" id="clear-search" class="search-clear">クリア</button></div></div>
   <div class="search-category"><label for="category">記事カテゴリ</label><select id="category" name="kind"><option value="">すべて</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></div>
  </form>
  <details class="reader-shelf-filter"><summary>カテゴリ別の棚を開く</summary><div class="chips browse-shelves"><a href="/browse/" aria-current="page">すべて</a>{kinds.map(k=><a href={shelfUrl(k)}>{k}</a>)}</div></details>
  <p id="result-count" class="result-count" role="status" aria-live="polite">{entries.length}件の記事</p>
- <section id="extra-results" hidden><h2>発掘棚・特集</h2>{extra.map(e=><a href={e.url} data-terms={[e.title,e.label,...e.terms].join(' ')}><small>{e.label}</small>{e.title}</a>)}</section>
+ <section id="extra-results" hidden><h2>発掘棚・特集・世界</h2><div class="matches">{extra.map(e=><a href={e.url} data-terms={[e.title,e.label,...e.terms].join(' ')}><small>{e.label}</small>{e.title}</a>)}</div></section>
  <div class="archive-list reader-card-grid" id="browse-results">{entries.map(entry=><ReaderCard entry={entry} actions={false}/>)}</div>
  <div class="reader-more"><button type="button" id="more-results" hidden>さらに表示</button></div>
  <div id="no-results" class="empty" hidden><strong>見つからなかった。</strong><p>別の言葉で探すか、絞り込みを解除してみてください。</p><button type="button" id="reset-filters" class="random">すべて見る</button></div>
@@ -53,7 +57,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
      if(!link.hidden)hits++;
    }
    group.hidden=!hits;
-   if(hits)count.textContent+=' ／ 発掘棚・特集 '+hits+'件';
+   if(hits)count.textContent+=' ／ 発掘棚・特集・世界 '+hits+'件';
    empty.hidden=n+hits!==0;if(more){more.hidden=n<=limit;more.textContent='さらに表示（残り'+Math.max(0,n-limit)+'件）';}
   };
   const readUrl=()=>{const p=new URLSearchParams(location.search);query.value=p.get('q')??'';category.value=p.get('kind')??'';const pages=Number(p.get('page')??1);limit=pageSize*Math.max(1,Math.min(Math.ceil(items.length/pageSize),Number.isInteger(pages)?pages:1));filter();};
@@ -72,6 +76,7 @@ const kinds=[...new Set(entries.map(e=>e.data.kind))];
 </script>
 
 <style>
+.matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 20px;overflow-wrap:anywhere}
 #extra-results{margin-bottom:22px}
 #extra-results h2{font-size:18px}
 #extra-results a:not([hidden]){display:flex;align-items:center;min-height:48px;gap:12px;border-bottom:1px solid #cfc4ad}

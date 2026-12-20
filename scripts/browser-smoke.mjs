@@ -369,7 +369,7 @@ try{
   }finally{await rc.close();}
  }
  // Dedicated route/keyboard/viewport acceptance; do not use screenshots as a substitute for assertions.
- for(const width of [320,768]){
+ for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
   try{await ctx.route('https://platform.twitter.com/embed/Tweet.html?*',r=>r.abort());const p=await ctx.newPage();
    for(const path of ['/','/archive/','/browse/','/saved/','/history/',newest.path]){
