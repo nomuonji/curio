@@ -381,12 +381,15 @@ try{
    await p.locator('.mast .nav-search').click();
    await p.locator('#query').fill('押見修造');
    await p.locator('#extra-results a[href="/culture/#cur-01"]').click();
-   assert.ok(await p.locator('#cur-01:target').isVisible());
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target').waitFor({state:'visible'});
+   await p.locator('#culture-results').getByText(/件表示中/).waitFor();
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'culture overflow '+width);
    await p.locator('#cur-01 [data-culture-save]').click();
    await p.locator('.mast a[href="/saved/"]').click();
    await p.locator('[data-stock-id="cur-01"]').click();
-   assert.equal(await p.locator('#cur-01 [data-culture-save]').getAttribute('aria-pressed'),'true');
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target [data-culture-save][aria-pressed=true]').waitFor({state:'visible'});
    await p.locator('#culture-query').fill('押見修造');
    assert.equal(await p.locator('[data-culture-card]:visible').count(),1);
   }finally{await ctx.close();}
