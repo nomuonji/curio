@@ -11,7 +11,7 @@
     "verify:catalog": "node scripts/verify-catalog.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test:research": "node --test scripts/research-features.test.mjs",
-    "prebuild": "npm run test:research"
+    "prebuild": "npm run test:research && node --test scripts/analytics.test.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
