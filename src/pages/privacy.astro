@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="プライバシー | curio" description="curioのアクセス解析と端末内データの取り扱いについて。" noindex={true}>
+  <a class="back" href="/">← 戻る</a>
+  <article class="prose">
+    <h1>プライバシー</h1>
+    <p>公開ページの利用状況を把握するため、Google アナリティクスでページの閲覧を測定します。測定には Cookie などが使われ、Google に情報が送信されます。URL のクエリとフラグメントは送信しません。</p>
+    <p>保存した記事、評価、閲覧履歴はこのブラウザに保持され、解析に送信しません。保存と履歴のページでは解析を実行しません。</p>
+    <p><a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a></p>
+    <label><input type="checkbox" data-analytics-disabled /> このブラウザでアクセス解析を無効にする</label>
+    <p role="status" data-analytics-status></p>
+  </article>
+</Base>
+<script>
+  const checkbox = document.querySelector<HTMLInputElement>('[data-analytics-disabled]');
+  const status = document.querySelector<HTMLElement>('[data-analytics-status]');
+  if (checkbox && status) {
+    try {
+      checkbox.checked = localStorage.getItem('curio:analytics:disabled') === '1';
+      checkbox.addEventListener('change', () => {
+        try {
+          localStorage.setItem('curio:analytics:disabled', checkbox.checked ? '1' : '0');
+          status.textContent = checkbox.checked ? 'アクセス解析を無効にしました。' : 'アクセス解析を有効にしました。';
+        } catch {
+          checkbox.checked = !checkbox.checked;
+          status.textContent = '設定を保存できませんでした。';
+        }
+      });
+    } catch {
+      checkbox.disabled = true;
+      status.textContent = 'このブラウザでは設定を保存できません。';
+    }
+  }
+</script>
