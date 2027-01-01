@@ -17,7 +17,7 @@ const all=await getEntries();
 const {Content}=await render(entry);
 const d=entry.data;
 ---
-<Base title={d.title+' | curio'} description={d.description} noindex={d.draft}>
+<Base title={d.title+' | curio'} description={d.description} noindex={d.draft} ogType="article">
  <nav class="breadcrumb" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/browse/">記事一覧</a><span aria-hidden="true">/</span><a href={shelfUrl(d.kind)}>{d.kind}</a></nav>
  <article class="article" data-current-entry={entry.id}><header class:list={['article-head',tone(d.art,d.color)]}><div><a class="pill" href={shelfUrl(d.kind)}>{d.kind} ↗</a><h1>{d.title}</h1><p>{d.description}</p><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0,10)}</time></div></header>
  {d.draft && <aside class="draft-note">まだ調査・編集前の試作メモです。</aside>}
