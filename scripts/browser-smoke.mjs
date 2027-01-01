@@ -347,7 +347,7 @@ try{
    const galleryId='checker-shadow-illusion',monkeyId='monkey-typewriter';
    const older=trails.find(t=>!selected.includes(t.id)&&trails.indexOf(t)>trails.findIndex(x=>x.id===galleryId));
    assert.ok(older);selected.push(older.id);
-   await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
+   await p.evaluate(({selected,ids})=>{localStorage.setItem('curio.reader.v1',JSON.stringify({saved:[],seen:{},shown:{},magazineShown:{},feedbackAt:{},feedback:Object.fromEntries(ids.filter(id=>!selected.includes(id)).map(id=>[id,['known']]))}));localStorage.removeItem('curio.trail.paused');},{selected,ids:trails.map(t=>t.id)});
    await rc.unroute(route);await rc.route(route,r=>r.fulfill({contentType:'text/html',body:fixture()}));await p.reload();await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();
    const readSeconds=async()=>{await p.waitForFunction(()=>document.querySelector('.trail-card:not([hidden]) [data-embed-url]')?.dataset.embedState==='rendered');await p.clock.runFor(500);const s=await status();assert.match(s,/^約[0-9]+秒で次へ$/);return Number(s.match(/[0-9]+/)[0]);};
    assert.equal(await current(),'cloud-pass-ride');const textSeconds=await readSeconds();
@@ -363,13 +363,13 @@ try{
    await toggle.click();await mood.selectOption('watch');const watch=trails.filter(t=>['gallery','youtube','film','audio'].includes(t.media?.type));assert.ok(watch.length>1);
    for(let i=0;i<watch.length;i++){assert.equal(await current(),watch[i].id);if(i<watch.length-1)await p.locator('[data-trail-next]').click();}
    await mood.selectOption('fun');const fun=await p.locator('[data-trail-entry][data-trail-fun=yes]').evaluateAll(cards=>cards.map(c=>c.getAttribute('data-trail-entry')));assert.ok(fun.length>0);assert.equal(await current(),fun[0]);
-   await p.evaluate(ids=>localStorage.setItem('curio.reader.v1',JSON.stringify({feedback:Object.fromEntries(ids.map(id=>[id,['known']]))})),fun);await mood.selectOption('all');await mood.selectOption('fun');assert.ok(await p.locator('[data-trail-empty]').isVisible());await p.locator('[data-trail-clear-mood]').click();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),trails.find(t=>!fun.includes(t.id)).id);
+   await p.evaluate(ids=>{const next=JSON.stringify({saved:[],seen:{},shown:{},magazineShown:{},feedbackAt:{},...JSON.parse(localStorage.getItem('curio.reader.v1')||'{}'),feedback:Object.fromEntries(ids.map(id=>[id,['known']]))});localStorage.setItem('curio.reader.v1',next);window.dispatchEvent(new StorageEvent('storage',{key:'curio.reader.v1',newValue:next}));},fun);await mood.selectOption('all');await mood.selectOption('fun');assert.ok(await p.locator('[data-trail-empty]').isVisible());await p.locator('[data-trail-clear-mood]').click();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),trails.find(t=>!fun.includes(t.id)).id);
    await p.evaluate(()=>localStorage.removeItem('curio.reader.v1'));await p.reload();assert.equal(await mood.inputValue(),'all');assert.equal(await current(),newest.id);
    console.log('reading queue acceptance '+JSON.stringify({viewport:name,origins:trails.length,textSeconds,gallerySeconds,slowLoad:true,focus:true,scroll:true,playbackPause:true,oneMountedOriginal:true,end:true,moodFilter:true}));
   }finally{await rc.close();}
  }
  // Dedicated route/keyboard/viewport acceptance; do not use screenshots as a substitute for assertions.
- for(const width of [320,768]){
+ for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
   try{await ctx.route('https://platform.twitter.com/embed/Tweet.html?*',r=>r.abort());const p=await ctx.newPage();
    for(const path of ['/','/archive/','/browse/','/saved/','/history/',newest.path]){
@@ -378,6 +378,20 @@ try{
    }
    await p.goto(base);await p.locator('[data-trail-controls][data-trail-ready=yes]').waitFor();assert.equal(await p.locator('[data-trail-pause]').getAttribute('aria-pressed'),'true');await p.keyboard.press('Tab');assert.ok(await p.locator('.skip').evaluate(e=>document.activeElement===e));
    assert.ok(await p.locator('.mast nav a').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=44)));
+   await p.locator('.mast .nav-search').click();
+   await p.locator('#query').fill('押見修造');
+   await p.locator('#extra-results a[href="/culture/#cur-01"]').click();
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target').waitFor({state:'visible'});
+   await p.locator('#culture-results').getByText(/件表示中/).waitFor();
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'culture overflow '+width);
+   await p.locator('#cur-01 [data-culture-save]').click();
+   await p.locator('.mast a[href="/saved/"]').click();
+   await p.locator('[data-stock-id="cur-01"]').click();
+   await p.waitForURL('**/culture/#cur-01');
+   await p.locator('#cur-01:target [data-culture-save][aria-pressed=true]').waitFor({state:'visible'});
+   await p.locator('#culture-query').fill('押見修造');
+   assert.equal(await p.locator('[data-culture-card]:visible').count(),1);
   }finally{await ctx.close();}
  }
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const p=await nojs.newPage();await p.goto(base+'/browse/');assert.equal(await p.locator('.browse-item:visible').count(),catalog.length,'no JS retains all articles');await p.locator('.browse-item .pick-detail').first().click();assert.ok(await p.locator('.article h1').isVisible());}finally{await nojs.close();}

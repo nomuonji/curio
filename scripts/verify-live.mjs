@@ -61,6 +61,38 @@ async function checkPublicHome(){
   }
  }finally{await browser.close();}
 }
+// Verify the research catalog as well as the original post-led catalog.
+async function checkPublicResearch(){
+ const built=JSON.parse(await readFile('dist/features/catalog.json','utf8'));
+ const origin=new URL(url).origin;
+ const get=async path=>{
+  const response=await fetch(new URL(path,origin),{signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});
+  assert.ok(response.ok,'research HTTP '+response.status+' '+path);
+  return response;
+ };
+ const live=await(await get('/features/catalog.json')).json();
+ assert.deepEqual(live,built,'production research catalog differs from build');
+ const sitemap=await(await get('/sitemap.xml')).text();
+ const index=await(await get('/features/')).text();
+ assert.ok(sitemap.includes(origin+'/features/'),'missing research index in sitemap');
+ assert.ok(index.includes('href="'+origin+'/features/"'),'missing index canonical');
+ const heading=html=>html.match(/<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/)?.[0];
+ for(let offset=0;offset<built.items.length;offset+=4){
+  await Promise.all(built.items.slice(offset,offset+4).map(async item=>{
+   assert.match(item.path,/^\/features\/[a-z0-9-]+\/$/);
+   assert.ok(sitemap.includes(origin+item.path),'missing research sitemap '+item.id);
+   assert.ok(index.includes('href="'+item.path+'"'),'missing feature index link '+item.id);
+   const [html,local]=await Promise.all([get(item.path).then(r=>r.text()),readFile('dist'+item.path+'index.html','utf8')]);
+   const title=heading(local);
+   assert.ok(title&&heading(html)===title,'research heading mismatch '+item.id);
+   assert.ok(html.includes('href="'+origin+item.path+'"'),'research canonical mismatch '+item.id);
+   for(const key of ['hero','comparison']){
+    assert.ok(html.includes('data-editorial-visual="'+key+'"'),'missing research '+key+' '+item.id);
+   }
+  }));
+ }
+ console.log(JSON.stringify({researchCatalog:{built:built.items.length,live:live.items.length,routeChecks:built.items.length,match:true}}));
+}
 let ok=false;
 for(let attempt=1;attempt<=3;attempt++){
  try{
@@ -82,6 +114,7 @@ for(let attempt=1;attempt<=3;attempt++){
    if(hash(actual)!==hash(built))throw Error('asset hash mismatch '+asset);
    console.log(JSON.stringify({asset,bytes:actual.length,sha256:hash(actual),match:true}));
   }
+  await checkPublicResearch();
   await checkPublicHome();
   ok=true;break;
  }catch(e){console.log(JSON.stringify({attempt,url,error:e.message,match:false}));if(attempt<3)await new Promise(r=>setTimeout(r,15000));}

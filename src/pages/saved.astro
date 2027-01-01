@@ -2,12 +2,41 @@
 import Base from '../layouts/Base.astro';
 import ReaderCard from '../components/ReaderCard.astro';
 import {getEntries} from '../lib/entries';
+import culture from '../data/culture-library.json';
 const entries=await getEntries();
 ---
 <Base title="保存したもの | curio" noindex={true}>
  <section data-saved-page><div class="section-head"><h1 class="notepaper">あとで見る。</h1><span data-saved-count>0件</span></div><nav class="reader-library-nav" aria-label="自分のライブラリ"><a href="/saved/" aria-current="page">保存</a><a href="/history/">履歴</a></nav>
- <p class="reader-library-note">気に入った作品を、また好きなときに。</p>
+ <p class="reader-library-note">このブラウザに保存した記事と作品。</p>
+ <section id="saved-culture" hidden><h2>発掘棚</h2>
+ {culture.items.map(i=><a data-stock-id={i.id} href={'/culture/#'+i.id} hidden>{i.title} <small>{i.creator} ↗</small></a>)}
+ <a href="/culture/#stock">ストックの整理・書き出し →</a></section>
+ <h2>記事</h2>
  <div class="reader-card-grid saved-grid">{entries.map(entry=><div data-saved-item={entry.id} hidden><ReaderCard entry={entry}/></div>)}</div>
- <p class="empty" data-saved-empty>まだ保存されたものはありません。<a href="/">拾いものを見る ↗</a></p>
- <details class="reader-data"><summary>端末データの管理</summary><p>保存・評価・履歴はこの端末だけにあります。エージェントに渡す場合のみファイルを書き出してください。</p><button type="button" class="station-read" data-export>評価・保存データを書き出す</button></details><noscript>保存機能はJavaScriptが必要です。</noscript></section>
+ <p class="empty" data-saved-empty>保存した記事はまだありません。<a href="/">拾いものを見る ↗</a></p>
+ <details class="reader-data"><summary>端末データの管理</summary><p>保存・評価・履歴はこの端末だけにあります。エージェントに渡す場合のみファイルを書き出してください。</p><button type="button" class="station-read" data-export>記事の評価・保存を書き出す</button></details><noscript>保存機能はJavaScriptが必要です。</noscript></section>
 </Base>
+
+<script>
+ function renderStock(){
+  const group=document.querySelector<HTMLElement>('#saved-culture')!;
+  let ids:unknown=[];
+  try{ids=JSON.parse(localStorage.getItem('curio:culture-stock:v1')||'[]')}catch{}
+  let total=0;
+  for(const a of group.querySelectorAll<HTMLElement>('[data-stock-id]')){
+   a.hidden=!Array.isArray(ids)||!ids.includes(a.dataset.stockId);
+   if(!a.hidden)total++;
+  }
+  group.hidden=!total;
+  group.querySelector('h2')!.textContent='発掘棚 · '+total+'件';
+ }
+ renderStock();
+ window.addEventListener('pageshow',renderStock);
+ window.addEventListener('storage',renderStock);
+</script>
+<style>
+h2{font-size:19px}
+#saved-culture a:not([hidden]){display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:12px;border-bottom:1px solid #cebfab}
+#saved-culture small{color:#65563b}
+[data-saved-count]:before{content:'記事 '}
+</style>

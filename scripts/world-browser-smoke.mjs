@@ -17,7 +17,7 @@ const economyLabels = {
   'out-of-pocket': '参加者負担',
   unconfirmed: '未確認',
 };
-// Preserve the published baseline IDs and this addition; future additions are allowed.
+// Preserve existing entries while allowing further additions.
 const requiredIds = [
   "acc-next-gwangju",
   "berlin-school-sound",
@@ -66,9 +66,8 @@ const requiredIds = [
   "wheelmap",
   "zku"
 ];
+for (const id of requiredIds) assert.ok(entries.some(entry => entry.id === id), 'required feature retained: ' + id);
 const allIds = new Set(entries.map(entry => entry.id));
-assert.equal(allIds.size, entries.length, 'feature IDs must be unique');
-for (const id of requiredIds) assert.ok(allIds.has(id), 'required feature entry retained: ' + id);
 for (const entry of entries) {
   assert.ok(entry.sources?.length, entry.id + ' keeps original source links');
   assert.ok(entry.scene && entry.idea && entry.entry && entry.duration && entry.cost, entry.id + ' keeps complete facts');

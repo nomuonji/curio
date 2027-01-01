@@ -98,3 +98,5 @@ PR #239のX saved posts CI合格・mainマージ済み。本番デプロイは�
 - Stage 80 follow-up: replace expired KAB coverage with the December 1 TV Asahi report; use the verified Commons 1280px rendering of the same Jingpo Lacus image, retaining original attribution and actual decode validation.
 
 - Stage 80 follow-up: the original Singing iceberg Ogg failed actual playback. Switch to the Commons-generated MP3 rendition of the same CC BY 3.0 recording; retain source, attribution and playback checks.
+
+- 2026-12-15 研究特集ループ候補: /features/ と公開カタログ・sitemap・canonical、重複検査を追加。既存originPost契約を維持。初回の団地団特集は公開原典の確認範囲を明記。定期化なし。CI・本番検収待ち。
