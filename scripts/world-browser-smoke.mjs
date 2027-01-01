@@ -53,6 +53,7 @@ const requiredIds = [
   "risolab-nyc",
   "saari-residence",
   "sadhana-forest-india",
+  "rokkoku-kitchen-screening",
   "sticky-institute",
   "suderbyn",
   "sunseed",
@@ -69,6 +70,11 @@ const requiredIds = [
 ];
 for (const id of requiredIds) assert.ok(entries.some(entry => entry.id === id), 'required feature retained: ' + id);
 const allIds = new Set(entries.map(entry => entry.id));
+const rokkoku = entries.find(entry => entry.id === 'rokkoku-kitchen-screening');
+assert.ok(rokkoku?.sources.some(source => source.url === 'https://rokkokukitchen.com/screening/'), 'screening fees link to the rights holder');
+assert.match(rokkoku.cost, /33,000円.*55,000円.*550円/, 'regional screening fee tiers remain visible');
+assert.match(rokkoku.economy.detail, /75,000円.*55,000円.*12,000円.*8,000円/, 'illustration distinguishes revenue and costs');
+assert.equal(50 * 1500 - 55000 - 12000, 8000, 'illustrative balance is correct');
 for (const entry of entries) {
   assert.ok(entry.sources?.length, entry.id + ' keeps original source links');
   assert.ok(entry.scene && entry.idea && entry.entry && entry.duration && entry.cost, entry.id + ' keeps complete facts');
