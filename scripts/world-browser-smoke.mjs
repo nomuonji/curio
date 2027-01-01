@@ -13,6 +13,7 @@ const economyLabels = {
   paid: '報酬あり',
   funded: '助成・制作支援あり',
   sales: '販売・委託の窓口あり',
+  commission: '受託の相談窓口あり',
   offset: '食住などの費用を補える',
   'out-of-pocket': '参加者負担',
   unconfirmed: '未確認',
@@ -84,6 +85,9 @@ for (const entry of entries) {
     assert.ok(video.credit && video.title, entry.id + ' official video has visible attribution and title');
   }
 }
+const chindon = entries.find(entry => entry.id === 'chindon-street-advertising');
+assert.equal(chindon?.economy?.kind, 'commission', 'advertising services are commissioned');
+assert.equal(economyLabels.commission, '受託の相談窓口あり', 'commission is distinct from selling goods');
 assert.ok(allIds.has('melbourne-esperanto') && allIds.has('sticky-institute'), 'Melbourne pair records retained');
 
 const port = Number(process.env.CURIO_WORLD_TEST_PORT || 4177);

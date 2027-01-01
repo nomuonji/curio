@@ -5,6 +5,7 @@ const economyLabels = {
  paid:'報酬あり',
  funded:'助成・制作支援あり',
  sales:'販売・委託の窓口あり',
+ commission:'受託の相談窓口あり',
  offset:'食住などの費用を補える',
  'out-of-pocket':'参加者負担',
  unconfirmed:'未確認',
@@ -34,7 +35,7 @@ const featuredIds = ['torri-superiore','taize-week','sticky-institute'];
 const featured = featuredIds.map(id=>entries.find(entry=>entry.id===id)).filter((entry):entry is Entry=>!!entry && !!(entry.image || entry.videos?.length));
 const economyKind = (entry:Entry) => entry.economy?.kind ?? 'unconfirmed';
 const categoryLabel = (id:string) => themes.find(theme=>theme.id===id)?.label ?? id;
-const economyGlyph = (entry:Entry) => economyKind(entry)==='funded'?'＋':economyKind(entry)==='sales'?'↗':economyKind(entry)==='offset'?'⇄':economyKind(entry)==='paid'?'¥':economyKind(entry)==='out-of-pocket'?'¥':'？';
+const economyGlyph = (entry:Entry) => economyKind(entry)==='funded'?'＋':(economyKind(entry)==='sales'||economyKind(entry)==='commission')?'↗':economyKind(entry)==='offset'?'⇄':economyKind(entry)==='paid'?'¥':economyKind(entry)==='out-of-pocket'?'¥':'？';
 ---
 <Base title="世界の入り口 — curio" description="観光ではなく、世界の別の生き方に入り込むための寄り道。">
 <section class="world">
@@ -250,7 +251,7 @@ const economyGlyph = (entry:Entry) => economyKind(entry)==='funded'?'＋':econom
   font-size: .65rem;
 }
 .kind-funded { --economy-ink: #296353; color: #296353; background: #eef7f2; }
-.kind-sales { --economy-ink: #87481d; color: #87481d; background: #fff2df; }
+.kind-sales, .kind-commission { --economy-ink: #87481d; color: #87481d; background: #fff2df; }
 .kind-offset { --economy-ink: #345a78; color: #345a78; background: #edf5fb; }
 .kind-paid { --economy-ink: #5e4a83; color: #5e4a83; background: #f4effa; }
 .kind-out-of-pocket { --economy-ink: #7d4934; color: #7d4934; background: #fff0e8; }
