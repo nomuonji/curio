@@ -17,7 +17,56 @@ const economyLabels = {
   'out-of-pocket': '参加者負担',
   unconfirmed: '未確認',
 };
-assert.equal(entries.length, 45, 'all published feature entries stay present');
+// Preserve existing entries while allowing further additions.
+const requiredIds = [
+  "acc-next-gwangju",
+  "berlin-school-sound",
+  "better-sg",
+  "casa-wabi-puerto",
+  "chindon-street-advertising",
+  "civic-tech-toronto",
+  "code-for-boston",
+  "codebridge",
+  "colorama-berlin",
+  "dechen-writing",
+  "det-self-sustaining",
+  "ems-stockholm",
+  "erraid-community-week",
+  "floating-berlin",
+  "fruitmarket-books",
+  "g0v",
+  "glasgow-zine-library",
+  "grandchamp-retreat",
+  "hechale-mexico",
+  "iona-abbey-work",
+  "la-art-book-fair",
+  "labri",
+  "melbourne-esperanto",
+  "metadecidim",
+  "mondragon-otalora",
+  "oklab-berlin",
+  "plum-village-day",
+  "pluscarden",
+  "recurse",
+  "restart-project",
+  "risolab-nyc",
+  "saari-residence",
+  "sadhana-forest-india",
+  "sticky-institute",
+  "suderbyn",
+  "sunseed",
+  "svanholm",
+  "taize-week",
+  "torri-superiore",
+  "trama-viseu",
+  "treasure-hill-taipei",
+  "twin-oaks",
+  "wat-pah-nanachat",
+  "waterperry-economics",
+  "wheelmap",
+  "zku"
+];
+for (const id of requiredIds) assert.ok(entries.some(entry => entry.id === id), 'required feature retained: ' + id);
 const allIds = new Set(entries.map(entry => entry.id));
 for (const entry of entries) {
   assert.ok(entry.sources?.length, entry.id + ' keeps original source links');
@@ -143,7 +192,7 @@ try {
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow at ' + width);
     await context.close();
-    console.log('World feature: 45 records, sources, full details, and responsive layout at ' + width + 'px');
+    console.log('World feature: ' + entries.length + ' records, sources, full details, and responsive layout at ' + width + 'px');
   }
 
   // The guide-specific selector must not share ReaderState's autoplay handler.
