@@ -12,7 +12,7 @@ D シビックテック、ハッカースペース、独立技術者の集まり
 E 地下文化、独自言語、出版・サブカルチャー、創作修行
 各担当は異なる地域・予算・滞在期間で20件以上候補を探す。日本語検索だけに依存せず現地語・英語・団体リンク集・過去参加者の記録を辿る。10件以上の有力な候補を目標に深掘り。ただし数合わせ禁止。公式参加案内と実際の活動・参加者記録の両方を可能な限り確認。活動実績と現在の募集を区別。公式が確認できないものは保留。参加条件不明は明記、参加可と断定しない。政治・宗教・共同体は費用、退会自由、勧誘、労働、ビザ、滞在の安全性の注意点も事実と不明を分ける。
 ## コンテンツ受渡し
-src/data/world-elsewhere/seed.json を型見本とする。担当別の独立ファイル（art.json, thought.json, living.json, hack.json, culture.json）に配列で保存。各行は id, name, country, category (art/thought/living/hack/culture/craft), headline, scene, idea, entry, duration, cost, status (application/event/visit/open/research), sources [{label,url}], checked (YYYY-MM-DD)。idea は編集提案であり事実と混ぜない。原典URL、確認日、料金通貨・単位・含まれるもの、応募資格や最新日程を確認。公式ソースの転載は避け、自分の言葉で具体化。既存ID・同一団体・企画重複を除く。
+src/data/world-elsewhere/seed.json を型見本とする。担当別の独立ファイル（art.json, thought.json, living.json, hack.json, culture.json）に配列で保存。各行は id, name, country, category (art/thought/living/hack/culture/craft), headline, scene, idea, entry, duration, cost, status (application/event/visit/open/research/not-held), sources [{label,url}], checked (YYYY-MM-DD)。idea は編集提案であり事実と混ぜない。原典URL、確認日、料金通貨・単位・含まれるもの、応募資格や最新日程を確認。公式ソースの転載は避け、自分の言葉で具体化。既存ID・同一団体・企画重複を除く。
 - 任意の `image` は `src`、`alt`、`width`、`height`、`credit`、`sourceUrl`、`licenseUrl` を持つ。`note` で現地の写真と技法の参考写真を区別し、縮小などの変更を示す。任意の `videos` は埋め込みを確認した公式映像の `id`、`title`、`sourceUrl`、`credit` の配列。過去の大会や別会場の映像は説明に明記する。読者が選んだ映像のプレーヤーを開き、公式動画への直接リンクも表示する。
 - 任意の `economy: {kind, detail}` には確認できた制度だけを書く。kind は `paid`（報酬）、`funded`（助成・制作支援）、`sales`（販売・委託の窓口。売上を保証しない）、`offset`（食住などの費用相殺）、`out-of-pocket`（当人負担）、`unconfirmed`（未確認）。省略は未確認。detail は何が支給・負担され、何が未確認かを明記し、根拠リンクを sources に入れる。食住・交通・制作費の提供を賃金とは数えない。編集提案を収益実績・受入確約・就労許可として扱わない。
 ## 統合と受入
@@ -22,3 +22,5 @@ src/data/world-elsewhere/seed.json を型見本とする。担当別の独立フ
 - `npm run build && node scripts/world-browser-smoke.mjs` で、実際のホームから /world/ へ入り、320・390・1440pxでカード件数、テーマ導線、出典URL、詳細の開閉、横溢れの有無を確かめる。通常の `npm run test:browser` にも組み込み。
 - 同じ街の二つの活動を結ぶ編集枠は、参照先両方が公開データに存在する場合だけ表示する。メルボルン枠はエスペラント大会とインディー出版の入口の組み合わせで、両団体の提携を意味しない。
 - 画面・データ検査は外部リンクの到達、参加枠、掲載権利、本人評価、本番公開の証明ではない。公式原典と既存の公開経路で別途確認する。
+
+- 募集・開催の案内は最新の主催者告知と照合する。旧FAQと告知が矛盾する場合は開催見送りを明記し、過去の日程・料金を現行条件として表示しない。`not-held` は対象回の開催なしを示す。
