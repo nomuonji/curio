@@ -75,6 +75,14 @@ assert.ok(rokkoku?.sources.some(source => source.url === 'https://rokkokukitchen
 assert.match(rokkoku.cost, /33,000円.*55,000円.*550円/, 'regional screening fee tiers remain visible');
 assert.match(rokkoku.economy.detail, /75,000円.*55,000円.*12,000円.*8,000円/, 'illustration distinguishes revenue and costs');
 assert.equal(50 * 1500 - 55000 - 12000, 8000, 'illustrative balance is correct');
+const sticky = entries.find(entry => entry.id === 'sticky-institute');
+assert.equal(sticky?.economy?.kind, 'sales');
+assert.match(sticky.entry, /AI生成物を含む作品は不可/, 'AI-generated material cannot be consigned');
+assert.match(sticky.entry, /A\$10以上は委員会が審査/, 'higher-price titles require review');
+assert.match(sticky.entry, /豪ドル.*PayPal.*海外委託者には不要/, 'international terms remain visible');
+assert.match(sticky.economy.detail, /6カ月超.*部分払いはなく.*海外への返送は不可/, 'payment and international returns remain distinct');
+assert.equal(8 * 800 * 80 / 100, 5120, 'illustrative proceeds in cents');
+assert.equal(5120 - 3000 - 2000, 120, 'illustrative balance excludes other fees');
 for (const entry of entries) {
   assert.ok(entry.sources?.length, entry.id + ' keeps original source links');
   assert.ok(entry.scene && entry.idea && entry.entry && entry.duration && entry.cost, entry.id + ' keeps complete facts');
@@ -175,6 +183,14 @@ try {
         const fees = await card.locator('.card-facts').textContent();
         for (const value of ['€1,100', '€1,300', '12月15日', '決済価格'])
           assert.ok(fees.includes(value), 'conflicting course prices are visible: ' + value);
+      }
+      if (entry.id === 'sticky-institute') {
+        const details = card.locator('.detail-copy');
+        await card.locator('summary').click();
+        const text = await details.innerText();
+        for (const value of ['AI生成物を含む作品は不可', 'A$10以上', 'PayPal', '海外への返送は不可', 'A$51.20'])
+          assert.ok(text.includes(value), 'consignment condition visible: ' + value);
+        await card.locator('summary').click();
       }
       if (entry.id === 'trama-viseu') {
         const details = await card.locator('.detail-copy').textContent();
