@@ -1,5 +1,9 @@
 # Curio 改善台帳
 
+## 2027-01-02 Sticky Institute の委託条件
+
+[委託案内](https://stickyinstitute.com/stock-with-us)と[FAQ](https://stickyinstitute.com/faq)を再確認。2027年の新しい用紙、AI生成物を含む作品の不可、A$10以上の審査、海外のPayPal精算と残部返送不可を追加。売価の20%の手数料と、仮定の印刷・送料を分けて試算した。実際の売上・採用・決済手数料は未確認。既存カードを改稿し、新規記事や申込は追加していない。
+
 ## 2027-01-02 世界の入り口・音の制作
 
 [EMS公式](https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/)の2026年12月31日締切を確認し、募集枠から終了済みの研究案内へ変更。次回は未確認。[Berlin School of Sound公式](https://www.berlinschoolofsound.com/product/analog-synth-making-course-berlin/)は上部€1,100と本文の早割終了後€1,300に差があるため、両方と決済価格の確認が必要な旨を表示。実際の決済額・空席は未確認。
