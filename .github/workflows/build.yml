@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - run: node scripts/check-sitemap.mjs
       - run: npm run verify:catalog
         id: catalog
       - run: node scripts/verify-publication-order.mjs
