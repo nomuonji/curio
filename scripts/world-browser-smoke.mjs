@@ -167,6 +167,15 @@ try {
         assert.match(await card.locator('.card-status').textContent(), /開催なし/, 'cancellation is visible on the closed card');
         assert.match(await card.locator('.card-facts').textContent(), /2027年は開催なし/, 'no outdated event date is shown');
       }
+      if (entry.id === 'ems-stockholm') {
+        assert.equal(entry.status, 'research', 'expired residency is not shown as an open application');
+        assert.match(await card.locator('.detail-copy').textContent(), /2026年12月1〜31日で終了/);
+      }
+      if (entry.id === 'berlin-school-sound') {
+        const fees = await card.locator('.card-facts').textContent();
+        for (const value of ['€1,100', '€1,300', '12月15日', '決済価格'])
+          assert.ok(fees.includes(value), 'conflicting course prices are visible: ' + value);
+      }
       if (entry.id === 'trama-viseu') {
         const details = await card.locator('.detail-copy').textContent();
         assert.match(details, /2027年1月3日まで/, 'TRAMA registration deadline follows the organizer');
