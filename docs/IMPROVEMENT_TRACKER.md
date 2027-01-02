@@ -1,5 +1,10 @@
 # Curio 改善台帳
 
+## 2027-01-02 世界の入り口・音の制作
+
+[EMS公式](https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/)の2026年12月31日締切を確認し、募集枠から終了済みの研究案内へ変更。次回は未確認。[Berlin School of Sound公式](https://www.berlinschoolofsound.com/product/analog-synth-making-course-berlin/)は上部€1,100と本文の早割終了後€1,300に差があるため、両方と決済価格の確認が必要な旨を表示。実際の決済額・空席は未確認。
+
+
 ## 2026-12-28 検索とアクセス解析
 
 公開サイトの所有権確認タグ、GA4 の公開ページ計測、端末単位の無効化を追加。保存・履歴ページを計測対象外とし、URL のクエリとフラグメント、参照元のパスを送信しない。GA4 の実受信と Search Console の所有権確認は本番反映後に確認する。
