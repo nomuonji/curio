@@ -167,6 +167,20 @@ try {
         assert.match(await card.locator('.card-status').textContent(), /開催なし/, 'cancellation is visible on the closed card');
         assert.match(await card.locator('.card-facts').textContent(), /2027年は開催なし/, 'no outdated event date is shown');
       }
+      if (entry.id === 'trama-viseu') {
+        const details = await card.locator('.detail-copy').textContent();
+        assert.match(details, /2027年1月3日まで/, 'TRAMA registration deadline follows the organizer');
+        assert.doesNotMatch(details, /12月31日まで/, 'expired deadline is absent');
+        assert.match(await card.locator('.card-facts').textContent(), /自己都合の取消・不参加は返金なし/, 'cancellation condition is visible');
+      }
+      if (entry.id === 'hechale-mexico') {
+        const details = await card.locator('.detail-copy').textContent();
+        assert.match(details, /2027年3〜11月.*随時審査/, 'rolling review is visible');
+        assert.doesNotMatch(details, /12月30日|2月28日締切/, 'obsolete intake deadlines are absent');
+        const fees = await card.locator('.card-facts').textContent();
+        for (const amount of ['US$1,300', 'US$1,900', 'US$2,100', 'US$2,800', 'US$700'])
+          assert.ok(fees.includes(amount), 'room-specific fee or scholarship visible: ' + amount);
+      }
       assert.equal(await card.locator('.card-activity p').textContent(), entry.scene, entry.id + ' concise activity matches source');
       assert.equal(await card.locator('.card-facts dd').nth(0).textContent(), entry.duration, entry.id + ' duration visible before opening');
       assert.equal(await card.locator('.card-facts dd').nth(1).textContent(), entry.cost, entry.id + ' cost visible before opening');
