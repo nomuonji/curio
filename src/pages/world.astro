@@ -20,7 +20,7 @@ for (const [path,batch] of Object.entries(batches)) {
  if (!Array.isArray(batch)) throw new Error('World feature batch must be an array: '+path);
  entries.push(...batch);
 }
-const statusLabels:Record<string,string>={application:'応募・選考',event:'イベント参加',visit:'訪問',open:'参加方法あり',research:'参加条件未確認'};
+const statusLabels:Record<string,string>={application:'応募・選考',event:'イベント参加',visit:'訪問',open:'参加方法あり',research:'参加条件未確認','not-held':'開催なし'};
 const seen=new Set<string>();
 for(const item of entries){
  if(!item || typeof item.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || seen.has(item.id) || themes.some(t=>t.id===item.id) || !themes.some(t=>t.id===item.category) || !item.name || !item.country || !item.headline || !item.scene || !item.idea || !item.entry || !item.cost || !item.duration || !/^\d{4}-\d{2}-\d{2}$/.test(item.checked) || !item.sources?.length || item.sources.some(s=>!s.label||!/^https:\/\//.test(s.url))) throw new Error('Invalid world feature entry: '+item?.id);
