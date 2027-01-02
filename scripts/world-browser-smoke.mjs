@@ -91,6 +91,10 @@ for (const entry of entries) {
     assert.ok(video.credit && video.title, entry.id + ' official video has visible attribution and title');
   }
 }
+const laFair = entries.find(entry => entry.id === 'la-art-book-fair');
+assert.equal(laFair?.status, 'not-held', '2027 cancellation must not advertise an application');
+assert.match(laFair.entry, /2027年.*開催はありません/, 'cancellation is clear before following the link');
+assert.equal(laFair.sources[0].url, 'https://printedmatterartbookfairs.org/', 'current organizer notice is the primary source');
 const chindon = entries.find(entry => entry.id === 'chindon-street-advertising');
 assert.equal(chindon?.economy?.kind, 'commission', 'advertising services are commissioned');
 assert.equal(economyLabels.commission, '受託の相談窓口あり', 'commission is distinct from selling goods');
@@ -159,6 +163,10 @@ try {
     for (const entry of entries) {
       const card = page.locator('article#' + entry.id);
       assert.equal(await card.count(), 1, 'one canonical card for ' + entry.id);
+      if (entry.id === 'la-art-book-fair') {
+        assert.match(await card.locator('.card-status').textContent(), /開催なし/, 'cancellation is visible on the closed card');
+        assert.match(await card.locator('.card-facts').textContent(), /2027年は開催なし/, 'no outdated event date is shown');
+      }
       assert.equal(await card.locator('.card-activity p').textContent(), entry.scene, entry.id + ' concise activity matches source');
       assert.equal(await card.locator('.card-facts dd').nth(0).textContent(), entry.duration, entry.id + ' duration visible before opening');
       assert.equal(await card.locator('.card-facts dd').nth(1).textContent(), entry.cost, entry.id + ' cost visible before opening');
