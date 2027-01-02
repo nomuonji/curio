@@ -3183,6 +3183,109 @@
         "egg-magazine-revival",
         "minna-de-honkoku"
       ]
+    },
+    {
+      "id": "enshittification",
+      "subjectKey": "enshittification",
+      "intentKey": "enshittification-meaning",
+      "primaryKeyword": "enshittification",
+      "relatedKeywords": [
+        "enshittification 意味",
+        "エンシティフィケーション",
+        "エンシッティフィケーション",
+        "エンシット化"
+      ],
+      "aliases": [],
+      "title": "Enshittification（クソ化）とは？ サービスが劣化する三段階を見分ける",
+      "description": "コリイ・ドクトロウのプラットフォーム劣化論を、2022年の検索広告批判、三段階の架空市場図、辞書に収録された広い語義から理解する。",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": "言葉とインターネット",
+      "sources": [
+        {
+          "title": "Cory Doctorow：How monopoly enshittified Amazon（2022年11月28日）",
+          "url": "https://pluralistic.net/2022/11/28/enshittification/"
+        },
+        {
+          "title": "Cory Doctorow：TikTok’s enshittification（2023年2月20日）",
+          "url": "https://craphound.com/news/2023/02/20/tiktoks-enshittification/"
+        },
+        {
+          "title": "DCHP-3：enshittification（2025年4月）",
+          "url": "https://dchp.arts.ubc.ca/entries/enshittification"
+        },
+        {
+          "title": "American Dialect Society：2023 Word of the Year（2024年1月5日）",
+          "url": "https://americandialect.org/2023-word-of-the-year-is-enshittification/"
+        },
+        {
+          "title": "IDEAS FOR GOOD：日本語の訳語の例",
+          "url": "https://ideasforgood.jp/glossary/enshittification/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "使いにくくなった、だけでは説明しきれない",
+          "paragraphs": [
+            "2025年4月のカナダ英語歴史辞典DCHP-3は、enshittificationを利益を増やすための技術的障壁によってデジタルサービスが使いにくくなる過程として説明している。日本語の解説サイトIDEAS FOR GOODでは「メタクソ化」「エンシット化」など複数の訳語が紹介されている。ここでは短く「クソ化」と呼ぶ。",
+            "元の議論では、単に画面が使いづらくなることではなく、買い手と売り手の両方を集めたサービスで、誰に利益を配分するかが変わる過程を扱う。"
+          ],
+          "sourceIndexes": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "heading": "架空の中古品市場で三段階を比べる",
+          "paragraphs": [
+            "例えば、無料で商品を探しやすい中古品サイトを想像してみよう。利用者が集まると、出品者にとっても魅力が増す。次に運営が出品者向けの優遇や有料表示を増やすと、買い手の見える商品が変わる。最後に出品者からも手数料や表示料金を多く得られる仕組みに移れば、双方の負担が増える。",
+            "図はドクトロウの三段階の考え方を架空の市場に置き換えたもの。現実の会社の売上・広告比率・ユーザー満足度を測った図ではない。料金を設けること自体を悪化と決めつけるものでもない。"
+          ],
+          "sourceIndexes": [
+            1
+          ]
+        },
+        {
+          "heading": "2022年の問題提起は商品検索だった",
+          "paragraphs": [
+            "2022年11月28日のドクトロウの記事は、記者Geoffrey FowlerのAmazon検索広告調査を参照している。著者は、猫用ベッドの検索に犬用キャリーの広告が現れた例を挙げ、検索結果の順位が商品と検索語の適合だけでなく出品者の広告費にも左右されると批判した。",
+            "これは当時の取材を踏まえた著者の批判であり、本稿が同じ検索結果を再現したわけではない。広告の存在、広告と自然な検索結果の関係、他店に移る費用は別々に検討する必要がある。"
+          ],
+          "sourceIndexes": [
+            0
+          ]
+        },
+        {
+          "heading": "辞書にはデジタル以外の意味も載っている",
+          "paragraphs": [
+            "2025年4月のカナダ英語歴史辞典DCHP-3は、デジタルサービスで利益を最大化するために利用上の障壁を増やす過程と、以前は役立っていた道具や仕組みが損なわれる広い意味を区別して掲載している。後者には2023年のスーパーマーケットへの使用例も載る。",
+            "米国方言学会は2024年1月5日の発表で2023年の語に選出したと報告している。300人超が討議・投票に参加したという。同じ年にスーパーへこの語を使った例が辞書に収録されているが、学会の選出と辞書の用例は別の記録だ。いずれも一般人口での認知率を測定したものではない。"
+          ],
+          "sourceIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "同じ不満でも、何を確認すれば区別できるか",
+          "paragraphs": [
+            "中古品サイトを観察する架空のチェック例を考える。操作の変更なら、同じ商品までに必要なタップ数を比べる。価値配分の変更なら、同一検索語の最初の画面にある広告と通常の商品表示を分け、出品者側の公開料金表も照合する。移動の難しさなら、評価履歴や取引相手を別の市場へ持ち出せるかを調べる。",
+            "この三つは別々の問いだ。例えば料金が上がっても、配送費の増加を反映しただけかもしれない。逆に料金が同じでも、表示される商品の構成が変わることがある。上の事例と図解は観察項目を示すためのもので、個別のサービスが三段階をたどったことを判定する基準ではない。"
+          ],
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "verification": "2022年・2023年の提唱者原文、DCHP-3の語義・用例、American Dialect Societyの選出発表を確認。具体例は原文の著者による紹介と明記し、独自の実測・因果検証ではない。図は架空の市場・独自整理で実画面やロゴ、辞書図表の転載なし。",
+      "relatedIds": [
+        "egg-magazine-revival",
+        "game-preservation-work",
+        "ao3-open-doors"
+      ]
     }
   ]
 }
